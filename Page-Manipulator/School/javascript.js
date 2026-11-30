@@ -2913,8 +2913,11 @@ const thisGuyStinks = "https://raw.githubusercontent.com/justinc1539/My-Projects
 
 function enableBackgroundOverlay() {
     // Disable old img.html
-    const oldImg = document.getElementsByClassName("bg-image")[0];
-    if (oldImg) oldImg.style.display = "none";
+    // const oldImg = document.getElementsByClassName("bg-image")[0];
+    // if (oldImg) oldImg.style.display = "none";
+    document.querySelectorAll(".bg-image").forEach(oldImg => {
+        oldImg.remove();
+    })
    
     // Create <style> for the overlay
     const style = document.createElement("style");
@@ -2943,7 +2946,7 @@ function enableBackgroundOverlay() {
         "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExamlnZGU5ZGNlZHQxMnV0MnRvcWdxamhhamVoZGg2aHMwN3BiZ2Y1ZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/V4NSR1NG2p0KeJJyr5/giphy.gif",
         "https://cdn.shopify.com/s/files/1/0925/7290/files/2Ho3c.gif?4157969559071305091",
         "https://media.tenor.com/5L8h9023VmIAAAAi/cat-funny.gif",
-        // Other ("awesome background gif")
+        // Other
         "https://cdn.wallpapersafari.com/74/68/p7KUrs.gif",
         "https://media.tenor.com/o-FWAwP4GkMAAAAM/cores-colorful.gif",
         "https://media.tenor.com/K_2KCrzfErcAAAAM/pattern-moving.gif",
@@ -2989,6 +2992,8 @@ function enableBackgroundOverlay() {
 const {img: bgImg, srcs: bgImgSrcs} = enableBackgroundOverlay();
 if ("Randomize Starting Image") {
     bgImgSrcIter = Math.floor(Math.random() * bgImgSrcs.length);
+    // bgImgSrcIter = Math.floor(Math.random() * 7) + 1; // 1-7
+    bgImgSrcIter = Math.floor(Math.random() * 6) + 7; // 8-13
     bgImg.src = bgImgSrcs[bgImgSrcIter];
 }
 } catch (_) {alert(_);}
