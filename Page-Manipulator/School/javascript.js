@@ -9,6 +9,7 @@ try {
 // Go to "chrome:flags#ash-debug-shortcuts" and enable,
 // then Search + Shift + P to toggle the touchpad and Search + Shift + T to toggle the touchscreen
 // Also check out "chrome://flags/#enable-force-dark"
+// Ctrl + Shift + Alt + B toggles UI debug borders on and off as a Chrome OS developer/debugging shortcut
 if (document.title.toLowerCase().includes("edpuzzle")) {
     alert("You can watch the EdPuzzle video in the background using split screen!");
 }
