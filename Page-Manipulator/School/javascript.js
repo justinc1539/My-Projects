@@ -723,8 +723,6 @@ Save & Run
 Video
 Check
 Save`);*/
-
-    const activities = document.querySelectorAll(".btn.btn-success");
     if (!['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
         null;
     }
@@ -849,7 +847,7 @@ Save`);*/
         <div style="display: flex; align-items: flex-start;">
           <div class="ace-search-body">
             <div class="ace-search-row">
-              <input type="text" id="aceSearchInput" class="ace-search-input" value=".btn.btn-success" placeholder="Search selector..." spellcheck="false" />
+              <input type="text" id="aceSearchInput" class="ace-search-input" value=".btn.btn-success || iframe" placeholder="Search selector..." spellcheck="false" />
               <button id="aceSearchPrev" class="ace-btn" title="Find Previous">&lt;</button>
               <button id="aceSearchNext" class="ace-btn" title="Find Next">&gt;</button>
               <button class="ace-btn" title="Find All">All</button>
@@ -886,7 +884,7 @@ Save`);*/
         }
       }
    
-      function runSearch() {
+function runSearch() {
         const query = input.value.trim();
         if (!query) {
           matches = [];
@@ -896,7 +894,14 @@ Save`);*/
         }
    
         try {
-          matches = Array.from(document.querySelectorAll(query));
+          const selectors = query
+            .split('||')
+            .map(s => s.trim())
+            .filter(Boolean);
+
+          const combined = selectors.flatMap(sel => Array.from(document.querySelectorAll(sel)));
+          matches = [...new Set(combined)];
+
           if (matches.length > 0) {
             currentIndex = 0;
             counter.textContent = `1 of ${matches.length}`;
