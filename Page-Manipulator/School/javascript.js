@@ -1881,6 +1881,7 @@ const memeSrcs = [
 ];
 let command = ""
 let bgImgSrcIter = 1;
+// bgImgSrcIter = 1+4; // <-- set Starting image here (e.g. hypnotize)
 
 // Listen for tab switching
 document.addEventListener('visibilitychange', () => {
@@ -2942,6 +2943,13 @@ function enableBackgroundOverlay() {
         "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExamlnZGU5ZGNlZHQxMnV0MnRvcWdxamhhamVoZGg2aHMwN3BiZ2Y1ZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/V4NSR1NG2p0KeJJyr5/giphy.gif",
         "https://cdn.shopify.com/s/files/1/0925/7290/files/2Ho3c.gif?4157969559071305091",
         "https://media.tenor.com/5L8h9023VmIAAAAi/cat-funny.gif",
+        // Other ("awesome background gif")
+        "https://cdn.wallpapersafari.com/74/68/p7KUrs.gif",
+        "https://media.tenor.com/o-FWAwP4GkMAAAAM/cores-colorful.gif",
+        "https://media.tenor.com/K_2KCrzfErcAAAAM/pattern-moving.gif",
+        "https://wallpaperaccess.com/full/9205550.gif",
+        "https://media.tenor.com/C3CpYM0s1QwAAAAM/moving-formation.gif",
+        "https://cdn.wallpapersafari.com/17/25/qaTey4.gif",
     ];
     if (bgImgSrcIter < 0 || bgImgSrcIter >= srcs.length) {
         img.style.display = "none";
@@ -2979,6 +2987,10 @@ function enableBackgroundOverlay() {
 
 // Uncomment this line to enable the overlay:
 const {img: bgImg, srcs: bgImgSrcs} = enableBackgroundOverlay();
+if ("Randomize Starting Image") {
+    bgImgSrcIter = Math.floor(Math.random() * bgImgSrcs.length);
+    bgImg.src = bgImgSrcs[bgImgSrcIter];
+}
 } catch (_) {alert(_);}
 
 // YouTube Iframe Player API
