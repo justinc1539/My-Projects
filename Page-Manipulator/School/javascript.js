@@ -1163,7 +1163,7 @@ setInterval(() => {
     fontFamily: "Menlo, Monaco, Consolas, monospace",
     fontSize: "12px",
     color: "#ffffff",
-    zIndex: "2147483647"
+    zIndex: "2147483646"
   });
 
   // Top-right close button (X)
@@ -1929,7 +1929,9 @@ document.addEventListener('keydown', (event) => {
         } else {
             bgImg.style.display = "";
             bgImg.src = bgImgSrcs[bgImgSrcIter];
-            bgImg.style.zIndex = bgImgSrcIter === 2 ? `${2**31}` : "";
+            bgImg.style.zIndex = bgImgSrcIter === 2 ? `${2147483647}` : "";
+            // TODO: Checkup
+            bgImg.style.zIndex = `${2147483647}`;
         }
     } else if (event.key === 'ArrowDown' && ctrlHeld && altHeld) {
         blockEvents(event);
@@ -2312,7 +2314,7 @@ async function simulateTyping(text, delay = 120) {
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      z-index: 9999999;
+      z-index: 2147483646;
       width: 360px;
       max-height: 480px;
       background-color: #3e3e3e;
@@ -2396,7 +2398,7 @@ async function simulateTyping(text, delay = 120) {
       padding: 3px 8px;
       border-radius: 4px;
       white-space: nowrap;
-      z-index: 10;
+      z-index: 2147483646;
       box-shadow: 0 2px 8px rgba(0,0,0,0.4);
       pointer-events: none;
     }
@@ -2929,7 +2931,7 @@ function enableBackgroundOverlay() {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            z-index: 2147483646;
+            z-index: ${2147483647};
         }
     `;
     document.head.appendChild(style);
