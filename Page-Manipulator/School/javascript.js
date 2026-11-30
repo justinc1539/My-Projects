@@ -1,4 +1,4 @@
-// V11.25.2026
+// V11.30.2026
 if (document.querySelector("span.menu-item__badge span")) alert("You have a Canvas Notification!")
 // Active Websites: All
 
@@ -1918,7 +1918,7 @@ document.addEventListener('keydown', (event) => {
             altHeld = false;
         }
         if (!command) command = lastCommand;
-    } else if (event.key === 'b' && ctrlHeld && altHeld) {
+    } else if (event.key === 'h' && ctrlHeld && altHeld) {
         blockEvents(event);
         bgImgSrcIter++;
         if (bgImgSrcIter >= bgImgSrcs.length) {
