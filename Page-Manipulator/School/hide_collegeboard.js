@@ -1,3 +1,4 @@
+try{
 // V12.1.2026
 // Active Websites: All
 
@@ -10,7 +11,20 @@ function clearCorrectFunc(x) {
         lol.style.display = x;
     });
 }
-let clearCorrect = setInterval(clearCorrectFunc, 1, "");
+let clearCorrectInterval = setInterval(clearCorrectFunc, 1, "");
+function allCorrectFunc(x) {
+    const scoreSpan = document.querySelector('span[data-test-performance-icon-score="true"]');
+    scoreSpan.firstChild.nodeValue = "1";
+
+    document.querySelectorAll(".x-mark-big").forEach(mark => {
+        allCorrect[5].push([
+            mark,
+            mark.className
+        ]);
+        mark.className = "v-mark-big";
+    });
+}
+let allCorrectInterval;
 
 const style = document.createElement("style");
 const allCorrect = [
@@ -87,39 +101,43 @@ document.addEventListener('keydown', (event) => {
                     score.textContent = `${score.textContent.split("/")[1]}/${score.textContent.split("/")[1]}`;
                 })
                 
-                // Change all responses to correct
-                document.querySelectorAll(".font-normal.text-default.text-red-500").forEach(s => {
-                    allCorrect[4].push([
-                        s,
-                        s.textContent,
-                        s.className
-                    ]);
-                    s.textContent = "1/1";
-                    s.className = ".font-normal text-default text-green-500"
-                });
-                document.querySelectorAll(".x-mark-big").forEach(mark => {
-                    allCorrect[5].push([
-                        mark,
-                        mark.className
-                    ]);
-                    mark.className = "v-mark-big";
-                });
+                // TODO: Determine what to do with this cuz it doesn't work...
+                // // Change all responses to correct
+                // alert(1)
+                // alert(document.querySelectorAll(".font-normal.text-default.text-red-500").length)
+                // document.querySelectorAll(".font-normal.text-default.text-red-500").forEach(s => {
+                //     allCorrect[4].push([
+                //         s,
+                //         s.textContent,
+                //         s.className
+                //     ]);
+                //     alert(s.textContent)
+                //     s.textContent = "1/1";
+                //     alert(3)
+                //     alert(s.textContent)
+                //     s.className = ".font-normal text-default text-green-500"
+                // });
+                // alert(2)
+                allCorrectInterval = setInterval(allCorrectFunc, 1, "");
                 allCorrect[6] = [
                     document.querySelector('span[data-test-performance-icon-score="true"]'),
                     document.querySelector('span[data-test-performance-icon-score="true"]').textContent
                 ];
-                document.querySelector('span[data-test-performance-icon-score="true"]').textContent = "1/1";
+                // TODO: WHY DOES CHANGING THE TEXT CONTENT MAKE IT SO COLLEGEBOARD CAN'T CHANGE THE SCORE VIA ITS JAVASCIPT??!?!?!??!
+                // document.querySelector('span[data-test-performance-icon-score="true"]').textContent = "1/1";
             } else {
-                // Select current answer
-                allCorrect[0].forEach(letter => {
-                    letter[0].className = letter[1];
-                });
-                
-                // Auto deselect correct answer
+                clearInterval(allCorrectInterval);
+                // OPTIONAL TODO: somehow make it so we don't need to wait for CollegeBoard to get a correct/incorrect question to reset everything to original
+                // Auto deselect correct answer (MUST COME BEFORE SELECT CURRENT IN CASE CURRENT WAS CORRECT)
                 allCorrect[1][0].forEach(option => {
                     option.click();
                 });
                 allCorrect[1][1].forEach(letter => {
+                    letter[0].className = letter[1];
+                });
+
+                // Select current answer
+                allCorrect[0].forEach(letter => {
                     letter[0].className = letter[1];
                 });
                 
@@ -133,13 +151,20 @@ document.addEventListener('keydown', (event) => {
                 
                 // Change all responses to original
                 allCorrect[4].forEach(s => {
+                    alert(`${s[1]}\n${allCorrect[4].length}`)
                     s[0].textContent = s[1];
                     s[0].className = s[2];
                 });
                 allCorrect[5].forEach(mark => {
                     mark[0].className = mark[1];
                 });
-                allCorrect[6][0].textContent = allCorrect[6][1];
+                // allCorrect[6][0].textContent = allCorrect[6][1];
+                const scoreSpan = document.querySelector('span[data-test-performance-icon-score="true"]');
+                if (document.querySelector("i.x-mark-big") && scoreSpan?.firstChild) {
+                  scoreSpan.firstChild.nodeValue = "0";
+                }
+
+                // Clear allCorrect
                 for (let i = 0; i < allCorrect.length; i++) {
                     if (i === 1) {
                         allCorrect[i][0].length = 0;
@@ -151,8 +176,7 @@ document.addEventListener('keydown', (event) => {
             }
         } else if (event.altKey) {
             if (isDeeplyEmpty(allGuess)) {
-                clearInterval(clearCorrect);
-                clearCorrect = setInterval(clearCorrectFunc, 1, "none");
+                clearCorrectInterval = setInterval(clearCorrectFunc, 1, "none");
                 // Injects a persistent CSS override across all questions
                 style.textContent = `
                   div.AccessibilityWrapper.mcq-option.--correct {
@@ -184,8 +208,7 @@ document.addEventListener('keydown', (event) => {
                     option.className = "AccessibilityWrapper mcq-option";
                 });
             } else {
-                clearInterval(clearCorrect);
-                clearCorrect = setInterval(clearCorrectFunc, 1, "");
+                clearInterval(clearCorrectInterval);
                 style.remove();
 
                 allGuess[0].forEach(letter => {
@@ -204,3 +227,4 @@ document.addEventListener('keydown', (event) => {
         }
     }
 }, true);
+} catch(e) {alert(e.stack)}
