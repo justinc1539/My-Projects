@@ -1,4 +1,4 @@
-// V11.30.2026
+// V12.1.2026
 if (document.querySelector("span.menu-item__badge span")) alert("You have a Canvas Notification!")
 // Active Websites: All
 
@@ -35,6 +35,26 @@ function copyText(text, display=true) {
       .catch(err => {
         if (display) alert("Failed to copy:", err);
       });
+}
+
+// Dashboard STAYS as Dashboard
+if (url.match(/^https:\/\/pcti\.instructure\.com\/?(?:\?.*)?$/)) {
+    document.addEventListener('click', (event) => {
+      // Find the closest anchor tag in case the user clicked an element inside the link (like an icon or span)
+      const link = event.target.closest('a');
+    
+      // Ensure it's a valid link with an href attribute
+      if (!link || !link.href) return;
+    
+      // Ignore if the user is already trying to open it in a new tab (Ctrl+Click, Cmd+Click, or Middle-Click)
+      if (event.ctrlKey || event.metaKey || event.button === 1) return;
+    
+      // Prevent the default same-tab navigation
+      event.preventDefault();
+    
+      // Open the URL in a new tab safely
+      window.open(link.href, '_blank', 'noopener,noreferrer');
+    });
 }
 
 function displayDict(dict, delimiter=": ", sep="\n") {
@@ -1568,8 +1588,6 @@ setTimeout(() => {
   // Your phrase
   if (url.startsWith("https://web.kamihq.com/web/viewer.html")) {
       bannerPhrase = "USE SCREEN READER IF BORED!!! ";
-//   } else if (url.startsWith("https://apps.studysync.com") || url.startsWith("https://pcti.instructure.com/courses/24463")) {
-//       bannerPhrase = "this class doesn't want you to succeed. "
   } else if (url.startsWith("https://pcti.instructure.com")) {
       bannerPhrase = "Regardless of if you got an F to an A+, I still give you an S for effort. ❤️ ";
   } else if (url.startsWith("https://ps.pcti.tec.nj.us")) {
