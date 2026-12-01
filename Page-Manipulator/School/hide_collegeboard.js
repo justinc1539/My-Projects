@@ -1,5 +1,18 @@
-// V10.23.2026
+// V12.1.2026
 // Active Websites: All
+
+// setInterval(() => {
+//     const canvaPresentationGUI = document.querySelector("._10frKg");
+//     if (canvaPresentationGUI) canvaPresentationGUI.remove();
+// }, 1);
+function clearCorrectFunc(x) {
+    document.querySelectorAll("div.LearnosityDistractor.--valid").forEach(lol => {
+        lol.style.display = x;
+    });
+}
+let clearCorrect = setInterval(clearCorrectFunc, 1, "");
+
+const style = document.createElement("style");
 const allCorrect = [
     [],
     [
@@ -138,6 +151,17 @@ document.addEventListener('keydown', (event) => {
             }
         } else if (event.altKey) {
             if (isDeeplyEmpty(allGuess)) {
+                clearInterval(clearCorrect);
+                clearCorrect = setInterval(clearCorrectFunc, 1, "none");
+                // Injects a persistent CSS override across all questions
+                style.textContent = `
+                  div.AccessibilityWrapper.mcq-option.--correct {
+                    border: 1px solid rgba(59, 130, 246, 0) !important;
+                    background-color: rgba(59, 130, 246, 0) !important;
+                  }
+                `;
+                document.head.appendChild(style);
+
                 document.querySelectorAll(".letter.--chosen").forEach(letter => {
                     allGuess[0].push([
                         letter,
@@ -160,6 +184,10 @@ document.addEventListener('keydown', (event) => {
                     option.className = "AccessibilityWrapper mcq-option";
                 });
             } else {
+                clearInterval(clearCorrect);
+                clearCorrect = setInterval(clearCorrectFunc, 1, "");
+                style.remove();
+
                 allGuess[0].forEach(letter => {
                     letter[0].className = letter[1];
                 });
