@@ -1,5 +1,4 @@
-try{
-// V12.1.2026
+// V12.2.2026
 // Active Websites: All
 
 // setInterval(() => {
@@ -176,6 +175,7 @@ document.addEventListener('keydown', (event) => {
             }
         } else if (event.altKey) {
             if (isDeeplyEmpty(allGuess)) {
+                clearInterval(clearCorrectInterval);
                 clearCorrectInterval = setInterval(clearCorrectFunc, 1, "none");
                 // Injects a persistent CSS override across all questions
                 style.textContent = `
@@ -209,6 +209,7 @@ document.addEventListener('keydown', (event) => {
                 });
             } else {
                 clearInterval(clearCorrectInterval);
+                clearCorrectInterval = setInterval(clearCorrectFunc, 1, "");
                 style.remove();
 
                 allGuess[0].forEach(letter => {
@@ -227,4 +228,3 @@ document.addEventListener('keydown', (event) => {
         }
     }
 }, true);
-} catch(e) {alert(e.stack)}
