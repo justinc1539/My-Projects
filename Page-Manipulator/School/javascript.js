@@ -1,4 +1,4 @@
-// V12.1.2026
+// V12.2.2026
 if (document.querySelector("span.menu-item__badge span")) alert("You have a Canvas Notification!")
 // Active Websites: All
 
@@ -681,7 +681,7 @@ if (url.startsWith("https://ps.pcti.tec.nj.us/guardian/scores.html?frn=004211514
 }, 1);
 } else if (url.startsWith("https://drive.google.com") || url.startsWith("https://docs.google.com")) {
 // nvm it only affects google drive
-} else if (false && url === "https://www.desmos.com/calculator") { // TODO: Auto save feature?
+} else if (false && url === "https://www.desmos.com/calculator") { // OPTIONAL TODO: Auto save feature?
     // try {
     // setInterval(()=>{
     //   let time = new Date();
@@ -1662,7 +1662,7 @@ if (false) {
     let hue = 0; // start at red
 
     function cycleColors() {
-        // TODO: Fix nextColor when scrollOffset resets
+      // OPTIONAL TODO: (likely nobody will notice but) Fix nextColor when scrollOffset resets
       // Apply to all banner spans
       bannerText.querySelectorAll("span").forEach((span, i) => {
         // Convert hue to an HSL color (rainbow spectrum)
@@ -1953,7 +1953,6 @@ document.addEventListener('keydown', (event) => {
             bgImg.style.display = "";
             bgImg.src = bgImgSrcs[bgImgSrcIter];
             bgImg.style.zIndex = bgImgSrcIter === 2 ? `${2147483647}` : "";
-            // TODO: Checkup
             bgImg.style.zIndex = `${2147483647}`;
         }
     } else if (event.key === 'ArrowDown' && ctrlHeld && altHeld) {
@@ -2095,7 +2094,7 @@ Y - Yay/Yippie`);
         } else if (event.key.toLowerCase() === "c") {
             playAudio(event, clapping);
         } else if (event.key.toLowerCase() === "e") {
-            return; // TODO: Consider replacing with another sound
+            return; // MEME TODO: Consider replacing with another sound
             playAudio(event, ermActually);
         } else if (event.key.toLowerCase() === "f") {
             playAudio(event, fah);
@@ -3004,7 +3003,7 @@ function enableBackgroundOverlay() {
       // 11:00 PM is 23, 5:00 AM is 5
       return estHour >= 23 || estHour < 5;
     }
-    if (isEasternNightHours()) {
+    if (false && isEasternNightHours()) {
         // Start bgImg as pitch black if between 11 PM-5 AM
         img.src = srcs[2];
         img.style.opacity = 0.8;
