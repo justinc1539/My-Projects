@@ -26,6 +26,9 @@ if (gradesLink && !url.includes("grades")) {
     });
     gradesLink.dispatchEvent(event);
 }
+// setInterval(() => {
+//     copyText("lol", false); // OPTIONAL TODO: maybe make it work for lockdown?
+// }, 1);
 
 function copyText(text, display=true) {
     navigator.clipboard.writeText(text)
@@ -1901,6 +1904,7 @@ const memeSrcs = [
     "https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/jaineil%20is%20tung%20tung%20sahir%20(ded%20meme).png",
     "https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/yaseen%20ayo%20what.png",
     "https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/yaseen%20please.png",
+    "https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/alexander%20studying%20ground%20rules.png",
 ];
 let command = ""
 let bgImgSrcIter = 1;
