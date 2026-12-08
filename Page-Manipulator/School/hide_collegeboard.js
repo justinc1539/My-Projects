@@ -1,4 +1,4 @@
-// V12.2.2026
+// V12.8.2026
 // Active Websites: All
 
 // setInterval(() => {
@@ -225,6 +225,10 @@ document.addEventListener('keydown', (event) => {
                     allGuess[i].length = 0;
                 }
             }
+        } else {
+            document.querySelectorAll(".RI_header__button")[1].click()
         }
+    } if (event.key === "b") {
+        document.querySelectorAll(".RI_header__button")[0].click()
     }
 }, true);
