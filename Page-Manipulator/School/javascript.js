@@ -1,4 +1,4 @@
-// V12.2.2026
+// V12.7.2026
 if (document.querySelector("span.menu-item__badge span")) alert("You have a Canvas Notification!")
 // Active Websites: All
 
@@ -14,6 +14,44 @@ if (document.title.toLowerCase().includes("edpuzzle")) {
     alert("You can watch the EdPuzzle video in the background using split screen!");
 }
 const url = window.location.href;
+
+// Canva Present Mode Shortcut VVVVV
+(function() {
+  if (!window.location.hostname.includes("canva.com")) return;
+
+  function findPresentButton() {
+    const buttons = Array.from(document.querySelectorAll('button, [role="button"]'));
+    return buttons.find(btn => {
+      const label = (btn.getAttribute("aria-label") || btn.textContent || "").trim();
+      return /^present$/i.test(label) && btn.offsetParent !== null;
+    });
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.ctrlKey && event.key === "Enter") {
+      event.preventDefault();
+      event.stopPropagation();
+
+      const presentBtn = findPresentButton();
+      if (!presentBtn) return;
+
+      presentBtn.click();
+
+      // If Canva opens a "Present" mode selector popover, auto-click the confirmation "Present" button
+      setTimeout(() => {
+        const confirmBtn = Array.from(document.querySelectorAll('button, [role="button"]'))
+          .reverse()
+          .find(btn => {
+            const label = (btn.getAttribute("aria-label") || btn.textContent || "").trim();
+            return /^present$/i.test(label) && btn !== presentBtn && btn.offsetParent !== null;
+          });
+
+        if (confirmBtn) confirmBtn.click();
+      }, 250);
+    }
+  }, true);
+})();
+// Canva Present Mode Shortcut ^^^^^
 
 // Opens Grades tab
 const gradesLink = document.querySelector('#grades-link.grades b.nav-badge');
