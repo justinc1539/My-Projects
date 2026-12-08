@@ -226,9 +226,13 @@ document.addEventListener('keydown', (event) => {
                 }
             }
         } else {
-            document.querySelectorAll(".RI_header__button")[1].click()
+            document.querySelectorAll(".RI_header__button")[1].click();
         }
     } if (event.key === "b") {
-        document.querySelectorAll(".RI_header__button")[0].click()
+        document.querySelectorAll(".RI_header__button")[0].click();
+    }
+    
+    if (["ArrowLeft", "ArrowRight"].includes(event.key) && !(event.ctrlKey || event.shiftKey || event.altKey)) {
+        document.querySelectorAll(".RI_header__button")[event.key === "ArrowLeft" ? 0 : 1].click()
     }
 }, true);
