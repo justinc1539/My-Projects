@@ -19,12 +19,26 @@ const url = window.location.href;
 (function() {
   if (!window.location.hostname.includes("canva.com")) return;
 
-  function findPresentButton() {
-    const buttons = Array.from(document.querySelectorAll('button, [role="button"]'));
-    return buttons.find(btn => {
-      const label = (btn.getAttribute("aria-label") || btn.textContent || "").trim();
-      return /^present$/i.test(label) && btn.offsetParent !== null;
-    });
+  function findVisibleButton(regex, excludeBtn = null) {
+    return Array.from(document.querySelectorAll('button, [role="button"], [role="menuitem"]'))
+      .find(el => {
+        if (el === excludeBtn || el.offsetParent === null) return false;
+        const label = (el.getAttribute("aria-label") || el.textContent || "").trim();
+        return regex.test(label);
+      });
+  }
+
+  function clickConfirmPresent(initialBtn) {
+    setTimeout(() => {
+      const confirmBtn = Array.from(document.querySelectorAll('button, [role="button"]'))
+        .reverse()
+        .find(el => {
+          if (el === initialBtn || el.offsetParent === null) return false;
+          const label = (el.getAttribute("aria-label") || el.textContent || "").trim();
+          return /^present(\s+full\s*screen)?$/i.test(label);
+        });
+      if (confirmBtn) confirmBtn.click();
+    }, 250);
   }
 
   document.addEventListener("keydown", (event) => {
@@ -32,22 +46,26 @@ const url = window.location.href;
       event.preventDefault();
       event.stopPropagation();
 
-      const presentBtn = findPresentButton();
-      if (!presentBtn) return;
+      // 1. Try direct "Present" button (Presentation designs)
+      const directPresent = findVisibleButton(/^present$/i);
+      if (directPresent) {
+        directPresent.click();
+        clickConfirmPresent(directPresent);
+        return;
+      }
 
-      presentBtn.click();
-
-      // If Canva opens a "Present" mode selector popover, auto-click the confirmation "Present" button
-      setTimeout(() => {
-        const confirmBtn = Array.from(document.querySelectorAll('button, [role="button"]'))
-          .reverse()
-          .find(btn => {
-            const label = (btn.getAttribute("aria-label") || btn.textContent || "").trim();
-            return /^present$/i.test(label) && btn !== presentBtn && btn.offsetParent !== null;
-          });
-
-        if (confirmBtn) confirmBtn.click();
-      }, 250);
+      // 2. Fallback: Open "Share" menu and click "Present" (Posters, Docs, Whiteboards, etc.)
+      const shareBtn = findVisibleButton(/^share$/i);
+      if (shareBtn) {
+        shareBtn.click();
+        setTimeout(() => {
+          const menuPresent = findVisibleButton(/^present/i, shareBtn);
+          if (menuPresent) {
+            menuPresent.click();
+            clickConfirmPresent(menuPresent);
+          }
+        }, 250);
+      }
     }
   }, true);
 })();
