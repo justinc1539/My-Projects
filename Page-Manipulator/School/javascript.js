@@ -2307,7 +2307,7 @@ Y - Yay/Yippie`);
         input.focus();
     }
     if (event.ctrlKey) memeIterMod = Math.max(memeIterMod - 10, 0);
-    if (event.altKey) {memeIterMod = Math.min(memeIterMod + 10, Math.floor(memeSrcs.length/10)*10);
+    if (event.altKey) memeIterMod = Math.min(memeIterMod + 10, Math.floor(memeSrcs.length/10)*10);
 }, { capture: true, passive: false });  // Run this listener during the capture phase instead of the default bubble phase.
 
 // SYMBOL PALETTE VVVVV
