@@ -2201,7 +2201,10 @@ Y - Yay/Yippie`);
             blockEvents(event);
             memeIter = event.code.replace("Digit", "");
             memeIter--;
+            // Make Random Meme
             if (memeIter === -1) memeIter = Math.floor(memeSrcs.length * Math.random());
+            // MEME TODO: Also play random sound effect
+            // Load Meme
             if (memeIter < memeSrcs.length) {
                 if (event.shiftKey) {
                     try{
@@ -2636,6 +2639,7 @@ async function simulateTyping(text, delay = 120) {
 
 // Inspired by the login_success=1 URL parameter every time I get auto-logged out and have to log back in
 if (window.location.href === "https://pcti.instructure.com/?login_success=0") {
+    // https://pcti.instructure.com/login?needs_cookies=1
     while (document.body.firstChild) {
         document.body.removeChild(document.body.firstChild);
     }
