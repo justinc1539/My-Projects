@@ -2086,6 +2086,7 @@ F - Fah
 // MEME TODO: ADD RIZZ SOUND EFFECT
 // MEME TODO: ADD STOP THE CAP
 // MEME TODO: ADD YAWN AUGHHHHHH
+// MEME TODO: ADD YOU'RE A FAKE AND A FRAUD
 G - Get Out
 H - Oh Hell No
 I - This Is Fine
@@ -3134,4 +3135,4 @@ function changeSpeed(speed) {
     } catch(e){alert(e.stack)}
 }
 
-setInterval(() => {changeSpeed(2)}, 1);
+setInterval(() => {changeSpeed(2)}, 1)
