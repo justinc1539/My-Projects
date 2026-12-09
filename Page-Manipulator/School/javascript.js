@@ -1938,6 +1938,8 @@ let ctrlHeld = false
 let altHeld = false
 let soundboardActive = false;
 let permaMemeTimeout;
+let memeIter;
+let memeIterMod = 0;
 const currentMeme = [];
 const audios = [];
 const tempAudios = [];
@@ -1956,6 +1958,7 @@ const memeSrcs = [
     "https://i.makeagif.com/media/9-10-2025/Amta8Q.gif",
     "https://media.tenor.com/bkl4kbX9g8EAAAAM/speedddd.gif",
     "https://preview.redd.it/why-is-she-doing-the-speed-face-v0-86rtkepnukuf1.jpg?width=577&format=pjpg&auto=webp&s=e544d633b907bdcf66c2e663beaf0848c81baf21",
+    "https://cdn-v2.meme.com/memes/son-f09f98adf09f98adf09f98adf09f98adf09f98ad-son-meme/son-f09f98adf09f98adf09f98adf09f98adf09f98ad-son-meme-son-invincible-cartoon-remix.webp",
     "https://media.tenor.com/9IgA6IjB46YAAAAj/yippee.gif",
     "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExM29wZzFweXc1czBleHR2a2Nsbmg0a2x1dDNlcjljcDdxM2QxdzR4NSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/8OYnFrez06yQt9zJFW/giphy.gif",
 
@@ -2200,10 +2203,10 @@ Y - Yay/Yippie`);
 
         else if (/^Digit[0-9]$/.test(event.code)) {
             blockEvents(event);
-            memeIter = event.code.replace("Digit", "");
+            memeIter = Number(event.code.replace("Digit", "")) + memeIterMod;
             memeIter--;
             // Make Random Meme
-            if (memeIter === -1) memeIter = Math.floor(memeSrcs.length * Math.random());
+            if (memeIter === -1) memeIter = Math.floor(memeSrcs.length * Math.random()) + memeIterMod;
             // MEME TODO: Also play random sound effect
             // Load Meme
             if (memeIter < memeSrcs.length) {
@@ -2303,6 +2306,8 @@ Y - Yay/Yippie`);
         blockEvents(event);
         input.focus();
     }
+    if (event.ctrlKey) memeIterMod = Math.max(memeIterMod - 10, 0);
+    if (event.altKey) {memeIterMod = Math.min(memeIterMod + 10, Math.floor(memeSrcs.length/10)*10);
 }, { capture: true, passive: false });  // Run this listener during the capture phase instead of the default bubble phase.
 
 // SYMBOL PALETTE VVVVV
