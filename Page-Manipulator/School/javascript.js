@@ -2080,6 +2080,7 @@ B - Bruh
 C - Clapping
 E - Erm Actually (Loud Kid)
 F - Fah
+// MEME TODO: ADD RIZZ SOUND EFFECT
 // MEME TODO: ADD STOP THE CAP
 // MEME TODO: ADD YAWN AUGHHHHHH
 G - Get Out
