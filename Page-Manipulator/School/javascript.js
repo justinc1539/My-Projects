@@ -1,4 +1,4 @@
-// V12.7.2026
+// V12.9.2026
 if (document.querySelector("span.menu-item__badge span")) alert("You have a Canvas Notification!")
 // Active Websites: All
 
@@ -15,6 +15,12 @@ if (document.title.toLowerCase().includes("edpuzzle")) {
 }
 const url = window.location.href;
 
+/**/ // Canva Hide Present GUI VVVVV
+setInterval(() => {
+    const canvaPresentationGUI = document.querySelector("._10frKg");
+    if (canvaPresentationGUI) canvaPresentationGUI.remove();
+}, 1);
+/**/ // Canva Hide Present GUI ^^^^^
 // Canva Present Mode Shortcut VVVVV
 (function() {
   if (!window.location.hostname.includes("canva.com")) return;
@@ -1961,6 +1967,7 @@ const memeSrcs = [
     "https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/yaseen%20ayo%20what.png",
     "https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/yaseen%20please.png",
     "https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/alexander%20studying%20ground%20rules.png",
+    "https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/he%20def%20cares.gif",
 ];
 let command = ""
 let bgImgSrcIter = 1;
