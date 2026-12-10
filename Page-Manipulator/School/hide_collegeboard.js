@@ -1,10 +1,6 @@
-// V12.8.2026
+// V12.9.2026
 // Active Websites: All
 
-// setInterval(() => {
-//     const canvaPresentationGUI = document.querySelector("._10frKg");
-//     if (canvaPresentationGUI) canvaPresentationGUI.remove();
-// }, 1);
 function clearCorrectFunc(x) {
     document.querySelectorAll("div.LearnosityDistractor.--valid").forEach(lol => {
         lol.style.display = x;
@@ -233,6 +229,10 @@ document.addEventListener('keydown', (event) => {
     }
     
     if (["ArrowLeft", "ArrowRight"].includes(event.key) && !(event.ctrlKey || event.shiftKey || event.altKey)) {
-        document.querySelectorAll(".RI_header__button")[event.key === "ArrowLeft" ? 0 : 1].click()
+        const gradedBackAndNext = document.querySelectorAll(".RI_header__button");
+        if (gradedBackAndNext.length > 0) gradedBackAndNext[event.key === "ArrowLeft" ? 0 : 1].click();
+        document.querySelectorAll("*").forEach(ele => {
+            if (ele.textContent === (event.key === "ArrowLeft" ? "Back" : "Next")) ele.click();
+        })
     }
 }, true);
