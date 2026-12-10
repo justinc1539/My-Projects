@@ -2213,20 +2213,19 @@ Y - Yay/Yippie`);
             if (memeIter < memeSrcs.length) {
                 if (event.shiftKey) {
                     try{
-                    if (currentMeme[0]) {
+                    if (currentMeme[0]) { // Remove same image
                         // 4. Remove the clone temporarily after a set time (e.g., 3 seconds)
-                        currentMeme[0].style.opacity = 0;
-                        currentMeme[0].style.pointerEvents = 'none';
-                        clearTimeout(permaMemeTimeout)
+                        const imgToRemove = currentMeme[0];
+                        imgToRemove.style.opacity = 0;
+                        imgToRemove.style.pointerEvents = 'none';
+                        // clearTimeout(permaMemeTimeout)
                         if (currentMeme[1] === memeIter) {
                             permaMemeTimeout = setTimeout(() => {
-                                // OPTIONAL MEME TODO: WHY DOESN'T THESE COMMANDS RUN!!!!
-                                alert("remove same start")
-                                currentMeme[0].remove(); // or originalImg.parentNode.removeChild(currentMeme[0])
-                                alert("removed same end")
-                            }, 1000*memePopupTime);
+                                imgToRemove.remove(); // or originalImg.parentNode.removeChild(imgToRemove)
+                            }, 1000 * memePopupTime);
+                            // alert(permaMemeTimeout, 1000 * memePopupTime)
                         } else {
-                            currentMeme[0].remove();
+                            imgToRemove.remove();
                         }
                         currentMeme[0] = null;
                     }
@@ -2259,7 +2258,6 @@ Y - Yay/Yippie`);
                         currentMeme[0] = clonedImg;
                         currentMeme[1] = memeIter;
                     } else {
-                        clearTimeout(permaMemeTimeout)
                         currentMeme[1] = null;
                     }
                     } catch(error) {
