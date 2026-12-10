@@ -1948,7 +1948,7 @@ const memes = [];
 const displaySoundboard = false;
 // To include an unblocked meme, upload to GitHub, and copy image address
 const memePopupTime = .5;
-const memeSrcs = [
+const memeSrcs = [ // MEME TODO: For memes with a matching sonud effect, change the string to a list with the meme src & the sound effect, then change "play vine boom obviously" with corresponding sound
     // Online
     "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBSWYR-VQcx1KhAoOh4T5U74hmNauGSVgmmgBnHeECk7U3Z3NbRRrnmBoP:https://i.scdn.co/image/ab67616d00001e02eaf1fcbc9f49682325efe9db&s=10",
     "https://media.tenor.com/nW6YblNGXocAAAAe/an-iq-too-low.png",
@@ -3133,4 +3133,4 @@ function changeSpeed(speed) {
     } catch(e){alert(e.stack)}
 }
 
-setInterval(() => {changeSpeed(2)}, 1)
+setInterval(() => {changeSpeed(2)}, 1);
