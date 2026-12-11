@@ -157,7 +157,7 @@
         }
       }
    
-function runSearch() {
+function runSearch() { // TODO: Make it prevent scrolling on auto updates
         const query = input.value.trim();
         if (!query) {
           matches = [];
