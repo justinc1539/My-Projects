@@ -1,6 +1,32 @@
-// V12.9.2026
+// V12.10.2026
 if (document.querySelector("span.menu-item__badge span")) alert("You have a Canvas Notification!")
 // Active Websites: All
+
+function replaceTextSafely(searchText, replacementText) {
+  const walker = document.createTreeWalker(
+    document.body,
+    NodeFilter.SHOW_TEXT,
+    null,
+    false
+  );
+
+  let node;
+  while ((node = walker.nextNode())) {
+    // Skip <script> and <style> tags so you don't break inline code or CSS
+    const parentTag = node.parentNode?.nodeName;
+    if (parentTag !== 'SCRIPT' && parentTag !== 'STYLE') {
+      node.nodeValue = node.nodeValue.replaceAll(searchText, replacementText);
+    }
+  }
+}
+
+[
+    ["Randolf", "Father"],
+    ["Jennifer", "Mother"],
+    ["Montiel", "M."],
+    ["23 Bond", "Justin's Address"],
+
+].forEach(aList => replaceTextSafely(aList[0], aList[1]));
 
 try {
 // SET ACTIVE WEBSITES TO ALL
@@ -1946,9 +1972,37 @@ const tempAudios = [];
 const videos = [];
 const memes = [];
 const displaySoundboard = false;
+
+// SOUND EFFECTS VVVVV
+const vineBoom = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/vine-boom-hq-longer.mp3');
+const airHorn = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/single-air-horn.mp3');
+const bruh = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/bruh-sound-effect_WstdzdM.mp3');
+const clapping = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/crowd-cheering-applause.mp3');
+const ermActually = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/errrm-actually.mp3');
+const fah = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/fah-perfect-sync.mp3');
+const getOut = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/tuco-get-out.mp3');
+const ohHellNo = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/oh-my-god-bro-oh-hell-nah-man.mp3');
+const thisIsFine = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/fine.mp3');
+const laughingCat = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/cat-laugh-meme-1.mp3');
+const myCalculations = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/according-to-my-calculations.mp3');
+const ohMy = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/oh-my-god-meme.mp3');
+const plsSpeed = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/please-speed-i-need-this.mp3');
+const tungTungSahur = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/tung-tung-sahur.mp3');
+const wTH = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/what-the-hell-meme-sfx.mp3');
+const sixSeven = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/eyyyyyyy-six-seven.mp3');
+const yippie = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/yippie_2IJl9cR.mp3');
+const yayChildren = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/children-yaysound-effect.mp3');
+const lieDetector = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/lie-detector-meme-bassboosted.mp3');
+// SOUND EFFECTS ^^^^^
+
 // To include an unblocked meme, upload to GitHub, and copy image address
 const memePopupTime = .5;
 const memeSrcs = [ // MEME TODO: For memes with a matching sonud effect, change the string to a list with the meme src & the sound effect, then change "play vine boom obviously" with corresponding sound
+    // Oedipus Meme Project
+    ["https://github.com/justinc1539/My-Projects/blob/main/testImgs/oedipus-meme-presentation/episode%201.png?raw=true", vineBoom],
+    "https://github.com/justinc1539/My-Projects/blob/main/testImgs/oedipus-meme-presentation/episode%202.png?raw=true",
+    "https://github.com/justinc1539/My-Projects/blob/main/testImgs/oedipus-meme-presentation/episode%203.png?raw=true",
+
     // Online
     "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBSWYR-VQcx1KhAoOh4T5U74hmNauGSVgmmgBnHeECk7U3Z3NbRRrnmBoP:https://i.scdn.co/image/ab67616d00001e02eaf1fcbc9f49682325efe9db&s=10",
     "https://media.tenor.com/nW6YblNGXocAAAAe/an-iq-too-low.png",
@@ -1960,6 +2014,7 @@ const memeSrcs = [ // MEME TODO: For memes with a matching sonud effect, change 
     "https://preview.redd.it/why-is-she-doing-the-speed-face-v0-86rtkepnukuf1.jpg?width=577&format=pjpg&auto=webp&s=e544d633b907bdcf66c2e663beaf0848c81baf21",
     "https://cdn-v2.meme.com/memes/son-f09f98adf09f98adf09f98adf09f98adf09f98ad-son-meme/son-f09f98adf09f98adf09f98adf09f98adf09f98ad-son-meme-son-invincible-cartoon-remix.webp",
     "https://media.tenor.com/9IgA6IjB46YAAAAj/yippee.gif",
+    "https://us-tuna-sounds-images.voicemod.net/1bca7cd6-638f-465f-8c55-2afba0693e6c-1762215505474.png",
     "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExM29wZzFweXc1czBleHR2a2Nsbmg0a2x1dDNlcjljcDdxM2QxdzR4NSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/8OYnFrez06yQt9zJFW/giphy.gif",
 
     // Personal
@@ -1970,6 +2025,7 @@ const memeSrcs = [ // MEME TODO: For memes with a matching sonud effect, change 
     "https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/yaseen%20ayo%20what.png",
     "https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/yaseen%20please.png",
     "https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/alexander%20studying%20ground%20rules.png",
+    "https://github.com/justinc1539/My-Projects/blob/main/testImgs/alex%20WHAT.png?raw=true",
     "https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/he%20def%20cares.gif",
 ];
 let command = ""
@@ -2165,6 +2221,8 @@ Y - Yay/Yippie`);
             playAudio(event, bruh);
         } else if (event.key.toLowerCase() === "c") {
             playAudio(event, clapping);
+        } else if (event.key.toLowerCase() === "d") {
+            playAudio(event, lieDetector);
         } else if (event.key.toLowerCase() === "e") {
             return; // MEME TODO: Consider replacing with another sound
             playAudio(event, ermActually);
@@ -2965,25 +3023,6 @@ function playVideo(event, videoSrc, memePlayer) {
   memePlayer.currentTime = 0;
   memePlayer.play();
 }
-
-const vineBoom = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/vine-boom-hq-longer.mp3');
-const airHorn = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/single-air-horn.mp3');
-const bruh = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/bruh-sound-effect_WstdzdM.mp3');
-const clapping = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/crowd-cheering-applause.mp3');
-const ermActually = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/errrm-actually.mp3');
-const fah = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/fah-perfect-sync.mp3');
-const getOut = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/tuco-get-out.mp3');
-const ohHellNo = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/oh-my-god-bro-oh-hell-nah-man.mp3');
-const thisIsFine = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/fine.mp3');
-const laughingCat = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/cat-laugh-meme-1.mp3');
-const myCalculations = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/according-to-my-calculations.mp3');
-const ohMy = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/oh-my-god-meme.mp3');
-const plsSpeed = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/please-speed-i-need-this.mp3');
-const tungTungSahur = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/tung-tung-sahur.mp3');
-const wTH = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/what-the-hell-meme-sfx.mp3');
-const sixSeven = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/eyyyyyyy-six-seven.mp3');
-const yippie = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/yippie_2IJl9cR.mp3');
-const yayChildren = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/children-yaysound-effect.mp3');
 
 // 2. Create the video element
 const memePlayer = document.createElement('video');
