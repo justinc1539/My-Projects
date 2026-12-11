@@ -151,14 +151,13 @@
       const closeBtn = document.getElementById('aceSearchClose');
    
       // 5. Query & Scroll Handler
-      function highlightCurrent(doScroll) {
-        if (!doScroll) return;
+      function highlightCurrent() {
         if (currentIndex >= 0 && currentIndex < matches.length) {
           matches[currentIndex].scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
       }
    
-function runSearch(doScroll=true) {
+function runSearch() {
         const query = input.value.trim();
         if (!query) {
           matches = [];
@@ -179,7 +178,7 @@ function runSearch(doScroll=true) {
           if (matches.length > 0) {
             currentIndex = 0;
             counter.textContent = `1 of ${matches.length}`;
-            highlightCurrent(doScroll);
+            highlightCurrent();
           } else {
             currentIndex = -1;
             counter.textContent = '0 of 0';
@@ -196,14 +195,14 @@ function runSearch(doScroll=true) {
         if (matches.length === 0) return;
         currentIndex = (currentIndex - 1 + matches.length) % matches.length;
         counter.textContent = `${currentIndex + 1} of ${matches.length}`;
-        highlightCurrent(doScroll);
+        highlightCurrent();
       });
    
       nextBtn.addEventListener('click', () => {
         if (matches.length === 0) return;
         currentIndex = (currentIndex + 1) % matches.length;
         counter.textContent = `${currentIndex + 1} of ${matches.length}`;
-        highlightCurrent(doScroll);
+        highlightCurrent();
         if (event.isTrusted && matches && matches[currentIndex]) matches[currentIndex].focus();
       });
    
@@ -229,10 +228,16 @@ function runSearch(doScroll=true) {
       closeBtn.addEventListener('click', () => {
         searchBox.classList.toggle('minimized');
       });
+      
+      // Auto update query
+      document.querySelectorAll("select").forEach(select => {
+        select.addEventListener("change", () => {
+          runSearch(false);
+        });
+      });
    
       // Initial Run
-      // setInterval(runSearch, 1000, false); // TODO: Why this no work :(
-      runSearch(false);
+      setTimeout(runSearch, 1000, false);
     })();
 
 (function() {
