@@ -1,4 +1,4 @@
-// V12.10.2026
+// V12.11.2026
 if (document.querySelector("span.menu-item__badge span")) alert("You have a Canvas Notification!")
 // Active Websites: All
 
@@ -1997,14 +1997,14 @@ const lieDetector = new Audio('https://raw.githubusercontent.com/justinc1539/My-
 
 // To include an unblocked meme, upload to GitHub, and copy image address
 const memePopupTime = .5;
-const memeSrcs = [ // MEME TODO: For memes with a matching sonud effect, change the string to a list with the meme src & the sound effect, then change "play vine boom obviously" with corresponding sound
+const memeSrcs = [ // MEME TODO: For memes with a matching sonud effect, change the string to a list with the meme src & the sound effect, then change "Play corresponding sfx (or vine boom)" with corresponding sound
     // Oedipus Meme Project
-    ["https://github.com/justinc1539/My-Projects/blob/main/testImgs/oedipus-meme-presentation/episode%201.png?raw=true", vineBoom],
+    "https://github.com/justinc1539/My-Projects/blob/main/testImgs/oedipus-meme-presentation/episode%201.png?raw=true",
     "https://github.com/justinc1539/My-Projects/blob/main/testImgs/oedipus-meme-presentation/episode%202.png?raw=true",
     "https://github.com/justinc1539/My-Projects/blob/main/testImgs/oedipus-meme-presentation/episode%203.png?raw=true",
 
     // Online
-    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBSWYR-VQcx1KhAoOh4T5U74hmNauGSVgmmgBnHeECk7U3Z3NbRRrnmBoP:https://i.scdn.co/image/ab67616d00001e02eaf1fcbc9f49682325efe9db&s=10",
+    ["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBSWYR-VQcx1KhAoOh4T5U74hmNauGSVgmmgBnHeECk7U3Z3NbRRrnmBoP:https://i.scdn.co/image/ab67616d00001e02eaf1fcbc9f49682325efe9db&s=10", lieDetector],
     "https://media.tenor.com/nW6YblNGXocAAAAe/an-iq-too-low.png",
     "https://media.tenor.com/N8mABRAlDpsAAAAe/get-out-sign-the-doors-right-there-pal.png",
     "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTg12stH_jV6JrXDiJfErZaAyeDT5_UmPqt9cf5YWn3zhYyWOv8sptJjj6p:https://static01.nyt.com/images/2016/08/05/us/05onfire1_xp/05onfire1_xp-articleLarge-v2.jpg%3Fquality%3D75%26auto%3Davif%26disable%3Dupscale&s=10",
@@ -2266,7 +2266,6 @@ Y - Yay/Yippie`);
             memeIter--;
             // Make Random Meme
             if (memeIter === -1) memeIter = Math.floor(memeSrcs.length * Math.random()) + memeIterMod;
-            // MEME TODO: Also play random sound effect
             // Load Meme
             if (memeIter < memeSrcs.length) {
                 if (event.shiftKey) {
@@ -2276,12 +2275,10 @@ Y - Yay/Yippie`);
                         const imgToRemove = currentMeme[0];
                         imgToRemove.style.opacity = 0;
                         imgToRemove.style.pointerEvents = 'none';
-                        // clearTimeout(permaMemeTimeout)
                         if (currentMeme[1] === memeIter) {
                             permaMemeTimeout = setTimeout(() => {
                                 imgToRemove.remove(); // or originalImg.parentNode.removeChild(imgToRemove)
                             }, 1000 * memePopupTime);
-                            // alert(permaMemeTimeout, 1000 * memePopupTime)
                         } else {
                             imgToRemove.remove();
                         }
@@ -2289,8 +2286,8 @@ Y - Yay/Yippie`);
                     }
 
                     if (currentMeme[1] !== memeIter) {
-                        // 1. Play vine boom obviously
-                        playAudio(event, vineBoom);
+                        // 1. Play corresponding sfx (or vine boom)
+                        playAudio(event, Array.isArray(memeSrcs[memeIter]) ? memeSrcs[memeIter][1] : vineBoom);
    
                         // 2. Clone the image (false means shallow copy, which is enough for an <img>)
                         const clonedImg = bgImg.cloneNode(false);
@@ -2298,7 +2295,7 @@ Y - Yay/Yippie`);
                        
                         // Optional: Change an attribute like id or class to prevent duplicate IDs
                         clonedImg.id = 'tempImageClone';
-                        clonedImg.src = memeSrcs[memeIter];
+                        clonedImg.src = Array.isArray(memeSrcs[memeIter]) ? memeSrcs[memeIter][0] : memeSrcs[memeIter];
    
                         clonedImg.style.position = 'fixed';
                         clonedImg.style.top = '0';
@@ -2322,8 +2319,8 @@ Y - Yay/Yippie`);
                         alert(error.stack)
                     }
                 } else {
-                    // 1. Play vine boom obviously
-                    playAudio(event, vineBoom);
+                    // 1. Play corresponding sfx (or vine boom)
+                    playAudio(event, Array.isArray(memeSrcs[memeIter]) ? memeSrcs[memeIter][1] : vineBoom);
 
                     // 2. Clone the image (false means shallow copy, which is enough for an <img>)
                     const clonedImg = bgImg.cloneNode(false);
@@ -2331,7 +2328,7 @@ Y - Yay/Yippie`);
                    
                     // Optional: Change an attribute like id or class to prevent duplicate IDs
                     clonedImg.id = 'tempImageClone';
-                    clonedImg.src = memeSrcs[memeIter];
+                    clonedImg.src = Array.isArray(memeSrcs[memeIter]) ? memeSrcs[memeIter][0] : memeSrcs[memeIter];
 
                     clonedImg.style.position = 'fixed';
                     clonedImg.style.top = '0';
