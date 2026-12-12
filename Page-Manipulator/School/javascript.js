@@ -1,4 +1,4 @@
-// V12.11.2026
+// V12.12.2026
 if (document.querySelector("span.menu-item__badge span")) alert("You have a Canvas Notification!")
 // Active Websites: All
 
@@ -21,11 +21,10 @@ function replaceTextSafely(searchText, replacementText) {
 }
 
 [
-    ["Randolf", "Father"],
-    ["Jennifer", "Mother"],
-    ["Montiel", "M."],
-    ["23 Bond", "Justin's Address"],
-
+    ["UmFuZG9sZg==", "RmF0aGVy"],
+    ["SmVubmlmZXI=", "TW90aGVy"],
+    ["TW9udGllbA==", "TS4="],
+    ["gQm9uZA==", "U29tZXdoZXJlIDY3"],
 ].forEach(aList => replaceTextSafely(aList[0], aList[1]));
 
 try {
@@ -39,7 +38,7 @@ try {
 if (document.title.toLowerCase().includes("edpuzzle")) {
     alert("You can watch the EdPuzzle video in the background using split screen!");
 }
-const url = window.location.href;
+const url = location.href;
 
 /**/ // Canva Hide Present GUI VVVVV
 setInterval(() => {
@@ -49,7 +48,7 @@ setInterval(() => {
 /**/ // Canva Hide Present GUI ^^^^^
 // Canva Present Mode Shortcut VVVVV
 (function() {
-  if (!window.location.hostname.includes("canva.com")) return;
+  if (!location.hostname.includes("canva.com")) return;
 
   function findVisibleButton(regex, excludeBtn = null) {
     return Array.from(document.querySelectorAll('button, [role="button"], [role="menuitem"]'))
@@ -144,7 +143,7 @@ if (url.match(/^https:\/\/pcti\.instructure\.com\/?(?:\?.*)?$/)) {
       event.preventDefault();
     
       // Open the URL in a new tab safely
-      window.open(link.href, '_blank', 'noopener,noreferrer');
+      open(link.href, '_blank', 'noopener,noreferrer');
     });
 }
 
@@ -210,7 +209,7 @@ const box = document.querySelector('.new_bodyS.MuiBox-root.knowt-qr172j');
 
 // Fill out answer
 Object.getOwnPropertyDescriptor(
-    window.HTMLTextAreaElement.prototype,
+    HTMLTextAreaElement.prototype,
     "value"
 ).set.call(box, text);
 box.dispatchEvent(new Event("input", { bubbles: true }));
@@ -228,7 +227,7 @@ box.dispatchEvent(new Event("input", { bubbles: true }));
     const fakeOne = "bG9s";
     const fakeTwo = "dHMgc28gZmFrZSBsb2w=";
     if (localStorage.getItem("SnVzdGluJ3MgS2V5") === codeHSAPI) {
-        const solution = window.pageSpecific.solution;
+        const solution = pageSpecific.solution;
        
         function decodeEscapedString(str) {
             // Step 1: convert \uXXXX → actual characters
@@ -476,7 +475,7 @@ box.dispatchEvent(new Event("input", { bubbles: true }));
     //         try {
     //             for (i = 0; i < 5; i++) {
     //                 document.querySelectorAll(".Button").forEach(el => {
-    //                     if (window.getComputedStyle(el).display !== "none") {
+    //                     if (getComputedStyle(el).display !== "none") {
     //                         el.click();
     //                     }
     //                 });
@@ -1211,7 +1210,7 @@ document.querySelectorAll('span.score-display').forEach(span => {
 const match = url.match(/^https:\/\/pcti\.instructure\.com\/courses\/(\d+)\/grades(?:\?.*)?$/);
 if (match) {
   const courseId = match[1];
-  window.location.href = `https://pcti.instructure.com/courses/${courseId}/grades?grading_period_id=0`;
+  location.href = `https://pcti.instructure.com/courses/${courseId}/grades?grading_period_id=0`;
 }
     } else if (false && /^https:\/\/pcti\.instructure\.com\/courses\/\d+\/grades(?:\?.*)?$/.test(url)) {
     document.querySelectorAll('span.grade').forEach(span => {
@@ -1687,7 +1686,7 @@ setTimeout(() => {
       bannerPhrase = "JUSTIN CHUA IS THE BASED GOAT!!! ";
   }
   bannerPhrase = bannerPhrase.replace(/ /g, "&nbsp;");
-  const repeatCount = Math.ceil(window.innerWidth / bannerPhrase.length / parseFloat(window.getComputedStyle(bannerText).fontSize)) + 3;
+  const repeatCount = Math.ceil(innerWidth / bannerPhrase.length / parseFloat(getComputedStyle(bannerText).fontSize)) + 3;
 
   // Only duplicate it twice so it can loop seamlessly
   bannerText.innerHTML = bannerPhrase.repeat(2*repeatCount);
@@ -1738,7 +1737,7 @@ if (false) {
           return;
       }
    
-      const spanColor = window.getComputedStyle(validSpan).color;
+      const spanColor = getComputedStyle(validSpan).color;
       const spans = bannerText.querySelectorAll("span");
       bannerText.querySelectorAll("span").forEach(span => {
           span.style.color = spanColor;
@@ -1858,10 +1857,10 @@ document.addEventListener("mousemove", e => {
   bit.textContent = trailPhrase[phrase_iter];
   phrase_iter = phrase_iter === trailPhrase.length - 1 ? 0 : phrase_iter + 1;
   bit.className = "floating-bit";
-  const values = window.getComputedStyle(document.body).transform.match(/matrix\(([^)]+)\)/);
+  const values = getComputedStyle(document.body).transform.match(/matrix\(([^)]+)\)/);
   const parts = values[1].split(',').map(v => parseFloat(v.trim()));
-  bit.style.left = `${window.scrollX-parts[4]+clientX-5}px`;
-  bit.style.top =  `${window.scrollY-parts[5]+clientY-10}px`;
+  bit.style.left = `${scrollX-parts[4]+clientX-5}px`;
+  bit.style.top =  `${scrollY-parts[5]+clientY-10}px`;
   trailContainer.appendChild(bit);
 
 //   // Force layout so the browser registers the initial state
@@ -2699,7 +2698,7 @@ async function simulateTyping(text, delay = 120) {
 // SYMBOL PALETTE ^^^^^
 
 // Inspired by the login_success=1 URL parameter every time I get auto-logged out and have to log back in
-if (window.location.href === "https://pcti.instructure.com/?login_success=0") {
+if (location.href === "https://pcti.instructure.com/?login_success=0") {
     // https://pcti.instructure.com/login?needs_cookies=1
     while (document.body.firstChild) {
         document.body.removeChild(document.body.firstChild);
@@ -2959,13 +2958,13 @@ async function getLatestDayType(topic = SCHEDULE_ROOM_TOPIC) {
         offsetY = e.clientY - wrapper.getBoundingClientRect().top;
     });
 
-    window.addEventListener("mousemove", e => {
+    addEventListener("mousemove", e => {
         if (!isDragging) return;
         wrapper.style.left = e.clientX - offsetX + "px";
         wrapper.style.top = e.clientY - offsetY + "px";
     });
 
-    window.addEventListener("mouseup", () => {
+    addEventListener("mouseup", () => {
         isDragging = false;
     });
 })();
@@ -2979,7 +2978,7 @@ document.addEventListener('keyup', (event) => {
     if (soundboardActive) blockEvents(event);
 }, { capture: true, passive: false });
 // Reset state if window loses focus to prevent stuck keys
-window.addEventListener('blur', () => {
+addEventListener('blur', () => {
     ctrlHeld = false;
     altHeld = false;
 });
