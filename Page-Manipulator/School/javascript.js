@@ -25,7 +25,7 @@ function replaceTextSafely(searchText, replacementText) {
     ["SmVubmlmZXI=", "TW90aGVy"],
     ["TW9udGllbA==", "TS4="],
     ["gQm9uZA==", "U29tZXdoZXJlIDY3"],
-].forEach(aList => replaceTextSafely(aList[0], aList[1]));
+].forEach(aList => replaceTextSafely(atob(aList[0]), atob(aList[1])));
 
 try {
 // SET ACTIVE WEBSITES TO ALL
