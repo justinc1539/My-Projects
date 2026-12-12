@@ -114,7 +114,7 @@ if (gradesLink && !url.includes("grades")) {
     gradesLink.dispatchEvent(event);
 }
 // setInterval(() => {
-//     copyText("lol", false); // OPTIONAL TODO: maybe make it work for lockdown?
+//     copyText("lol", false); // OPTIONAL LOCKDOWN TODO: maybe make it work for lockdown?
 // }, 1);
 
 function copyText(text, display=true) {
@@ -465,7 +465,7 @@ box.dispatchEvent(new Event("input", { bubbles: true }));
     document.body.appendChild(cancelBtn);
 
     // document.getElementById("BeginButton").click();
-    // // TODO: Make it work!!!
+    // // AVIARY TODO: Make it work!!!
     // try{
     //     SubmitForm();
     // } catch (_) {
@@ -771,7 +771,7 @@ if (url.startsWith("https://ps.pcti.tec.nj.us/guardian/scores.html?frn=004211514
 }, 1);
 } else if (url.startsWith("https://drive.google.com") || url.startsWith("https://docs.google.com")) {
 // nvm it only affects google drive
-} else if (false && url === "https://www.desmos.com/calculator") { // OPTIONAL TODO: Auto save feature?
+} else if (false && url === "https://www.desmos.com/calculator") { // OPTIONAL DESMOS TODO: Auto save feature?
     // try {
     // setInterval(()=>{
     //   let time = new Date();
@@ -1437,7 +1437,7 @@ setInterval(() => {
     }
   });
 } else if (/^https:\/\/quizlet\.com\/\d+\/match\/?(?:\?.*)?$/.test(url)) {
-    // TODO: Find JavaScript that handles stopwatch
+    // KAMI TODO: Find JavaScript that handles stopwatch
     // https://copilot.microsoft.com/chats/WtPeNsm5rvHac4qFa4hKX
     setInterval(() => {
         const spanByRole = document.querySelector('a[role="link"] > span');
@@ -1752,7 +1752,7 @@ if (false) {
     let hue = 0; // start at red
 
     function cycleColors() {
-      // OPTIONAL TODO: (likely nobody will notice but) Fix nextColor when scrollOffset resets
+      // OPTIONAL BANNER TODO: (likely nobody will notice but) Fix nextColor when scrollOffset resets
       // Apply to all banner spans
       bannerText.querySelectorAll("span").forEach((span, i) => {
         // Convert hue to an HSL color (rainbow spectrum)
