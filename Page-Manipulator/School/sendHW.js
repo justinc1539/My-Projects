@@ -1,4 +1,4 @@
-// V11.18.2026
+// V12.13.2026
 const mode = "Auto";
 const inCanvas = window.location.href.match(/^https:\/\/pcti\.instructure\.com\/?(?:\?.*)?$/);
 if (mode === "Send" || (mode === "Auto" && inCanvas)) {
@@ -78,28 +78,25 @@ if (mode === "Send" || (mode === "Auto" && inCanvas)) {
         const topic = "so-i-stop-watching-youtube-432573654749862756";
       const response = await fetch(`https://ntfy.sh/${topic}/json?poll=1&since=latest`);
       const rawText = await response.text();
-   
-      if (!rawText.trim()) {
-        return alert("No text was found!");
-      }
-   
-      const lines = rawText.trim().split("\n");
-      const packet = JSON.parse(lines[lines.length - 1]);
-   
-      if (packet.event !== "message") {
-        return alert("Latest packet was not a message.");
-      }
-   
       let message;
-      try {
-        const parsed = JSON.parse(packet.message);
-        // alert(parsed.text ?? packet.message);
-        message = parsed.text ?? packet.message;
-      } catch {
-        // alert(packet.message);
-        message = packet.message;
+   
+      if (rawText.trim()) {
+        const lines = rawText.trim().split("\n");
+        const packet = JSON.parse(lines[lines.length - 1]);
+        
+        if (packet.event !== "message") {
+            return alert("Latest packet was not a message.");
+        }
+
+        try {
+            const parsed = JSON.parse(packet.message);
+            message = parsed.text ?? packet.message;
+        } catch {
+            message = packet.message;
+        }
+      } else {
+          message = "No text was found!";
       }
-    //   alert(message) // TODO: make todoBox for todo list
      
         // Black Time Box Window
         (function() {
