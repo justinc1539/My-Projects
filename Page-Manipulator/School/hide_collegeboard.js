@@ -1,4 +1,4 @@
-// V12.9.2026
+// V12.14.2026
 // Active Websites: All
 
 function clearCorrectFunc(x) {
@@ -20,6 +20,21 @@ function allCorrectFunc(x) {
     });
 }
 let allCorrectInterval;
+
+function inputChoice(num) {
+    const event = new KeyboardEvent('keydown', {
+      key: num, // On some US keyboards, Shift+1 produces '!'
+      code: `Digit${num}`,
+      keyCode: 48 + Number(num), // Included for legacy browser/library compatibility
+      which: 48 + Number(num),
+      ctrlKey: true,
+      shiftKey: true,
+      bubbles: true,
+      cancelable: true
+    });
+    
+    document.dispatchEvent(event);
+}
 
 const style = document.createElement("style");
 const allCorrect = [
@@ -234,5 +249,9 @@ document.addEventListener('keydown', (event) => {
         document.querySelectorAll("*").forEach(ele => {
             if (ele.textContent === (event.key === "ArrowLeft" ? "Back" : "Next")) ele.click();
         })
+    }
+
+    if (["1", "2", "3", "4"].includes(event.key)) {
+        inputChoice(event.key)
     }
 }, true);
