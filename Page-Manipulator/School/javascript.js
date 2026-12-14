@@ -1,4 +1,4 @@
-// V12.12.2026
+// V12.13.2026
 if (document.querySelector("span.menu-item__badge span")) alert("You have a Canvas Notification!")
 // Active Websites: All
 
@@ -21,11 +21,11 @@ function replaceTextSafely(searchText, replacementText) {
 }
 
 [
-    ["UmFuZG9sZg==", "RmF0aGVy"],
-    ["SmVubmlmZXI=", "TW90aGVy"],
-    ["TW9udGllbA==", "TS4="],
-    ["gQm9uZA==", "U29tZXdoZXJlIDY3"],
-].forEach(aList => replaceTextSafely(atob(aList[0]), atob(aList[1])));
+    ["Randolf", "Father"],
+    ["Jennifer", "Mother"],
+    ["Montiel", "M."],
+    ["23 Bond", "Justin's Address"],
+].forEach(aList => replaceTextSafely(aList[0], aList[1]));
 
 try {
 // SET ACTIVE WEBSITES TO ALL
@@ -38,7 +38,7 @@ try {
 if (document.title.toLowerCase().includes("edpuzzle")) {
     alert("You can watch the EdPuzzle video in the background using split screen!");
 }
-const url = location.href;
+const url = window.location.href;
 
 /**/ // Canva Hide Present GUI VVVVV
 setInterval(() => {
@@ -48,7 +48,7 @@ setInterval(() => {
 /**/ // Canva Hide Present GUI ^^^^^
 // Canva Present Mode Shortcut VVVVV
 (function() {
-  if (!location.hostname.includes("canva.com")) return;
+  if (!window.location.hostname.includes("canva.com")) return;
 
   function findVisibleButton(regex, excludeBtn = null) {
     return Array.from(document.querySelectorAll('button, [role="button"], [role="menuitem"]'))
@@ -114,7 +114,7 @@ if (gradesLink && !url.includes("grades")) {
     gradesLink.dispatchEvent(event);
 }
 // setInterval(() => {
-//     copyText("lol", false); // OPTIONAL LOCKDOWN TODO: maybe make it work for lockdown?
+//     copyText("lol", false); // OPTIONAL TODO: maybe make it work for lockdown?
 // }, 1);
 
 function copyText(text, display=true) {
@@ -143,7 +143,7 @@ if (url.match(/^https:\/\/pcti\.instructure\.com\/?(?:\?.*)?$/)) {
       event.preventDefault();
     
       // Open the URL in a new tab safely
-      open(link.href, '_blank', 'noopener,noreferrer');
+      window.open(link.href, '_blank', 'noopener,noreferrer');
     });
 }
 
@@ -209,7 +209,7 @@ const box = document.querySelector('.new_bodyS.MuiBox-root.knowt-qr172j');
 
 // Fill out answer
 Object.getOwnPropertyDescriptor(
-    HTMLTextAreaElement.prototype,
+    window.HTMLTextAreaElement.prototype,
     "value"
 ).set.call(box, text);
 box.dispatchEvent(new Event("input", { bubbles: true }));
@@ -227,7 +227,7 @@ box.dispatchEvent(new Event("input", { bubbles: true }));
     const fakeOne = "bG9s";
     const fakeTwo = "dHMgc28gZmFrZSBsb2w=";
     if (localStorage.getItem("SnVzdGluJ3MgS2V5") === codeHSAPI) {
-        const solution = pageSpecific.solution;
+        const solution = window.pageSpecific.solution;
        
         function decodeEscapedString(str) {
             // Step 1: convert \uXXXX → actual characters
@@ -465,7 +465,7 @@ box.dispatchEvent(new Event("input", { bubbles: true }));
     document.body.appendChild(cancelBtn);
 
     // document.getElementById("BeginButton").click();
-    // // AVIARY TODO: Make it work!!!
+    // // TODO: Make it work!!!
     // try{
     //     SubmitForm();
     // } catch (_) {
@@ -475,7 +475,7 @@ box.dispatchEvent(new Event("input", { bubbles: true }));
     //         try {
     //             for (i = 0; i < 5; i++) {
     //                 document.querySelectorAll(".Button").forEach(el => {
-    //                     if (getComputedStyle(el).display !== "none") {
+    //                     if (window.getComputedStyle(el).display !== "none") {
     //                         el.click();
     //                     }
     //                 });
@@ -771,7 +771,7 @@ if (url.startsWith("https://ps.pcti.tec.nj.us/guardian/scores.html?frn=004211514
 }, 1);
 } else if (url.startsWith("https://drive.google.com") || url.startsWith("https://docs.google.com")) {
 // nvm it only affects google drive
-} else if (false && url === "https://www.desmos.com/calculator") { // OPTIONAL DESMOS TODO: Auto save feature?
+} else if (false && url === "https://www.desmos.com/calculator") { // OPTIONAL TODO: Auto save feature?
     // try {
     // setInterval(()=>{
     //   let time = new Date();
@@ -1210,7 +1210,7 @@ document.querySelectorAll('span.score-display').forEach(span => {
 const match = url.match(/^https:\/\/pcti\.instructure\.com\/courses\/(\d+)\/grades(?:\?.*)?$/);
 if (match) {
   const courseId = match[1];
-  location.href = `https://pcti.instructure.com/courses/${courseId}/grades?grading_period_id=0`;
+  window.location.href = `https://pcti.instructure.com/courses/${courseId}/grades?grading_period_id=0`;
 }
     } else if (false && /^https:\/\/pcti\.instructure\.com\/courses\/\d+\/grades(?:\?.*)?$/.test(url)) {
     document.querySelectorAll('span.grade').forEach(span => {
@@ -1437,7 +1437,7 @@ setInterval(() => {
     }
   });
 } else if (/^https:\/\/quizlet\.com\/\d+\/match\/?(?:\?.*)?$/.test(url)) {
-    // KAMI TODO: Find JavaScript that handles stopwatch
+    // TODO: Find JavaScript that handles stopwatch
     // https://copilot.microsoft.com/chats/WtPeNsm5rvHac4qFa4hKX
     setInterval(() => {
         const spanByRole = document.querySelector('a[role="link"] > span');
@@ -1686,7 +1686,7 @@ setTimeout(() => {
       bannerPhrase = "JUSTIN CHUA IS THE BASED GOAT!!! ";
   }
   bannerPhrase = bannerPhrase.replace(/ /g, "&nbsp;");
-  const repeatCount = Math.ceil(innerWidth / bannerPhrase.length / parseFloat(getComputedStyle(bannerText).fontSize)) + 3;
+  const repeatCount = Math.ceil(window.innerWidth / bannerPhrase.length / parseFloat(window.getComputedStyle(bannerText).fontSize)) + 3;
 
   // Only duplicate it twice so it can loop seamlessly
   bannerText.innerHTML = bannerPhrase.repeat(2*repeatCount);
@@ -1737,7 +1737,7 @@ if (false) {
           return;
       }
    
-      const spanColor = getComputedStyle(validSpan).color;
+      const spanColor = window.getComputedStyle(validSpan).color;
       const spans = bannerText.querySelectorAll("span");
       bannerText.querySelectorAll("span").forEach(span => {
           span.style.color = spanColor;
@@ -1752,7 +1752,7 @@ if (false) {
     let hue = 0; // start at red
 
     function cycleColors() {
-      // OPTIONAL BANNER TODO: (likely nobody will notice but) Fix nextColor when scrollOffset resets
+      // OPTIONAL TODO: (likely nobody will notice but) Fix nextColor when scrollOffset resets
       // Apply to all banner spans
       bannerText.querySelectorAll("span").forEach((span, i) => {
         // Convert hue to an HSL color (rainbow spectrum)
@@ -1857,10 +1857,10 @@ document.addEventListener("mousemove", e => {
   bit.textContent = trailPhrase[phrase_iter];
   phrase_iter = phrase_iter === trailPhrase.length - 1 ? 0 : phrase_iter + 1;
   bit.className = "floating-bit";
-  const values = getComputedStyle(document.body).transform.match(/matrix\(([^)]+)\)/);
+  const values = window.getComputedStyle(document.body).transform.match(/matrix\(([^)]+)\)/);
   const parts = values[1].split(',').map(v => parseFloat(v.trim()));
-  bit.style.left = `${scrollX-parts[4]+clientX-5}px`;
-  bit.style.top =  `${scrollY-parts[5]+clientY-10}px`;
+  bit.style.left = `${window.scrollX-parts[4]+clientX-5}px`;
+  bit.style.top =  `${window.scrollY-parts[5]+clientY-10}px`;
   trailContainer.appendChild(bit);
 
 //   // Force layout so the browser registers the initial state
@@ -1970,6 +1970,7 @@ const audios = [];
 const tempAudios = [];
 const videos = [];
 const memes = [];
+const memesQue = [];
 const displaySoundboard = false;
 
 // SOUND EFFECTS VVVVV
@@ -1996,7 +1997,7 @@ const lieDetector = new Audio('https://raw.githubusercontent.com/justinc1539/My-
 
 // To include an unblocked meme, upload to GitHub, and copy image address
 const memePopupTime = .5;
-const memeSrcs = [ // MEME TODO: For memes with a matching sonud effect, change the string to a list with the meme src & the sound effect, then change "Play corresponding sfx (or vine boom)" with corresponding sound
+const memeSrcs = [
     // Oedipus Meme Project
     "https://github.com/justinc1539/My-Projects/blob/main/testImgs/oedipus-meme-presentation/episode%201.png?raw=true",
     "https://github.com/justinc1539/My-Projects/blob/main/testImgs/oedipus-meme-presentation/episode%202.png?raw=true",
@@ -2004,7 +2005,16 @@ const memeSrcs = [ // MEME TODO: For memes with a matching sonud effect, change 
     "https://github.com/justinc1539/My-Projects/blob/main/testImgs/pov%20i%20am%20chosen%20to%20present.png?raw=true",
 
     // Online
-    ["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBSWYR-VQcx1KhAoOh4T5U74hmNauGSVgmmgBnHeECk7U3Z3NbRRrnmBoP:https://i.scdn.co/image/ab67616d00001e02eaf1fcbc9f49682325efe9db&s=10", tungTungSahur],
+    [[ // MEME TODO: Make compilation
+        "https://media.tenor.com/DFdOu0grKoIAAAAM/shocked-dog-huh.gif",
+        "https://i.imgflip.com/4sbwca.jpg",
+        "https://i.imgflip.com/1476d.jpg",
+        "https://imgflip.com/s/meme/Unsettled-Tom.jpg",
+        "https://i.imgflip.com/6g0scf.jpg",
+        "https://i.imgflip.com/9gsy48.jpg",
+        "https://i.kym-cdn.com/entries/icons/original/000/041/895/AALIYAH_WROTE_JAY_AN_APOLOGY_LETTER%F0%9F%93%83__MARK_WANT_DESIREE_AND_HANNAH!%F0%9F%98%B1_4-32_screenshot_(1).jpg",
+    ]],
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTL9iW7HOvUEtnZK1_qMCs_1DLQMPV_2P2SobqidTnba0DPz-Dkgd0GRae1:https://ih1.redbubble.net/image.6158207806.4560/bg,f8f8f8-flat,750x,075,f-pad,750x1000,f8f8f8.webp&s=10",
     "https://media.tenor.com/nW6YblNGXocAAAAe/an-iq-too-low.png",
     ["https://media.tenor.com/N8mABRAlDpsAAAAe/get-out-sign-the-doors-right-there-pal.png", getOut],
     ["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTg12stH_jV6JrXDiJfErZaAyeDT5_UmPqt9cf5YWn3zhYyWOv8sptJjj6p:https://static01.nyt.com/images/2016/08/05/us/05onfire1_xp/05onfire1_xp-articleLarge-v2.jpg%3Fquality%3D75%26auto%3Davif%26disable%3Dupscale&s=10", thisIsFine],
@@ -2013,6 +2023,7 @@ const memeSrcs = [ // MEME TODO: For memes with a matching sonud effect, change 
     ["https://media.tenor.com/bkl4kbX9g8EAAAAM/speedddd.gif", plsSpeed],
     ["https://preview.redd.it/why-is-she-doing-the-speed-face-v0-86rtkepnukuf1.jpg?width=577&format=pjpg&auto=webp&s=e544d633b907bdcf66c2e663beaf0848c81baf21", plsSpeed],
     "https://cdn-v2.meme.com/memes/son-f09f98adf09f98adf09f98adf09f98adf09f98ad-son-meme/son-f09f98adf09f98adf09f98adf09f98adf09f98ad-son-meme-son-invincible-cartoon-remix.webp",
+    ["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBSWYR-VQcx1KhAoOh4T5U74hmNauGSVgmmgBnHeECk7U3Z3NbRRrnmBoP:https://i.scdn.co/image/ab67616d00001e02eaf1fcbc9f49682325efe9db&s=10", tungTungSahur],
     ["https://media.tenor.com/9IgA6IjB46YAAAAj/yippee.gif", yippie],
     ["https://us-tuna-sounds-images.voicemod.net/1bca7cd6-638f-465f-8c55-2afba0693e6c-1762215505474.png", lieDetector],
     ["https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExM29wZzFweXc1czBleHR2a2Nsbmg0a2x1dDNlcjljcDdxM2QxdzR4NSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/8OYnFrez06yQt9zJFW/giphy.gif", myCalculations],
@@ -2150,7 +2161,7 @@ L - Laughing Cat
 M - According to my calculations
 O - Oohhhhh my
 P - Please Speed
-S - Oh Brother This Guy Stinks
+S - Stop the Cap/Oh Brother This Guy Stinks
 T - Tung Tung Sahur
 W - What the helllll
 X - Six Seven
@@ -2178,6 +2189,8 @@ Y - Yay/Yippie`);
             memePlayer.style.display = "none";
             memes.forEach(meme => meme.remove());
             memes.length = 0;
+            memesQue.forEach(memeTimeout => clearTimeout(memeTimeout));
+            memesQue.length = 0;
             currentMeme[0] = null;
             currentMeme[1] = null;
             if (displaySoundboard) alert("Soundboard Off");
@@ -2208,6 +2221,8 @@ Y - Yay/Yippie`);
             memePlayer.style.display = "none";
             memes.forEach(meme => meme.remove());
             memes.length = 0;
+            memesQue.forEach(memeTimeout => clearTimeout(memeTimeout));
+            memesQue.length = 0;
             currentMeme[0] = null;
             currentMeme[1] = null;
         }
@@ -2268,7 +2283,7 @@ Y - Yay/Yippie`);
             if (memeIter === -1) memeIter = Math.floor(memeSrcs.length * Math.random()) + memeIterMod;
             // Load Meme
             if (memeIter < memeSrcs.length) {
-                if (event.shiftKey) {
+                if (event.shiftKey) { // Permanent Image
                     try{
                     if (currentMeme[0]) { // Remove same image
                         // 4. Remove the clone temporarily after a set time (e.g., 3 seconds)
@@ -2287,7 +2302,7 @@ Y - Yay/Yippie`);
 
                     if (currentMeme[1] !== memeIter) {
                         // 1. Play corresponding sfx (or vine boom)
-                        playAudio(event, Array.isArray(memeSrcs[memeIter]) ? memeSrcs[memeIter][1] : vineBoom);
+                        playAudio(event, Array.isArray(memeSrcs[memeIter]) && memeSrcs[memeIter][1] ? memeSrcs[memeIter][1] : vineBoom);
    
                         // 2. Clone the image (false means shallow copy, which is enough for an <img>)
                         const clonedImg = bgImg.cloneNode(false);
@@ -2318,39 +2333,79 @@ Y - Yay/Yippie`);
                     } catch(error) {
                         alert(error.stack)
                     }
-                } else {
-                    // 1. Play corresponding sfx (or vine boom)
-                    playAudio(event, Array.isArray(memeSrcs[memeIter]) ? memeSrcs[memeIter][1] : vineBoom);
+                } else { // Temporary Image
+                    if (Array.isArray(memeSrcs[memeIter]) && Array.isArray(memeSrcs[memeIter][0])) {
+                        // Meme compilation
+                        memeSrcs[memeIter][0].forEach((memeSrc, iter) => {
+                            memesQue.push(setTimeout(() => {
+                                // 1. Play corresponding sfx (or vine boom)
+                                playAudio(event, Array.isArray(memeSrcs[memeIter]) && memeSrcs[memeIter][1] ? memeSrcs[memeIter][1] : vineBoom);
 
-                    // 2. Clone the image (false means shallow copy, which is enough for an <img>)
-                    const clonedImg = bgImg.cloneNode(false);
-                    memes.push(clonedImg);
-                   
-                    // Optional: Change an attribute like id or class to prevent duplicate IDs
-                    clonedImg.id = 'tempImageClone';
-                    clonedImg.src = Array.isArray(memeSrcs[memeIter]) ? memeSrcs[memeIter][0] : memeSrcs[memeIter];
+                                // 2. Clone the image (false means shallow copy, which is enough for an <img>)
+                                const clonedImg = bgImg.cloneNode(false);
+                                memes.push(clonedImg);
+                               
+                                // Optional: Change an attribute like id or class to prevent duplicate IDs
+                                clonedImg.id = 'tempImageClone';
+                                clonedImg.src = memeSrc;
+            
+                                clonedImg.style.position = 'fixed';
+                                clonedImg.style.top = '0';
+                                clonedImg.style.left = '0';
+                                clonedImg.style.width = '100vw';
+                                clonedImg.style.height = '100vh';
+                                clonedImg.style.objectFit = 'fill'; // Distorts the image to fit exact dimensions
+                                clonedImg.style.pointerEvents = 'none'; // Optional: lets clicks pass through
+            
+                                clonedImg.style.opacity = 1;
+                                clonedImg.style.transition = `opacity ${memePopupTime}s ease-in-out`;
 
-                    clonedImg.style.position = 'fixed';
-                    clonedImg.style.top = '0';
-                    clonedImg.style.left = '0';
-                    clonedImg.style.width = '100vw';
-                    clonedImg.style.height = '100vh';
-                    clonedImg.style.objectFit = 'fill'; // Distorts the image to fit exact dimensions
-                    clonedImg.style.pointerEvents = 'none'; // Optional: lets clicks pass through
+                                // 3. Temporarily append the clone to the DOM (e.g., inside the body or a container)
+                                document.body.appendChild(clonedImg);
 
-                    clonedImg.style.opacity = 1;
-                    clonedImg.style.transition = `opacity ${memePopupTime}s ease-in-out`;
-                   
-                    // 3. Temporarily append the clone to the DOM (e.g., inside the body or a container)
-                    document.body.appendChild(clonedImg);
+                                // 4. Remove the clone temporarily after a set time (e.g., 3 seconds)
+                                setTimeout(() => {
+                                  clonedImg.style.opacity = 0;
+                                  setTimeout(() => {
+                                    clonedImg.remove(); // or originalImg.parentNode.removeChild(clonedImg)
+                                  }, 1000*memePopupTime);
+                                }, 500);
+                            }, 250 * iter));
+                        });
+                    } else {
+                        // 1. Play corresponding sfx (or vine boom)
+                        playAudio(event, Array.isArray(memeSrcs[memeIter]) && memeSrcs[memeIter][1] ? memeSrcs[memeIter][1] : vineBoom);
 
-                    // 4. Remove the clone temporarily after a set time (e.g., 3 seconds)
-                    setTimeout(() => {
-                      clonedImg.style.opacity = 0;
-                      setTimeout(() => {
-                        clonedImg.remove(); // or originalImg.parentNode.removeChild(clonedImg)
-                      }, 1000*memePopupTime);
-                    }, 500);
+                        // 2. Clone the image (false means shallow copy, which is enough for an <img>)
+                        const clonedImg = bgImg.cloneNode(false);
+                        memes.push(clonedImg);
+                       
+                        // Optional: Change an attribute like id or class to prevent duplicate IDs
+                        clonedImg.id = 'tempImageClone';
+                        clonedImg.src = Array.isArray(memeSrcs[memeIter]) ? memeSrcs[memeIter][0] : memeSrcs[memeIter];
+    
+                        clonedImg.style.position = 'fixed';
+                        clonedImg.style.top = '0';
+                        clonedImg.style.left = '0';
+                        clonedImg.style.width = '100vw';
+                        clonedImg.style.height = '100vh';
+                        clonedImg.style.objectFit = 'fill'; // Distorts the image to fit exact dimensions
+                        clonedImg.style.pointerEvents = 'none'; // Optional: lets clicks pass through
+    
+                        clonedImg.style.opacity = 1;
+                        clonedImg.style.transition = `opacity ${memePopupTime}s ease-in-out`;
+                       
+                        // 3. Temporarily append the clone to the DOM (e.g., inside the body or a container)
+                        document.body.appendChild(clonedImg);
+    
+                        // 4. Remove the clone temporarily after a set time (e.g., 3 seconds)
+                        setTimeout(() => {
+                          clonedImg.style.opacity = 0;
+                          setTimeout(() => {
+                            clonedImg.remove(); // or originalImg.parentNode.removeChild(clonedImg)
+                          }, 1000*memePopupTime);
+                        }, 500);
+                    }
                 }
             }
         }
@@ -2698,7 +2753,7 @@ async function simulateTyping(text, delay = 120) {
 // SYMBOL PALETTE ^^^^^
 
 // Inspired by the login_success=1 URL parameter every time I get auto-logged out and have to log back in
-if (location.href === "https://pcti.instructure.com/?login_success=0") {
+if (window.location.href === "https://pcti.instructure.com/?login_success=0") {
     // https://pcti.instructure.com/login?needs_cookies=1
     while (document.body.firstChild) {
         document.body.removeChild(document.body.firstChild);
@@ -2958,13 +3013,13 @@ async function getLatestDayType(topic = SCHEDULE_ROOM_TOPIC) {
         offsetY = e.clientY - wrapper.getBoundingClientRect().top;
     });
 
-    addEventListener("mousemove", e => {
+    window.addEventListener("mousemove", e => {
         if (!isDragging) return;
         wrapper.style.left = e.clientX - offsetX + "px";
         wrapper.style.top = e.clientY - offsetY + "px";
     });
 
-    addEventListener("mouseup", () => {
+    window.addEventListener("mouseup", () => {
         isDragging = false;
     });
 })();
@@ -2978,7 +3033,7 @@ document.addEventListener('keyup', (event) => {
     if (soundboardActive) blockEvents(event);
 }, { capture: true, passive: false });
 // Reset state if window loses focus to prevent stuck keys
-addEventListener('blur', () => {
+window.addEventListener('blur', () => {
     ctrlHeld = false;
     altHeld = false;
 });
