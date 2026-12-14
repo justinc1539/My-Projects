@@ -1,4 +1,4 @@
-// V12.13.2026
+// V12.14.2026
 if (document.querySelector("span.menu-item__badge span")) alert("You have a Canvas Notification!")
 // Active Websites: All
 
@@ -2016,8 +2016,8 @@ const memeSrcs = [
     ]],
     "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTL9iW7HOvUEtnZK1_qMCs_1DLQMPV_2P2SobqidTnba0DPz-Dkgd0GRae1:https://ih1.redbubble.net/image.6158207806.4560/bg,f8f8f8-flat,750x,075,f-pad,750x1000,f8f8f8.webp&s=10",
     "https://media.tenor.com/nW6YblNGXocAAAAe/an-iq-too-low.png",
-    ["https://media.tenor.com/N8mABRAlDpsAAAAe/get-out-sign-the-doors-right-there-pal.png", getOut],
-    ["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTg12stH_jV6JrXDiJfErZaAyeDT5_UmPqt9cf5YWn3zhYyWOv8sptJjj6p:https://static01.nyt.com/images/2016/08/05/us/05onfire1_xp/05onfire1_xp-articleLarge-v2.jpg%3Fquality%3D75%26auto%3Davif%26disable%3Dupscale&s=10", thisIsFine],
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRH-M4gNMdonPBuCaQMIVW-wrmej88ReXrOixswJ_0_8EFzya8KvkyrA_xO:https://mediaproxy.tvtropes.org/width/1200/https://static.tvtropes.org/pmwiki/pub/images/img_1276_0.png&s=10",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSV1ewI-SiTmYlFNuheoVAgB6C94ub2zEAbNmAYMOOGBpCvOjgZZOUrXIU:https://mediaproxy.tvtropes.org/width/1200/https://static.tvtropes.org/pmwiki/pub/images/1000012853.png&s=10",
     ["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkXEEKvdNUKHs7yD1UZKwNRvzcnD6NPWbeonkCgyPMFA&s", laughingCat],
     ["https://i.makeagif.com/media/9-10-2025/Amta8Q.gif", sixSeven],
     ["https://media.tenor.com/bkl4kbX9g8EAAAAM/speedddd.gif", plsSpeed],
@@ -2027,6 +2027,8 @@ const memeSrcs = [
     ["https://media.tenor.com/9IgA6IjB46YAAAAj/yippee.gif", yippie],
     ["https://us-tuna-sounds-images.voicemod.net/1bca7cd6-638f-465f-8c55-2afba0693e6c-1762215505474.png", lieDetector],
     ["https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExM29wZzFweXc1czBleHR2a2Nsbmg0a2x1dDNlcjljcDdxM2QxdzR4NSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/8OYnFrez06yQt9zJFW/giphy.gif", myCalculations],
+    ["https://media.tenor.com/N8mABRAlDpsAAAAe/get-out-sign-the-doors-right-there-pal.png", getOut],
+    ["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTg12stH_jV6JrXDiJfErZaAyeDT5_UmPqt9cf5YWn3zhYyWOv8sptJjj6p:https://static01.nyt.com/images/2016/08/05/us/05onfire1_xp/05onfire1_xp-articleLarge-v2.jpg%3Fquality%3D75%26auto%3Davif%26disable%3Dupscale&s=10", thisIsFine],
 
     // Personal
     ["https://raw.githubusercontent.com/justinc1539/My-Projects/a370f62da3a0749703db518aa0d72f12ff619f06/salih%20slimed.PNG", ohMy],
@@ -2258,8 +2260,8 @@ Y - Yay/Yippie`);
         } else if (event.key.toLowerCase() === "p") {
             playAudio(event, plsSpeed);
         } else if (event.key.toLowerCase() === "s") {
-            // Source: "https://vlipsy.com/clips/spongebob-squarepants-oh-brother-this-guy-stinks-8KvJYoBR"
-            playVideo(event, thisGuyStinks, memePlayer);
+            // playVideo(event, thisGuyStinks, memePlayer);
+            playVideo(event, stopTheCap, memePlayer);
         } else if (event.key.toLowerCase() === "t") {
             playAudio(event, tungTungSahur);
         } else if (event.key.toLowerCase() === "w") {
@@ -2471,7 +2473,7 @@ async function simulateTyping(text, delay = 120) {
 
     // Math Operators & Calculus
     { char: '≠', name: 'not equal' }, { char: '±', name: 'plus minus' }, { char: '∓', name: 'minus plus' },
-    { char: '×', name: 'multiply/times' }, { char: '÷', name: 'divide' }, { char: '√', name: 'square root/radical/check' },
+    { char: '×', name: 'multiply/times' }, { char: '÷', name: 'divide' }, { char: '√', name: 'square root/radical/check/sqrt' },
     { char: 'ⁿ√', name: 'n-th root' }, { char: '∞', name: 'infinity' }, { char: '∫', name: 'integral' },
     { char: '∑', name: 'summation' }, { char: '∏', name: 'product' }, { char: '∂', name: 'partial derivative' },
     { char: '∇', name: 'nabla/gradient/del/upside-down triangle' }, { char: '≈', name: 'approximately equal to' }, { char: '≡', name: 'identical equivalent' },
@@ -3100,6 +3102,8 @@ memePlayer.addEventListener('ended', () => {
 
 // const thisGuyStinks = "https://vlipsy.com/clips/spongebob-squarepants-oh-brother-this-guy-stinks-8KvJYoBR";
 const thisGuyStinks = "https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/360p-watermark.mp4";
+// const stopTheCap = "https://vlipsy.com/clips/cut-the-cap-OlvKttjx";
+const stopTheCap = "https://github.com/justinc1539/My-Projects/raw/refs/heads/main/testImgs/vlipsy-cut-the-cap-OlvKttjx.mp4";
 // ^^^^^ FOR SOUNDBOARD
 
 function enableBackgroundOverlay() {
