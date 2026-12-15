@@ -3066,14 +3066,16 @@ function playVideo(event, videoSrc, memePlayer) {
   if (event.shiftKey) {
       memePlayer = memePlayer.cloneNode(true);
       videos.push(memePlayer);
-      // 3. Assemble and inject into the DOM
-      document.body.appendChild(memePlayer);
-   
-      // 4. Remove the element automatically when finished
-      memePlayer.addEventListener('ended', () => {
-        memePlayer.remove();
-      });
   }
+
+  // 3. Assemble and inject into the DOM
+  document.body.appendChild(memePlayer);
+
+  // 4. Remove the element automatically when finished
+  memePlayer.addEventListener('ended', () => {
+    memePlayer.remove();
+  });
+
   if (memePlayer.src !== videoSrc) memePlayer.src = videoSrc;
   memePlayer.style.display = "";
   memePlayer.currentTime = 0;
@@ -3084,7 +3086,7 @@ function playVideo(event, videoSrc, memePlayer) {
 const memePlayer = document.createElement('video');
 memePlayer.style.display = "none";
 memePlayer.controls = false;
-memePlayer.style.zIndex = "2147483646";
+memePlayer.style.zIndex = "2147483647";
 memePlayer.style.position = 'fixed';
 memePlayer.style.top = '0';
 memePlayer.style.left = '0';
@@ -3093,22 +3095,14 @@ memePlayer.style.height = '100vh';
 memePlayer.style.objectFit = 'fill'; // Distorts the image to fit exact dimensions
 memePlayer.style.pointerEvents = 'none'; // Optional: lets clicks pass through
 
-// 3. Assemble and inject into the DOM
-document.body.appendChild(memePlayer);
-
-// 4. Remove the element automatically when finished
-memePlayer.addEventListener('ended', () => {
-    memePlayer.style.display = "none";
-});
-
 
 // const thisGuyStinks = "https://vlipsy.com/clips/spongebob-squarepants-oh-brother-this-guy-stinks-8KvJYoBR";
 const thisGuyStinks = "https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/360p-watermark.mp4";
 // const stopTheCap = "https://vlipsy.com/clips/cut-the-cap-OlvKttjx";
 const stopTheCap = "https://github.com/justinc1539/My-Projects/raw/refs/heads/main/testImgs/vlipsy-cut-the-cap-OlvKttjx.mp4";
 const newsReportFatherLaughs = "https://github.com/justinc1539/My-Projects/raw/refs/heads/main/testImgs/Father%20try's%20not%20to%20laugh%20during%20serious%20moment,%20but%20failed.mp4";
-const verity; // MEME TODO: ADD VERITY VIDEO
-const youPlayedYourself; // MEME TODO: ADD VERITY VIDEO
+const verity = ""; // MEME TODO: ADD VERITY VIDEO
+const youPlayedYourself = ""; // MEME TODO: ADD VERITY VIDEO
 // ^^^^^ FOR SOUNDBOARD
 
 function enableBackgroundOverlay() {
