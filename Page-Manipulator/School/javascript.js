@@ -2255,6 +2255,8 @@ Y - Yay/Yippie`);
             playAudio(event, laughingCat);
         } else if (event.key.toLowerCase() === "m") {
             playAudio(event, myCalculations);
+        } else if (event.key.toLowerCase() === "n") {
+            playVideo(event, newsReportFatherLaughs, memePlayer);
         } else if (event.key.toLowerCase() === "o") {
             playAudio(event, ohMy);
         } else if (event.key.toLowerCase() === "p") {
@@ -3104,6 +3106,7 @@ memePlayer.addEventListener('ended', () => {
 const thisGuyStinks = "https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/360p-watermark.mp4";
 // const stopTheCap = "https://vlipsy.com/clips/cut-the-cap-OlvKttjx";
 const stopTheCap = "https://github.com/justinc1539/My-Projects/raw/refs/heads/main/testImgs/vlipsy-cut-the-cap-OlvKttjx.mp4";
+const newsReportFatherLaughs = "https://github.com/justinc1539/My-Projects/raw/refs/heads/main/testImgs/Father%20try's%20not%20to%20laugh%20during%20serious%20moment,%20but%20failed.mp4";
 // ^^^^^ FOR SOUNDBOARD
 
 function enableBackgroundOverlay() {
