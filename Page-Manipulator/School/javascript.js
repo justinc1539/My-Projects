@@ -1,4 +1,4 @@
-// V12.14.2026
+// V12.15.2026
 if (document.querySelector("span.menu-item__badge span")) alert("You have a Canvas Notification!")
 // Active Websites: All
 
@@ -3107,6 +3107,8 @@ const thisGuyStinks = "https://raw.githubusercontent.com/justinc1539/My-Projects
 // const stopTheCap = "https://vlipsy.com/clips/cut-the-cap-OlvKttjx";
 const stopTheCap = "https://github.com/justinc1539/My-Projects/raw/refs/heads/main/testImgs/vlipsy-cut-the-cap-OlvKttjx.mp4";
 const newsReportFatherLaughs = "https://github.com/justinc1539/My-Projects/raw/refs/heads/main/testImgs/Father%20try's%20not%20to%20laugh%20during%20serious%20moment,%20but%20failed.mp4";
+const verity; // MEME TODO: ADD VERITY VIDEO
+const youPlayedYourself; // MEME TODO: ADD VERITY VIDEO
 // ^^^^^ FOR SOUNDBOARD
 
 function enableBackgroundOverlay() {
