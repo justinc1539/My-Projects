@@ -1,4 +1,4 @@
-// V12.14.2026
+// V12.15.2026
 // Active Websites: All
 
 function clearCorrectFunc(x) {
@@ -23,7 +23,7 @@ let allCorrectInterval;
 
 function inputChoice(num) {
     const event = new KeyboardEvent('keydown', {
-      key: {"1":"!","2":"@","3":"#","4":"$"}[num], // On some US keyboards, Shift+1 produces '!'
+      key: {"1":"!","2":"@","3":"#","4":"$","5":"%"}[num], // On some US keyboards, Shift+1 produces '!'
       code: `Digit${num}`,
       keyCode: 48 + Number(num), // Included for legacy browser/library compatibility
       which: 48 + Number(num),
@@ -252,7 +252,7 @@ if (location.href.includes("collegeboard.org")) {
             })
         }
     
-        if (["1", "2", "3", "4"].includes(event.key)) {
+        if (["1", "2", "3", "4", "5"].includes(event.key)) {
             inputChoice(event.key)
         }
     }, true);
