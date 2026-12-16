@@ -6,11 +6,16 @@
     if (el) el.remove();
   });
 
-  function blockEvents(event) {
+  /*function blockEvents(event) {
     if (!event) return;
     if (typeof event.preventDefault === "function") event.preventDefault();
     if (typeof event.stopPropagation === "function") event.stopPropagation();
     if (typeof event.stopImmediatePropagation === "function") event.stopImmediatePropagation();
+  }*/
+  function blockEvents(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
   }
 
   // --- 1. State & Configuration ---
@@ -556,6 +561,7 @@
     </div>
   `;
   document.body.appendChild(popup);
+  popup.style.display = "none"; // Keep hidden by default
 
   const listContainer = popup.querySelector("#sfx-list-container");
   const popupBody = popup.querySelector("#sfx-popup-body");
@@ -696,11 +702,31 @@
     isDragging = false;
   });
 
-  // --- 7. Keyboard Shortcuts ---
-  // Banks: 0 (Imgs 1-9), 10 (Imgs 10-19), 20 (Imgs 20-29), ...
+  // --- 7. Keyboard Shortcuts (Window-Capture Level to Beat Canva Presentation Shortcuts) ---
   const maxBankMod = Math.floor(memeSrcs.length / 10) * 10;
+  const SOUND_KEYS = new Set(["v", "a", "b", "c", "d", "e", "f", "g", "h", "i", "l", "m", "n", "o", "p", "s", "t", "w", "x", "y"]);
 
-  document.addEventListener('keydown', (event) => {
+  function isHandledSoundboardKey(event) {
+    if (!soundboardActive) return false;
+    if (event.altKey && (event.key === "0" || event.code === "Digit0")) return true;
+    if (event.ctrlKey || event.altKey) return false;
+    if (/^Digit[0-9]$/.test(event.code)) return true;
+    return SOUND_KEYS.has(event.key.toLowerCase());
+  }
+
+  // Block keypress & keyup on window capture so Canva's presentation mode never triggers timers/blur/confetti
+  ["keypress", "keyup"].forEach(type => {
+    window.addEventListener(type, (event) => {
+      if (!event.isTrusted) return;
+      if (isHandledSoundboardKey(event)) {
+        blockEvents(event);
+      }
+    }, { capture: true, passive: false });
+  });
+
+  window.addEventListener('keydown', (event) => {
+    if (!event.isTrusted) return;
+
     // Ctrl + Alt + S: Strictly toggles popup display (independent of SFX state)
     if (event.ctrlKey && event.altKey && !event.shiftKey && event.key.toLowerCase() === "s") {
       blockEvents(event);
@@ -717,11 +743,11 @@
 
     if (!soundboardActive) return;
 
-    // Cycle image banks: 0 <-> 10 <-> 20... (clamped at ends)
-    if (!event.repeat && (event.key === "Alt" || event.key === "Control")) {
-      if (event.key === "Alt") {
+    // Cycle image banks: 0 <-> 10 <-> 20... (clamped at ends, real keys only)
+    if (!event.repeat && (event.code === "AltLeft" || event.code === "AltRight" || event.code === "ControlLeft" || event.code === "ControlRight")) {
+      if (event.code === "AltLeft" || event.code === "AltRight") {
         memeIterMod = Math.min(memeIterMod + 10, maxBankMod);
-      } else if (event.key === "Control") {
+      } else {
         memeIterMod = Math.max(memeIterMod - 10, 0);
       }
       updateBankBadge();
@@ -737,8 +763,11 @@
 
     if (event.ctrlKey || event.altKey) return;
 
-    // Prevent key-repeat machine-gunning unless Shift is held for overlap stacking
-    if (event.repeat && !event.shiftKey) return;
+    // Block key-repeat events from leaking to Canva too
+    if (event.repeat && !event.shiftKey) {
+      if (isHandledSoundboardKey(event)) blockEvents(event);
+      return;
+    }
 
     const key = event.key.toLowerCase();
 
@@ -754,6 +783,7 @@
     } else if (key === "d") {
       playAudio(event, "lieDetector");
     } else if (key === "e") {
+      blockEvents(event);
       // playAudio(event, "ermActually");
       return;
     } else if (key === "f") {
