@@ -41,7 +41,7 @@ if (document.title.toLowerCase().includes("edpuzzle")) {
 const url = window.location.href;
 const fakeGrades = true;
 const fakeGradeNum = 100;
-const fakeGradeLetter = "A";
+const fakeGradeLetter = "A+";
 
 // Double Canvas grades
 if (url.includes("pcti.instructure.com")) {
