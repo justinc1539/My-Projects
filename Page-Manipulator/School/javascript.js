@@ -39,6 +39,9 @@ if (document.title.toLowerCase().includes("edpuzzle")) {
     alert("You can watch the EdPuzzle video in the background using split screen!");
 }
 const url = window.location.href;
+const fakeGrades = true;
+const fakeGradeNum = 100;
+const fakeGradeLetter = "A";
 
 /**/ // Canva Hide Present GUI VVVVV
 setInterval(() => {
@@ -516,7 +519,7 @@ box.dispatchEvent(new Event("input", { bubbles: true }));
     //     });
     // });
 // Double Canvas Grade (1/4)
-} else if (false && url.match(/^https:\/\/pcti\.instructure\.com\/?(?:\?.*)?$/) || url.match(/^https:\/\/pcti\.instructure\.com\/courses\/\d+(?:\?.*)?$/)) {
+} else if (fakeGrades && url.match(/^https:\/\/pcti\.instructure\.com\/?(?:\?.*)?$/) || url.match(/^https:\/\/pcti\.instructure\.com\/courses\/\d+(?:\?.*)?$/)) {
   document.querySelectorAll('div.event-details p').forEach(p => {
     const html = p.innerHTML.trim();
 
@@ -613,7 +616,7 @@ else if (url.includes("https://ps.pcti.tec.nj.us/guardian/r") && url.includes("_
         document.querySelector('span[data-test-performance-icon-score="true"]').textContent = "1/1";
     }, 1);
 // Double PowerSchool Grade Modifier
-} else if ((true || false) && url.startsWith("https://ps.pcti.tec.nj.us/guardian/scores.html")) {
+} else if (fakeGrades && url.startsWith("https://ps.pcti.tec.nj.us/guardian/scores.html")) {
 if ("Update flags table data to completed") {setInterval(() => {
     if (url.startsWith("https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042115146")) {
       // Update flags table data to completed
@@ -1155,7 +1158,7 @@ for (let cell of gpaCells) {
     break;
   }
 // Double Canvas Grade (2/4)
-}} else if (false && /^https:\/\/pcti\.instructure\.com\/courses\/\d+\/assignments(?:\/\d+)?(?:\/submissions\/\d+)?\/?(?:\?.*)?$/.test(url)) {
+}} else if (fakeGrades && /^https:\/\/pcti\.instructure\.com\/courses\/\d+\/assignments(?:\/\d+)?(?:\/submissions\/\d+)?\/?(?:\?.*)?$/.test(url)) {
 setInterval(() => {
     // Find all grade elements that match the pattern
     const el = document.querySelector('.module > div')
@@ -1221,7 +1224,7 @@ if (match) {
   const courseId = match[1];
   window.location.href = `https://pcti.instructure.com/courses/${courseId}/grades?grading_period_id=0`;
 }
-    } else if (false && /^https:\/\/pcti\.instructure\.com\/courses\/\d+\/grades(?:\?.*)?$/.test(url)) {
+    } else if (fakeGrades && /^https:\/\/pcti\.instructure\.com\/courses\/\d+\/grades(?:\?.*)?$/.test(url)) {
     document.querySelectorAll('span.grade').forEach(span => {
     const match = span.textContent.trim().match(/^\d{1,3}(?:\.\d{1,2})?%$/);
     if (match) {
@@ -1254,7 +1257,7 @@ document.querySelectorAll('span.possible.points_possible').forEach(span => {
   }
 });
 // Double Canvas Grade (4/4)
-} else if (false && url.match(/^https:\/\/pcti\.instructure\.com\/grades(?:\?.*)?$/)) {
+} else if (fakeGrades && url.match(/^https:\/\/pcti\.instructure\.com\/grades(?:\?.*)?$/)) {
 setInterval(() => {
   document.querySelectorAll('td.percent').forEach(link => {
     link.textContent = "200%";
