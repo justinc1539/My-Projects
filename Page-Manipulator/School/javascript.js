@@ -531,7 +531,7 @@ box.dispatchEvent(new Event("input", { bubbles: true }));
 
     if (scoreMatch) {
       const possible = parseFloat(scoreMatch[2]);
-      const doubled = (2 * possible).toFixed(2).replace(/\.00$/, ''); // Clean trailing .00
+      const doubled = (fakeGradeNum/100 * possible).toFixed(2).replace(/\.00$/, ''); // Clean trailing .00
       p.innerHTML = `<strong>${doubled} out of ${possible}</strong>`;
       return;
     }
@@ -547,7 +547,7 @@ box.dispatchEvent(new Event("input", { bubbles: true }));
     // Case 3: Match "[Number]%" (e.g., "95%" or "50%")
     const percentMatch = text.match(/^(\d+(?:\.\d+)?)%$/);
     if (percentMatch) {
-      p.innerHTML = "<strong>200%<strong>";
+      p.innerHTML = `<strong>${fakeGradeNum}%<strong>`;
     }
   });
 
@@ -563,7 +563,7 @@ document.querySelectorAll("div.sc-cxFLnm.gouYvy").forEach(div => {
     const rest = match[3];
 
     // Double the denominator value
-    const newNumerator = denominator * 2;
+    const newNumerator = denominator * fakeGradeNum/100;
 
     div.textContent = `Graded:  ${newNumerator}/${denominator} points | ${rest}`;
   }
@@ -574,7 +574,7 @@ document.querySelectorAll("div.sc-cxFLnm.gouYvy").forEach(div => {
   // ONLY FOR BETTERCAMPUS EXTENSION
   setInterval(() => {
       document.querySelectorAll('a.bettercanvas-card-grade').forEach(a => {
-          a.textContent = "200%";
+          a.textContent = `${fakeGradeNum}%`;
       });
   }, 1);
 }
@@ -696,8 +696,7 @@ if ("Update flags table data to completed") {setInterval(() => {
         const match = span.textContent.trim().match(/^(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
         if (match) {
           const max = match[2];
-          // span.textContent = `${2*max}/${max}`;
-          span.textContent = `${max}/${max}`;
+           span.textContent = `${fakeGradeNum/100*max}/${max}`;
         //   [
         //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0318578127&fg=R1&schoolid=50",
         //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=12/04/2025&enddate=03/17/2026&fg=R2&schoolid=50",
@@ -712,8 +711,7 @@ if ("Update flags table data to completed") {setInterval(() => {
       document.querySelectorAll('td[data-ng-if*="showPercent"] span.ng-binding, td[data-ng-if*="showPercent"].ng-binding').forEach(span => {
         const thing = /^\d+(\.\d+)?$/
         if (span.textContent.trim().match(thing)) {
-          // span.textContent = '200';
-          span.textContent = '100';
+           span.textContent = fakeGradeNum;
         //   [
         //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0318578127&fg=R1&schoolid=50",
         //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=12/04/2025&enddate=03/17/2026&fg=R2&schoolid=50",
@@ -728,8 +726,7 @@ if ("Update flags table data to completed") {setInterval(() => {
       document.querySelectorAll('td[data-ng-if*="showGrade"].ng-binding').forEach(span => {
         const grade = span.textContent.trim();
         if (grade.match(/^(A[\+\-]?|B[\+\-]?|C[\+\-]?|D[\+\-]?|F)$/)) {
-          // span.textContent = 'S';
-          span.textContent = 'A+';
+           span.textContent = fakeGradeLetter;
         //   [
         //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0318578127&fg=R1&schoolid=50",
         //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=12/04/2025&enddate=03/17/2026&fg=R2&schoolid=50",
@@ -743,8 +740,7 @@ if ("Update flags table data to completed") {setInterval(() => {
       // Find the final grade cell by matching its content
       document.querySelectorAll('table.linkDescList td').forEach(td => {
         if (td.textContent.trim().endsWith('%')) {
-            // td.innerHTML = 'S &nbsp; 200%';
-            td.innerHTML = 'A+ &nbsp; 100%';
+            td.innerHTML = `${fakeGradeLetter} &nbsp; ${fakeGradeNum}%`;
         //   [
         //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0318578127&fg=R1&schoolid=50",
         //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=12/04/2025&enddate=03/17/2026&fg=R2&schoolid=50",
@@ -764,7 +760,7 @@ if ("Update flags table data to completed") {setInterval(() => {
         // Points Possible is at index 3, Points Earned at index 4
         const pointsPossible = cells[3].textContent.trim();
         if (pointsPossible && cells[4]) {
-          cells[4].textContent = 2*pointsPossible;
+          cells[4].textContent = fakeGradeNum/100*pointsPossible;
         //   [
         //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0318578127&fg=R1&schoolid=50",
         //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=12/04/2025&enddate=03/17/2026&fg=R2&schoolid=50",
@@ -776,8 +772,7 @@ if ("Update flags table data to completed") {setInterval(() => {
     
         // Grade is at index 5
         if (cells[5]) {
-          // cells[5].textContent = 'S';
-          cells[5].textContent = 'A+';
+           cells[5].textContent = fakeGradeLetter;
         //   [
         //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0318578127&fg=R1&schoolid=50",
         //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=12/04/2025&enddate=03/17/2026&fg=R2&schoolid=50",
@@ -789,8 +784,7 @@ if ("Update flags table data to completed") {setInterval(() => {
     
         // Grade Percentage is at index 6
         if (cells[6]) {
-          // cells[6].textContent = '200%';
-          cells[6].textContent = '100%';
+           cells[6].textContent = `${fakeGradeNum}%`;
         //   [
         //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0318578127&fg=R1&schoolid=50",
         //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=12/04/2025&enddate=03/17/2026&fg=R2&schoolid=50",
@@ -1173,19 +1167,19 @@ setInterval(() => {
     const match = el.innerHTML.match(/Grade:\s*(\d+)\s*<span[^>]*>\((\d+)\s*pts possible\)<\/span>/);
   if (match) {
     const actualGrade = match[2];
-    el.innerHTML = `Grade: ${2*actualGrade} <span style="font-size: 0.8em;">(${actualGrade} pts possible)</span>`;
+    el.innerHTML = `Grade: ${fakeGradeNum/100*actualGrade} <span style="font-size: 0.8em;">(${actualGrade} pts possible)</span>`;
   }}
 
 document.querySelectorAll('.points-value, .css-7cbhck-text, .css-r9cwls-screenReaderContent').forEach(span => {
   let match = span.textContent.trim().match(/^(\d+(?:\.\d+)?)\s*\/\s*(\d+)\s*Points$/);
   if (match) {
     const maxPoints = match[2];
-    span.innerHTML = `<strong>${2*maxPoints}/${maxPoints} Points</strong>`;
+    span.innerHTML = `<strong>${fakeGradeNum/100*maxPoints}/${maxPoints} Points</strong>`;
   }
   match = span.textContent.trim().match(/^(\d+(?:\.\d+)?)\s*\/\s*(\d+)$/);
   if (match) {
     const maxPoints = match[2];
-    span.textContent = `${2*maxPoints}/${maxPoints}`;
+    span.textContent = `${fakeGradeNum/100*maxPoints}/${maxPoints}`;
   }
 });
 
@@ -1198,7 +1192,7 @@ document.querySelectorAll('span.entered_grade, span.grade').forEach(span => {
   if (!match) return;
 
   const denominator = parseFloat(match[1]);
-  const doubled = (2 * denominator).toFixed(2).replace(/\.00$/, '');
+  const doubled = (fakeGradeNum/100 * denominator).toFixed(2).replace(/\.00$/, '');
 
   span.textContent = doubled;
 });
@@ -1213,7 +1207,7 @@ document.querySelectorAll('span.score-display').forEach(span => {
 
     if (numerator === '-') return; // skip if no submission
 
-    const doubled = (2 * denominator).toFixed(2).replace(/\.00$/, '');
+    const doubled = (fakeGradeNum/100 * denominator).toFixed(2).replace(/\.00$/, '');
 
     const bold = span.querySelector('b');
     if (bold) {
@@ -1235,7 +1229,7 @@ if (match) {
     document.querySelectorAll('span.grade').forEach(span => {
     const match = span.textContent.trim().match(/^\d{1,3}(?:\.\d{1,2})?%$/);
     if (match) {
-      span.textContent = "200%";
+      span.textContent = `${fakeGradeNum}%`;
     }
     });
 document.querySelectorAll('span.tooltip').forEach(tooltip => {
@@ -1258,7 +1252,7 @@ document.querySelectorAll('span.possible.points_possible').forEach(span => {
   if (match) {
     // Remove commas before parsing
     const denominator = parseFloat(match[2].replace(/,/g, ""));
-    const doubled = (2 * denominator).toFixed(2);
+    const doubled = (fakeGradeNum/100 * denominator).toFixed(2);
 
     span.textContent = `${doubled} / ${match[2]}`;
   }
@@ -1267,7 +1261,7 @@ document.querySelectorAll('span.possible.points_possible').forEach(span => {
 } else if (fakeGrades && url.match(/^https:\/\/pcti\.instructure\.com\/grades(?:\?.*)?$/)) {
 setInterval(() => {
   document.querySelectorAll('td.percent').forEach(link => {
-    link.textContent = "200%";
+    link.textContent = `${fakeGradeNum}%`;
   });
 }, 1);
 } else if (url.includes("quizlet.com") && url.includes("/live")) {
