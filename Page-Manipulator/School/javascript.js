@@ -43,6 +43,68 @@ const fakeGrades = true;
 const fakeGradeNum = 100;
 const fakeGradeLetter = "A";
 
+// Double Canvas grades
+if (url.includes("pcti.instructure.com")) {
+    (function() {
+      const PERCENT_REGEX = /-?\d+(?:\.\d+)?%/g;
+    
+      function replaceAllPercents(root) {
+        if (!root) return;
+        const walker = document.createTreeWalker(
+          root,
+          NodeFilter.SHOW_TEXT,
+          {
+            acceptNode(node) {
+              const parentTag = node.parentElement?.tagName;
+              if (parentTag === "SCRIPT" || parentTag === "STYLE" || parentTag === "NOSCRIPT") {
+                return NodeFilter.FILTER_REJECT;
+              }
+              return /-?\d+(?:\.\d+)?%/.test(node.nodeValue)
+                ? NodeFilter.FILTER_ACCEPT
+                : NodeFilter.FILTER_SKIP;
+            }
+          }
+        );
+    
+        const nodes = [];
+        let n;
+        while ((n = walker.nextNode())) nodes.push(n);
+    
+        nodes.forEach(node => {
+          const updated = node.nodeValue.replace(PERCENT_REGEX, `${fakeGradeNum}%`);
+          if (node.nodeValue !== updated) {
+            node.nodeValue = updated;
+          }
+        });
+      }
+    
+      function sweepPageAndFrames() {
+        replaceAllPercents(document.body);
+        document.querySelectorAll("iframe").forEach(frame => {
+          try {
+            if (frame.contentDocument?.body) {
+              replaceAllPercents(frame.contentDocument.body);
+            }
+          } catch {}
+        });
+      }
+    
+      // Run immediately
+      sweepPageAndFrames();
+    
+      // Keep overwriting whenever Canvas React re-renders
+      const observer = new MutationObserver(() => {
+        sweepPageAndFrames();
+      });
+    
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true,
+        characterData: true
+      });
+    })();
+}
+
 /**/ // Canva Hide Present GUI VVVVV
 setInterval(() => {
     const canvaPresentationGUI = document.querySelector("._10frKg");
