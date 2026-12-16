@@ -1,4 +1,4 @@
-// V12.15.2026
+// V12.16.2026
 if (document.querySelector("span.menu-item__badge span")) alert("You have a Canvas Notification!")
 // Active Websites: All
 
@@ -613,179 +613,186 @@ else if (url.includes("https://ps.pcti.tec.nj.us/guardian/r") && url.includes("_
         document.querySelector('span[data-test-performance-icon-score="true"]').textContent = "1/1";
     }, 1);
 // Double PowerSchool Grade Modifier
-} else if (false && url.startsWith("https://ps.pcti.tec.nj.us/guardian/scores.html")) {
-setInterval(() => {
-if (url.startsWith("https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042115146")) {
-  // Update flags table data to completed
-  document.querySelectorAll('td.codeCol').forEach(td => {
-      flagType = td.querySelector('span.screen_readers_only.ng-binding').textContent.trim();
-      if (flagType === 'collected') {
-          td.innerHTML = `                            <span class="screen_readers_only ng-binding">collected</span>
-                            <!-- ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].isincomplete --><div data-ng-if="studentAssignment._assignmentsections[0]._assignmentscores[0].isincomplete" class="tt-incomplete ps-icon ps-incomplete-inverse-green ng-scope" role="presentation"></div><!-- end ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].isincomplete -->`;
-      } else if (flagType === 'late') {
-          td.innerHTML = `                            <span class="screen_readers_only ng-binding">late</span>
-                            <!-- ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].isincomplete --><div data-ng-if="studentAssignment._assignmentsections[0]._assignmentscores[0].isincomplete" class="tt-incomplete ps-icon ps-incomplete-inverse-green ng-scope" role="presentation"></div><!-- end ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].isincomplete -->`;
-      } else if (flagType === 'missing') {
-          td.innerHTML = `                            <span class="screen_readers_only ng-binding">missing</span>
-                            <!-- ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].ismissing --><div data-ng-if="studentAssignment._assignmentsections[0]._assignmentscores[0].ismissing" class="tt-missing ps-icon ps-missing-inverse-green ng-scope" role="presentation"></div><!-- end ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].ismissing -->`;
-      } else if (flagType === 'exempt from final grade') {
-          td.innerHTML = `                            <span class="screen_readers_only ng-binding">exempt</span>
-                            <!-- ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].ismissing --><div data-ng-if="studentAssignment._assignmentsections[0]._assignmentscores[0].ismissing" class="tt-missing ps-icon ps-missing-inverse-green ng-scope" role="presentation"></div><!-- end ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].ismissing -->`;
-      } else if (flagType === 'absent') {
-          td.innerHTML = `                            <span class="screen_readers_only ng-binding">absent</span>
-                            <!-- ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].isabsent --><div data-ng-if="studentAssignment._assignmentsections[0]._assignmentscores[0].isabsent" class="tt-absent ps-icon ps-absent-inverse-green ng-scope" role="presentation"></div><!-- end ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].isabsent -->`;
-      } else if (flagType === 'incomplete') {
-          td.innerHTML = `                            <span class="screen_readers_only ng-binding">incomplete</span>
-                            <!-- ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].isabsent --><div data-ng-if="studentAssignment._assignmentsections[0]._assignmentscores[0].isabsent" class="tt-absent ps-icon ps-absent-inverse-green ng-scope" role="presentation"></div><!-- end ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].isabsent -->`;
-      } else if (flagType === 'excluded from final grade') {
-          td.innerHTML = `                            <span class="screen_readers_only ng-binding">excluded</span>
-                            <!-- ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].isabsent --><div data-ng-if="studentAssignment._assignmentsections[0]._assignmentscores[0].isabsent" class="tt-absent ps-icon ps-absent-inverse-green ng-scope" role="presentation"></div><!-- end ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].isabsent -->`;
+} else if ((true || false) && url.startsWith("https://ps.pcti.tec.nj.us/guardian/scores.html")) {
+if ("Update flags table data to completed") {setInterval(() => {
+    if (url.startsWith("https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042115146")) {
+      // Update flags table data to completed
+      document.querySelectorAll('td.codeCol').forEach(td => {
+          flagType = td.querySelector('span.screen_readers_only.ng-binding').textContent.trim();
+          if (flagType === 'collected') {
+              td.innerHTML = `                            <span class="screen_readers_only ng-binding">collected</span>
+                                <!-- ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].isincomplete --><div data-ng-if="studentAssignment._assignmentsections[0]._assignmentscores[0].isincomplete" class="tt-incomplete ps-icon ps-incomplete-inverse-green ng-scope" role="presentation"></div><!-- end ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].isincomplete -->`;
+          } else if (flagType === 'late') {
+              td.innerHTML = `                            <span class="screen_readers_only ng-binding">late</span>
+                                <!-- ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].isincomplete --><div data-ng-if="studentAssignment._assignmentsections[0]._assignmentscores[0].isincomplete" class="tt-incomplete ps-icon ps-incomplete-inverse-green ng-scope" role="presentation"></div><!-- end ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].isincomplete -->`;
+          } else if (flagType === 'missing') {
+              td.innerHTML = `                            <span class="screen_readers_only ng-binding">missing</span>
+                                <!-- ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].ismissing --><div data-ng-if="studentAssignment._assignmentsections[0]._assignmentscores[0].ismissing" class="tt-missing ps-icon ps-missing-inverse-green ng-scope" role="presentation"></div><!-- end ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].ismissing -->`;
+          } else if (flagType === 'exempt from final grade') {
+              td.innerHTML = `                            <span class="screen_readers_only ng-binding">exempt</span>
+                                <!-- ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].ismissing --><div data-ng-if="studentAssignment._assignmentsections[0]._assignmentscores[0].ismissing" class="tt-missing ps-icon ps-missing-inverse-green ng-scope" role="presentation"></div><!-- end ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].ismissing -->`;
+          } else if (flagType === 'absent') {
+              td.innerHTML = `                            <span class="screen_readers_only ng-binding">absent</span>
+                                <!-- ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].isabsent --><div data-ng-if="studentAssignment._assignmentsections[0]._assignmentscores[0].isabsent" class="tt-absent ps-icon ps-absent-inverse-green ng-scope" role="presentation"></div><!-- end ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].isabsent -->`;
+          } else if (flagType === 'incomplete') {
+              td.innerHTML = `                            <span class="screen_readers_only ng-binding">incomplete</span>
+                                <!-- ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].isabsent --><div data-ng-if="studentAssignment._assignmentsections[0]._assignmentscores[0].isabsent" class="tt-absent ps-icon ps-absent-inverse-green ng-scope" role="presentation"></div><!-- end ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].isabsent -->`;
+          } else if (flagType === 'excluded from final grade') {
+              td.innerHTML = `                            <span class="screen_readers_only ng-binding">excluded</span>
+                                <!-- ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].isabsent --><div data-ng-if="studentAssignment._assignmentsections[0]._assignmentscores[0].isabsent" class="tt-absent ps-icon ps-absent-inverse-green ng-scope" role="presentation"></div><!-- end ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].isabsent -->`;
+          }
+      });
+    } else {
+      // Update flags table data to completed
+      if (false) document.querySelectorAll('td.codeCol').forEach(td => {
+          flagType = td.querySelector('span.screen_readers_only.ng-binding').textContent.trim();
+          if (flagType === 'collected') {
+              td.innerHTML = `                            <span class="screen_readers_only ng-binding">collected</span>
+                                <!-- ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected --><div data-ng-if="studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected" class="tt-collected ps-icon ps-collected-inverse-green ng-scope" role="presentation"></div><!-- end ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected -->`;
+          } else if (flagType === 'late') {
+              td.innerHTML = `                            <span class="screen_readers_only ng-binding">late</span>
+                                <!-- ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected --><div data-ng-if="studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected" class="tt-collected ps-icon ps-collected-inverse-green ng-scope" role="presentation"></div><!-- end ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected -->`;
+          } else if (flagType === 'missing') {
+              td.innerHTML = `                            <span class="screen_readers_only ng-binding">missing</span>
+                                <!-- ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected --><div data-ng-if="studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected" class="tt-collected ps-icon ps-collected-inverse-green ng-scope" role="presentation"></div><!-- end ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected -->`;
+          } else if (flagType === 'exempt from final grade') {
+              td.innerHTML = `                            <span class="screen_readers_only ng-binding">exempt</span>
+                                <!-- ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected --><div data-ng-if="studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected" class="tt-collected ps-icon ps-collected-inverse-green ng-scope" role="presentation"></div><!-- end ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected -->`;
+          } else if (flagType === 'absent') {
+              td.innerHTML = `                            <span class="screen_readers_only ng-binding">absent</span>
+                                <!-- ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected --><div data-ng-if="studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected" class="tt-collected ps-icon ps-collected-inverse-green ng-scope" role="presentation"></div><!-- end ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected -->`;
+          } else if (flagType === 'incomplete') {
+              td.innerHTML = `                            <span class="screen_readers_only ng-binding">incomplete</span>
+                                <!-- ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected --><div data-ng-if="studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected" class="tt-collected ps-icon ps-collected-inverse-green ng-scope" role="presentation"></div><!-- end ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected -->`;
+          } else if (flagType === 'excluded from final grade') {
+              td.innerHTML = `                            <span class="screen_readers_only ng-binding">excluded</span>
+                                <!-- ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected --><div data-ng-if="studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected" class="tt-collected ps-icon ps-collected-inverse-green ng-scope" role="presentation"></div><!-- end ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected -->`;
+          }
+      });
+     
+      const pre = document.querySelector('.comment pre');
+      if (pre) {
+        //   [
+        //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0318578127&fg=R1&schoolid=50",
+        //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=12/04/2025&enddate=03/17/2026&fg=R2&schoolid=50",
+        //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=03/18/2026&enddate=06/21/2026&fg=R3&schoolid=50",
+        //   ].forEach(ela_link => {
+        //     if (url === ela_link) pre.textContent = "Tries his \"best\", I suppose.\nNothing he does is good enough.";
+        //   })
       }
-  });
-} else {
-  // Update flags table data to completed
-  document.querySelectorAll('td.codeCol').forEach(td => {
-      flagType = td.querySelector('span.screen_readers_only.ng-binding').textContent.trim();
-      if (flagType === 'collected') {
-          td.innerHTML = `                            <span class="screen_readers_only ng-binding">collected</span>
-                            <!-- ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected --><div data-ng-if="studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected" class="tt-collected ps-icon ps-collected-inverse-green ng-scope" role="presentation"></div><!-- end ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected -->`;
-      } else if (flagType === 'late') {
-          td.innerHTML = `                            <span class="screen_readers_only ng-binding">late</span>
-                            <!-- ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected --><div data-ng-if="studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected" class="tt-collected ps-icon ps-collected-inverse-green ng-scope" role="presentation"></div><!-- end ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected -->`;
-      } else if (flagType === 'missing') {
-          td.innerHTML = `                            <span class="screen_readers_only ng-binding">missing</span>
-                            <!-- ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected --><div data-ng-if="studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected" class="tt-collected ps-icon ps-collected-inverse-green ng-scope" role="presentation"></div><!-- end ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected -->`;
-      } else if (flagType === 'exempt from final grade') {
-          td.innerHTML = `                            <span class="screen_readers_only ng-binding">exempt</span>
-                            <!-- ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected --><div data-ng-if="studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected" class="tt-collected ps-icon ps-collected-inverse-green ng-scope" role="presentation"></div><!-- end ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected -->`;
-      } else if (flagType === 'absent') {
-          td.innerHTML = `                            <span class="screen_readers_only ng-binding">absent</span>
-                            <!-- ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected --><div data-ng-if="studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected" class="tt-collected ps-icon ps-collected-inverse-green ng-scope" role="presentation"></div><!-- end ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected -->`;
-      } else if (flagType === 'incomplete') {
-          td.innerHTML = `                            <span class="screen_readers_only ng-binding">incomplete</span>
-                            <!-- ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected --><div data-ng-if="studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected" class="tt-collected ps-icon ps-collected-inverse-green ng-scope" role="presentation"></div><!-- end ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected -->`;
-      } else if (flagType === 'excluded from final grade') {
-          td.innerHTML = `                            <span class="screen_readers_only ng-binding">excluded</span>
-                            <!-- ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected --><div data-ng-if="studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected" class="tt-collected ps-icon ps-collected-inverse-green ng-scope" role="presentation"></div><!-- end ngIf: studentAssignment._assignmentsections[0]._assignmentscores[0].iscollected -->`;
-      }
-  });
- 
-  const pre = document.querySelector('.comment pre');
-  if (pre) {
-    //   [
-    //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0318578127&fg=R1&schoolid=50",
-    //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=12/04/2025&enddate=03/17/2026&fg=R2&schoolid=50",
-    //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=03/18/2026&enddate=06/21/2026&fg=R3&schoolid=50",
-    //   ].forEach(ela_link => {
-    //     if (url === ela_link) pre.textContent = "Tries his \"best\", I suppose.\nNothing he does is good enough.";
-    //   })
-  }
-
-  // Update score spans like "96/100" to "200/100"
-  document.querySelectorAll('td.score, span.ng-binding').forEach(span => {
-    const match = span.textContent.trim().match(/^(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
-    if (match) {
-      const max = match[2];
-      span.textContent = `${2*max}/${max}`;
-    //   [
-    //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0318578127&fg=R1&schoolid=50",
-    //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=12/04/2025&enddate=03/17/2026&fg=R2&schoolid=50",
-    //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=03/18/2026&enddate=06/21/2026&fg=R3&schoolid=50",
-    //   ].forEach(ela_link => {
-    //     if (url === ela_link) span.textContent = `${.6*max}/${max}`;
-    //   })
+    
+      // Update score spans like "96/100" to "200/100"
+      document.querySelectorAll('td.score, span.ng-binding').forEach(span => {
+        const match = span.textContent.trim().match(/^(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
+        if (match) {
+          const max = match[2];
+          // span.textContent = `${2*max}/${max}`;
+          span.textContent = `${max}/${max}`;
+        //   [
+        //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0318578127&fg=R1&schoolid=50",
+        //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=12/04/2025&enddate=03/17/2026&fg=R2&schoolid=50",
+        //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=03/18/2026&enddate=06/21/2026&fg=R3&schoolid=50",
+        //   ].forEach(ela_link => {
+        //     if (url === ela_link) span.textContent = `${.6*max}/${max}`;
+        //   })
+        }
+      });
+    
+      // Update percent column to 200
+      document.querySelectorAll('td[data-ng-if*="showPercent"] span.ng-binding, td[data-ng-if*="showPercent"].ng-binding').forEach(span => {
+        const thing = /^\d+(\.\d+)?$/
+        if (span.textContent.trim().match(thing)) {
+          // span.textContent = '200';
+          span.textContent = '100';
+        //   [
+        //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0318578127&fg=R1&schoolid=50",
+        //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=12/04/2025&enddate=03/17/2026&fg=R2&schoolid=50",
+        //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=03/18/2026&enddate=06/21/2026&fg=R3&schoolid=50",
+        //   ].forEach(ela_link => {
+        //     if (url === ela_link) span.textContent = '60';
+        //   })
+        }
+      });
+    
+      // Update grade column to "S"
+      document.querySelectorAll('td[data-ng-if*="showGrade"].ng-binding').forEach(span => {
+        const grade = span.textContent.trim();
+        if (grade.match(/^(A[\+\-]?|B[\+\-]?|C[\+\-]?|D[\+\-]?|F)$/)) {
+          // span.textContent = 'S';
+          span.textContent = 'A+';
+        //   [
+        //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0318578127&fg=R1&schoolid=50",
+        //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=12/04/2025&enddate=03/17/2026&fg=R2&schoolid=50",
+        //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=03/18/2026&enddate=06/21/2026&fg=R3&schoolid=50",
+        //   ].forEach(ela_link => {
+        //     if (url === ela_link) span.textContent = 'F';
+        //   })
+        }
+      });
+     
+      // Find the final grade cell by matching its content
+      document.querySelectorAll('table.linkDescList td').forEach(td => {
+        if (td.textContent.trim().endsWith('%')) {
+            // td.innerHTML = 'S &nbsp; 200%';
+            td.innerHTML = 'A+ &nbsp; 100%';
+        //   [
+        //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0318578127&fg=R1&schoolid=50",
+        //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=12/04/2025&enddate=03/17/2026&fg=R2&schoolid=50",
+        //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=03/18/2026&enddate=06/21/2026&fg=R3&schoolid=50",
+        //   ].forEach(ela_link => {
+        //     if (url === ela_link) td.innerHTML = 'F &nbsp; 60%';
+        //   })
+        }
+      });
+     
+     
+      // Change Grade in Assignment Categories
+      const rows = document.querySelectorAll('#sps-assignment-categories tbody tr');
+      rows.forEach(row => {
+        const cells = row.querySelectorAll('td');
+    
+        // Points Possible is at index 3, Points Earned at index 4
+        const pointsPossible = cells[3].textContent.trim();
+        if (pointsPossible && cells[4]) {
+          cells[4].textContent = 2*pointsPossible;
+        //   [
+        //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0318578127&fg=R1&schoolid=50",
+        //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=12/04/2025&enddate=03/17/2026&fg=R2&schoolid=50",
+        //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=03/18/2026&enddate=06/21/2026&fg=R3&schoolid=50",
+        //   ].forEach(ela_link => {
+        //     if (url === ela_link) cells[4].textContent = Math.round(.6*pointsPossible, 2);
+        //   })
+        }
+    
+        // Grade is at index 5
+        if (cells[5]) {
+          // cells[5].textContent = 'S';
+          cells[5].textContent = 'A+';
+        //   [
+        //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0318578127&fg=R1&schoolid=50",
+        //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=12/04/2025&enddate=03/17/2026&fg=R2&schoolid=50",
+        //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=03/18/2026&enddate=06/21/2026&fg=R3&schoolid=50",
+        //   ].forEach(ela_link => {
+        //     if (url === ela_link) cells[5].textContent = 'F';
+        //   })
+        }
+    
+        // Grade Percentage is at index 6
+        if (cells[6]) {
+          // cells[6].textContent = '200%';
+          cells[6].textContent = '100%';
+        //   [
+        //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0318578127&fg=R1&schoolid=50",
+        //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=12/04/2025&enddate=03/17/2026&fg=R2&schoolid=50",
+        //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=03/18/2026&enddate=06/21/2026&fg=R3&schoolid=50",
+        //   ].forEach(ela_link => {
+        //     if (url === ela_link) cells[6].textContent = '60%';
+        //   })
+        }
+      });
     }
-  });
-
-  // Update percent column to 200
-  document.querySelectorAll('td[data-ng-if*="showPercent"] span.ng-binding, td[data-ng-if*="showPercent"].ng-binding').forEach(span => {
-    const thing = /^\d+(\.\d+)?$/
-    if (span.textContent.trim().match(thing)) {
-      span.textContent = '200';
-    //   [
-    //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0318578127&fg=R1&schoolid=50",
-    //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=12/04/2025&enddate=03/17/2026&fg=R2&schoolid=50",
-    //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=03/18/2026&enddate=06/21/2026&fg=R3&schoolid=50",
-    //   ].forEach(ela_link => {
-    //     if (url === ela_link) span.textContent = '60';
-    //   })
-    }
-  });
-
-  // Update grade column to "S"
-  document.querySelectorAll('td[data-ng-if*="showGrade"].ng-binding').forEach(span => {
-    const grade = span.textContent.trim();
-    if (grade.match(/^(A[\+\-]?|B[\+\-]?|C[\+\-]?|D[\+\-]?|F)$/)) {
-      span.textContent = 'S';
-    //   [
-    //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0318578127&fg=R1&schoolid=50",
-    //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=12/04/2025&enddate=03/17/2026&fg=R2&schoolid=50",
-    //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=03/18/2026&enddate=06/21/2026&fg=R3&schoolid=50",
-    //   ].forEach(ela_link => {
-    //     if (url === ela_link) span.textContent = 'F';
-    //   })
-    }
-  });
- 
-  // Find the final grade cell by matching its content
-  document.querySelectorAll('table.linkDescList td').forEach(td => {
-    if (td.textContent.trim().endsWith('%')) {
-        td.innerHTML = 'S &nbsp; 200%';
-    //   [
-    //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0318578127&fg=R1&schoolid=50",
-    //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=12/04/2025&enddate=03/17/2026&fg=R2&schoolid=50",
-    //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=03/18/2026&enddate=06/21/2026&fg=R3&schoolid=50",
-    //   ].forEach(ela_link => {
-    //     if (url === ela_link) td.innerHTML = 'F &nbsp; 60%';
-    //   })
-    }
-  });
- 
- 
-  const rows = document.querySelectorAll('#sps-assignment-categories tbody tr');
-
-  rows.forEach(row => {
-    const cells = row.querySelectorAll('td');
-
-    // Points Possible is at index 3, Points Earned at index 4
-    const pointsPossible = cells[3].textContent.trim();
-    if (pointsPossible && cells[4]) {
-      cells[4].textContent = 2*pointsPossible;
-    //   [
-    //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0318578127&fg=R1&schoolid=50",
-    //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=12/04/2025&enddate=03/17/2026&fg=R2&schoolid=50",
-    //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=03/18/2026&enddate=06/21/2026&fg=R3&schoolid=50",
-    //   ].forEach(ela_link => {
-    //     if (url === ela_link) cells[4].textContent = Math.round(.6*pointsPossible, 2);
-    //   })
-    }
-
-    // Grade is at index 5
-    if (cells[5]) {
-      cells[5].textContent = 'S';
-    //   [
-    //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0318578127&fg=R1&schoolid=50",
-    //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=12/04/2025&enddate=03/17/2026&fg=R2&schoolid=50",
-    //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=03/18/2026&enddate=06/21/2026&fg=R3&schoolid=50",
-    //   ].forEach(ela_link => {
-    //     if (url === ela_link) cells[5].textContent = 'F';
-    //   })
-    }
-
-    // Grade Percentage is at index 6
-    if (cells[6]) {
-      cells[6].textContent = '200%';
-    //   [
-    //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0318578127&fg=R1&schoolid=50",
-    //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=12/04/2025&enddate=03/17/2026&fg=R2&schoolid=50",
-    //       "https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042071084&begdate=03/18/2026&enddate=06/21/2026&fg=R3&schoolid=50",
-    //   ].forEach(ela_link => {
-    //     if (url === ela_link) cells[6].textContent = '60%';
-    //   })
-    }
-  });
+    }, 1);
 }
-}, 1);
 } else if (url.startsWith("https://drive.google.com") || url.startsWith("https://docs.google.com")) {
 // nvm it only affects google drive
 } else if (false && url === "https://www.desmos.com/calculator") { // OPTIONAL TODO: Auto save feature?
@@ -1122,34 +1129,19 @@ tdElements.forEach(td => {
   }
 });
 
-// Make everything else S
+// Make everything else S in Powerschool
 const s_grade_links = [
-    'scores.html?frn=0042080392&begdate=09/03/2025&enddate=12/03/2025&fg=R1&schoolid=50',
-    'scores.html?frn=0042085977&begdate=09/03/2025&enddate=12/03/2025&fg=R1&schoolid=50',
-    'scores.html?frn=0042071084&begdate=09/03/2025&enddate=12/03/2025&fg=R1&schoolid=50',
-    'scores.html?frn=0042072891&begdate=09/03/2025&enddate=12/03/2025&fg=R1&schoolid=50',
-    'scores.html?frn=0042066939&begdate=09/03/2025&enddate=12/03/2025&fg=R1&schoolid=50',
-    'scores.html?frn=0042082439&begdate=09/03/2025&enddate=12/03/2025&fg=R1&schoolid=50',
-    'scores.html?frn=0042067814&begdate=09/03/2025&enddate=12/03/2025&fg=R1&schoolid=50',
-    'scores.html?frn=0042066939&begdate=12/04/2025&enddate=03/17/2026&fg=R2&schoolid=50',
-    'scores.html?frn=0042072891&begdate=12/04/2025&enddate=03/17/2026&fg=R2&schoolid=50',
-    'scores.html?frn=0042085977&begdate=12/04/2025&enddate=03/17/2026&fg=R2&schoolid=50',
-    'scores.html?frn=0042080392&begdate=12/04/2025&enddate=03/17/2026&fg=R2&schoolid=50',
-    'scores.html?frn=0042067814&begdate=12/04/2025&enddate=03/17/2026&fg=R2&schoolid=50',
-    'scores.html?frn=0042082439&begdate=12/04/2025&enddate=03/17/2026&fg=R2&schoolid=50',
-    'scores.html?frn=0318579567&fg=R1&schoolid=50',
-    'scores.html?frn=0318577055&fg=R1&schoolid=50',
-    'scores.html?frn=0318582087&fg=R1&schoolid=50',
-    'scores.html?frn=0318588137&fg=R1&schoolid=50',
-    'scores.html?frn=0318567288&fg=R1&schoolid=50',
-    'scores.html?frn=0318565690&fg=R1&schoolid=50',
-    'scores.html?frn=0318578127&fg=R1&schoolid=50',
-    'scores.html?frn=0042071084&begdate=12/04/2025&enddate=03/17/2026&fg=R2&schoolid=50',
+    'scores.html?frn=0319131278&fg=R1&schoolid=300', // English Teacher
+    'scores.html?frn=0042166894',
+    // 'scores.html?frn=0042166894',
+    'scores.html?frn=0042166894&begdate=12/04/2026&enddate=03/16/2027&fg=R2&schoolid=300',
+    // 'scores.html?frn=0042166894&begdate=03/17/2027&enddate=06/20/2027&fg=R3&schoolid=300',
 ];
 for (let i = 0; i < s_grade_links.length; i++) {
     let s_grade_link = document.querySelector(`a[href="${s_grade_links[i]}"]`);
     if (s_grade_link) {
-        s_grade_link.innerHTML = '<b>S<br>200</b>';
+        // s_grade_link.innerHTML = '<b>S<br>200</b>';
+        s_grade_link.innerHTML = '<b>A+<br>100</b>';
     }
 }
 
