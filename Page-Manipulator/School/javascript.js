@@ -2143,7 +2143,7 @@ document.addEventListener('keydown', (event) => {
             }
         }
     }
-    if (ctrlHeld && event.key === "S") {
+    if (false && ctrlHeld && event.key === "S") {
         soundboardActive = !soundboardActive;
         if (soundboardActive) {
             if (displaySoundboard) alert(`V - Vine Boom
@@ -2198,7 +2198,7 @@ Y - Yay/Yippie`);
             if (displaySoundboard) alert("Soundboard Off");
         }
     }
-    if (soundboardActive && !event.ctrlKey) {
+    if (false && soundboardActive && !event.ctrlKey) {
         if (event.key === "0" && event.altKey) {
             blockEvents(event);
            
@@ -2419,8 +2419,8 @@ Y - Yay/Yippie`);
         blockEvents(event);
         input.focus();
     }
-    if (event.ctrlKey) memeIterMod = Math.max(memeIterMod - 10, 0);
-    if (event.altKey) memeIterMod = Math.min(memeIterMod + 10, Math.floor(memeSrcs.length/10)*10);
+    if (false && event.ctrlKey) memeIterMod = Math.max(memeIterMod - 10, 0);
+    if (false && event.altKey) memeIterMod = Math.min(memeIterMod + 10, Math.floor(memeSrcs.length/10)*10);
 }, { capture: true, passive: false });  // Run this listener during the capture phase instead of the default bubble phase.
 
 // SYMBOL PALETTE VVVVV
@@ -3100,6 +3100,7 @@ memePlayer.style.pointerEvents = 'none'; // Optional: lets clicks pass through
 const thisGuyStinks = "https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/360p-watermark.mp4";
 // const stopTheCap = "https://vlipsy.com/clips/cut-the-cap-OlvKttjx";
 const stopTheCap = "https://github.com/justinc1539/My-Projects/raw/refs/heads/main/testImgs/vlipsy-cut-the-cap-OlvKttjx.mp4";
+// const newsReportFatherLaughs = "https://www.youtube.com/watch?v=XiLPN5pnuHY";
 const newsReportFatherLaughs = "https://github.com/justinc1539/My-Projects/raw/refs/heads/main/testImgs/Father%20try's%20not%20to%20laugh%20during%20serious%20moment,%20but%20failed.mp4";
 const verity = ""; // MEME TODO: ADD VERITY VIDEO
 const youPlayedYourself = ""; // MEME TODO: ADD VERITY VIDEO
