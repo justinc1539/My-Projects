@@ -685,7 +685,8 @@ else if (url.includes("https://ps.pcti.tec.nj.us/guardian/r") && url.includes("_
         document.querySelector('span[data-test-performance-icon-score="true"]').textContent = "1/1";
     }, 1);
 // Double PowerSchool Grade Modifier
-} else if (fakeGrades && url.startsWith("https://ps.pcti.tec.nj.us/guardian/scores.html")) {
+// TODO: When done, remove " && (url.startsWith("https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0319131278") || url.startsWith("https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042166894"))"
+} else if (fakeGrades && (url.startsWith("https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0319131278") || url.startsWith("https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042166894")) && url.startsWith("https://ps.pcti.tec.nj.us/guardian/scores.html")) {
 if ("Update flags table data to completed") {setInterval(() => {
     if (url.startsWith("https://ps.pcti.tec.nj.us/guardian/scores.html?frn=0042115146")) {
       // Update flags table data to completed
