@@ -46,7 +46,7 @@ setInterval(() => {
     if (canvaPresentationGUI) canvaPresentationGUI.remove();
 }, 1);
 /**/ // Canva Hide Present GUI ^^^^^
-// Canva Present Mode Shortcut VVVVV
+// Canva Present Mode Shortcut/Canva Presenter View VVVVV
 (function() {
   if (!window.location.hostname.includes("canva.com")) return;
 
@@ -57,6 +57,16 @@ setInterval(() => {
         const label = (el.getAttribute("aria-label") || el.textContent || "").trim();
         return regex.test(label);
       });
+  }
+
+  function clickPresenterViewOption(excludeBtn) {
+    setTimeout(() => {
+      const presenterViewBtn = findVisibleButton(/^presenter\s+view/i, excludeBtn);
+      if (presenterViewBtn) {
+        presenterViewBtn.click();
+        clickConfirmPresent(presenterViewBtn);
+      }
+    }, 250);
   }
 
   function clickConfirmPresent(initialBtn) {
@@ -77,30 +87,37 @@ setInterval(() => {
       event.preventDefault();
       event.stopPropagation();
 
-      // 1. Try direct "Present" button (Presentation designs)
+      // 1. Try direct "Present" button (Presentation designs) -> opens the menu containing "Presenter view"
       const directPresent = findVisibleButton(/^present$/i);
       if (directPresent) {
         directPresent.click();
-        clickConfirmPresent(directPresent);
+        clickPresenterViewOption(directPresent);
         return;
       }
 
-      // 2. Fallback: Open "Share" menu and click "Present" (Posters, Docs, Whiteboards, etc.)
+      // 2. Fallback: Open "Share" menu -> click "Present" -> click "Presenter view"
       const shareBtn = findVisibleButton(/^share$/i);
       if (shareBtn) {
         shareBtn.click();
         setTimeout(() => {
-          const menuPresent = findVisibleButton(/^present/i, shareBtn);
+          const menuPresent = findVisibleButton(/^present$/i, shareBtn);
           if (menuPresent) {
             menuPresent.click();
-            clickConfirmPresent(menuPresent);
+            clickPresenterViewOption(menuPresent);
+          } else {
+            // In case "Presenter view" is already exposed directly inside the Share menu
+            const directMenuPresenter = findVisibleButton(/^presenter\s+view/i, shareBtn);
+            if (directMenuPresenter) {
+              directMenuPresenter.click();
+              clickConfirmPresent(directMenuPresenter);
+            }
           }
         }, 250);
       }
     }
   }, true);
 })();
-// Canva Present Mode Shortcut ^^^^^
+// Canva Present Mode Shortcut/Canva Presenter View ^^^^^
 
 // Opens Grades tab
 const gradesLink = document.querySelector('#grades-link.grades b.nav-badge');
