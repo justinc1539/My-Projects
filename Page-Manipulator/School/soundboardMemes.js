@@ -1,4 +1,4 @@
-// V12.15.2026
+// 12.15.2026
 ;(function() {
   // Clean up previous instances if re-injected
   ["sfx-mini-popup", "sfx-toggle-pill", "sfx-board-style", "bgImg", "bg-overlay-img"].forEach(id => {
@@ -21,7 +21,6 @@
   let memeIterMod = 0;
   let bgImgSrcIter = 1; // Set starting background overlay index here
   const memePopupTime = 0.5;
-  const BANK_SIZE = 9; // Keys 1-9 = 9 images per bank (0 = global random)
 
   const currentMeme = [null, null];
   const videos = [];
@@ -305,7 +304,7 @@
     "https://github.com/justinc1539/My-Projects/blob/main/testImgs/pov%20i%20am%20chosen%20to%20present.png?raw=true",
 
     // Online
-    [[
+    [[ // MEME TODO: Make compilation
       "https://media.tenor.com/DFdOu0grKoIAAAAM/shocked-dog-huh.gif",
       "https://i.imgflip.com/4sbwca.jpg",
       "https://i.imgflip.com/1476d.jpg",
@@ -566,8 +565,11 @@
   const buttonsByName = {};
 
   function updateBankBadge() {
-    const start = memeIterMod + 1;
-    const end = Math.min(memeIterMod + BANK_SIZE, memeSrcs.length);
+    // Bank 0 (memeIterMod=0): Imgs 1-9 (indices 0..8, 0 = random)
+    // Bank 1 (memeIterMod=10): Imgs 10-19 (0 = idx 9, 1..9 = indices 10..18)
+    // Bank 2 (memeIterMod=20): Imgs 20-29 (0 = idx 19, 1..9 = indices 20..28)
+    const start = memeIterMod === 0 ? 1 : memeIterMod;
+    const end = Math.min(memeIterMod + 9, memeSrcs.length);
     bankBadge.textContent = `Imgs ${start}-${end}`;
   }
   updateBankBadge();
@@ -608,7 +610,7 @@
     chaosBtn.classList.toggle("active", chaosMode);
   });
 
-  // Populate Soundboard Buttons (passes MouseEvent so Shift + Click overlaps!)
+  // Populate Soundboard Buttons (passes MouseEvent so Shift + Click overlaps)
   window.sfx = {};
   Object.keys(SFX_URLS).forEach((name) => {
     const label = name.replace(/([A-Z])/g, " $1").replace(/^./, s => s.toUpperCase());
@@ -695,7 +697,8 @@
   });
 
   // --- 7. Keyboard Shortcuts ---
-  const maxBankMod = Math.floor((memeSrcs.length - 1) / BANK_SIZE) * BANK_SIZE;
+  // Banks: 0 (Imgs 1-9), 10 (Imgs 10-19), 20 (Imgs 20-29), ...
+  const maxBankMod = Math.floor(memeSrcs.length / 10) * 10;
 
   document.addEventListener('keydown', (event) => {
     // Ctrl + Alt + S: Strictly toggles popup display (independent of SFX state)
@@ -714,12 +717,12 @@
 
     if (!soundboardActive) return;
 
-    // Cycle 9-image banks with Alt (+9, clamped) and Ctrl (-9, clamped)
+    // Cycle image banks: 0 <-> 10 <-> 20... (clamped at ends)
     if (!event.repeat && (event.key === "Alt" || event.key === "Control")) {
       if (event.key === "Alt") {
-        memeIterMod = Math.min(memeIterMod + BANK_SIZE, maxBankMod);
+        memeIterMod = Math.min(memeIterMod + 10, maxBankMod);
       } else if (event.key === "Control") {
-        memeIterMod = Math.max(memeIterMod - BANK_SIZE, 0);
+        memeIterMod = Math.max(memeIterMod - 10, 0);
       }
       updateBankBadge();
       return;
@@ -784,12 +787,11 @@
     } else if (/^Digit[0-9]$/.test(event.code)) {
       blockEvents(event);
       const digit = Number(event.code.replace("Digit", ""));
+      memeIter = digit + memeIterMod - 1;
 
-      if (digit === 0) {
-        // Random meme from ALL images at once
+      // Random meme from ALL images (only on the first 0 at Imgs 1-9)
+      if (memeIter === -1) {
         memeIter = Math.floor(Math.random() * memeSrcs.length);
-      } else {
-        memeIter = (digit - 1) + memeIterMod;
       }
 
       if (memeIter >= 0 && memeIter < memeSrcs.length) {
