@@ -89,7 +89,7 @@ setInterval(() => {
 
       // 1. Try direct "Present" button (Presentation designs) -> opens the menu containing "Presenter view"
       const directPresent = findVisibleButton(/^present$/i);
-      if (directPresent) {
+      if (false && directPresent) {
         directPresent.click();
         clickPresenterViewOption(directPresent);
         return;
@@ -103,13 +103,13 @@ setInterval(() => {
           const menuPresent = findVisibleButton(/^present$/i, shareBtn);
           if (menuPresent) {
             menuPresent.click();
-            clickPresenterViewOption(menuPresent);
+            // clickPresenterViewOption(menuPresent); // CANVA TODO: CHECKUP
           } else {
             // In case "Presenter view" is already exposed directly inside the Share menu
             const directMenuPresenter = findVisibleButton(/^presenter\s+view/i, shareBtn);
             if (directMenuPresenter) {
               directMenuPresenter.click();
-              clickConfirmPresent(directMenuPresenter);
+              // clickConfirmPresent(directMenuPresenter);
             }
           }
         }, 250);
