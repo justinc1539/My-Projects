@@ -1,7 +1,10 @@
-// V10.23.2026
+// V12.16.2026
 // Active Websites: All
 
-function copyText(text, display=true) {
+function copyDesmosText(text, display=true) {
+    text = text
+        .replace(/[\u2060-\u2064]/g, "")          // Invisible math operators (U+2061, U+2062, etc.)
+        .replace(/\\operatorname\{([^}]+)\}/g, "\\$1"); // Desmos LaTeX \operatorname{cos} -> \cos;
     navigator.clipboard.writeText(text)
       .then(() => {
         if (display) alert("Text copied to clipboard!");
@@ -119,7 +122,7 @@ let allMath = "";
 //     const maths = document.querySelectorAll("math");
 //     if (maths.length > 0) {
 //         maths.forEach(math => {allMath += `${mathMLToLatex(math)}\n`;});
-//         copyText(allMath);
+//         copyDesmosText(allMath);
 //         clearInterval(theInterval);
 //     }
 // }, 1000);
@@ -132,7 +135,7 @@ document.addEventListener('keydown', (event) => {
         if (maths.length > 0) {
             allMath = "";
             maths.forEach(math => {allMath += `${mathMLToLatex(math)}\n`;});
-            copyText(allMath);
+            copyDesmosText(allMath);
         }
     }
 });
