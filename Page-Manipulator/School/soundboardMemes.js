@@ -1,12 +1,35 @@
 // V12.15.2026
 ;(function() {
-  // Remove any existing soundboard if re-running the script
-  const existingPanel = document.getElementById("sfx-mini-popup");
-  if (existingPanel) existingPanel.remove();
+  // Clean up previous instances if re-injected
+  ["sfx-mini-popup", "sfx-toggle-pill", "sfx-board-style", "bgImg", "bg-overlay-img"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.remove();
+  });
 
+  function blockEvents(event) {
+    if (!event) return;
+    if (typeof event.preventDefault === "function") event.preventDefault();
+    if (typeof event.stopPropagation === "function") event.stopPropagation();
+    if (typeof event.stopImmediatePropagation === "function") event.stopImmediatePropagation();
+  }
+
+  // --- 1. State & Configuration ---
+  let soundboardActive = false;
+  let chaosMode = false;
+  let permaMemeTimeout = null;
+  let memeIter = 0;
+  let memeIterMod = 0;
+  let bgImgSrcIter = 1; // Set starting background overlay index here
+  const memePopupTime = 0.5;
+  const BANK_SIZE = 9; // Keys 1-9 = 9 images per bank (0 = global random)
+
+  const currentMeme = [null, null];
+  const videos = [];
+  const memes = [];
+  const memesQue = [];
+
+  // --- 2. Web Audio API Normalizer & Limiter ---
   const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-
-  // Master limiter: prevents clipping/distortion when boosting quiet audio
   const limiter = audioCtx.createDynamicsCompressor();
   limiter.threshold.value = -1.0;
   limiter.knee.value = 0;
@@ -37,10 +60,32 @@
     lieDetector: 'https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/lie-detector-meme-bassboosted.mp3'
   };
 
+  const SFX_KEY_HINTS = {
+    vineBoom: "V",
+    airHorn: "A",
+    bruh: "B",
+    clapping: "C",
+    lieDetector: "D",
+    ermActually: "E",
+    fah: "F",
+    getOut: "G",
+    ohHellNo: "H",
+    thisIsFine: "I",
+    laughingCat: "L",
+    myCalculations: "M",
+    ohMy: "O",
+    plsSpeed: "P",
+    tungTungSahur: "T",
+    wTH: "W",
+    sixSeven: "X",
+    yippie: "Y"
+  };
+
   const TARGET_RMS = 0.25;
   const MAX_GAIN = 6.0;
   const normalizedCache = new Map();
   const activeSources = new Set();
+  const singleInstanceSources = new Map();
   let masterVolume = 1.0;
 
   function measureRMS(audioBuffer) {
@@ -65,70 +110,283 @@
       const audioBuffer = await audioCtx.decodeAudioData(arrayBuffer);
       const rms = measureRMS(audioBuffer);
       const gain = Math.min(TARGET_RMS / rms, MAX_GAIN);
-      return { audioBuffer, gain, rms };
+      return { url, audioBuffer, gain, rms };
     })();
 
     normalizedCache.set(url, loadPromise);
     return loadPromise;
   }
 
-  function triggerBuffer({ audioBuffer, gain }, volumeScale = 1.0) {
+  function triggerBuffer(entry, { overlap = false, volumeScale = 1.0 } = {}) {
     if (audioCtx.state === "suspended") audioCtx.resume();
+
+    // Without Shift, re-triggering restarts the sound cleanly
+    if (!overlap && singleInstanceSources.has(entry.url)) {
+      try { singleInstanceSources.get(entry.url).stop(); } catch {}
+      singleInstanceSources.delete(entry.url);
+    }
 
     const source = audioCtx.createBufferSource();
     const gainNode = audioCtx.createGain();
 
-    source.buffer = audioBuffer;
-    gainNode.gain.value = gain * volumeScale * masterVolume;
+    source.buffer = entry.audioBuffer;
+    gainNode.gain.value = entry.gain * volumeScale * masterVolume;
 
     source.connect(gainNode);
-    gainNode.connect(limiter);
+
+    // Chaos Mode bypasses the compressor/limiter so stacked sounds sum raw into destination
+    if (chaosMode) {
+      gainNode.connect(audioCtx.destination);
+    } else {
+      gainNode.connect(limiter);
+    }
 
     activeSources.add(source);
-    source.onended = () => activeSources.delete(source);
+    if (!overlap) singleInstanceSources.set(entry.url, source);
+
+    source.onended = () => {
+      activeSources.delete(source);
+      if (singleInstanceSources.get(entry.url) === source) {
+        singleInstanceSources.delete(entry.url);
+      }
+    };
+
     source.start(0);
     return source;
   }
-
-  window.sfx = {};
-  window.playAudio = async function(soundOrEvent, maybeSound, volumeScale = 1.0) {
-    const target = (soundOrEvent && typeof soundOrEvent === "object" && "type" in soundOrEvent)
-      ? maybeSound
-      : soundOrEvent;
-
-    if (!target) return;
-
-    if (typeof target === "object" && typeof target.play === "function") {
-      return target.play(volumeScale);
-    }
-
-    const url = SFX_URLS[target] || (typeof target === "string" ? target : null);
-    if (!url) return;
-
-    const entry = await loadAndNormalize(url);
-    return triggerBuffer(entry, volumeScale);
-  };
 
   window.stopAllAudio = function() {
     activeSources.forEach(src => {
       try { src.stop(); } catch {}
     });
     activeSources.clear();
+    singleInstanceSources.clear();
   };
 
-  // --- Build Draggable & Scrollable Mini Popup ---
+  window.playAudio = async function(soundOrEvent, maybeSound, volumeScale = 1.0) {
+    const isEvent = soundOrEvent && typeof soundOrEvent === "object" && "type" in soundOrEvent;
+    if (isEvent) blockEvents(soundOrEvent);
+
+    const overlap = isEvent ? Boolean(soundOrEvent.shiftKey) : false;
+    const target = isEvent ? maybeSound : soundOrEvent;
+    if (!target) return;
+
+    if (typeof target === "object" && typeof target.play === "function") {
+      return target.play(volumeScale, overlap);
+    }
+
+    const url = SFX_URLS[target] || (typeof target === "string" ? target : null);
+    if (!url) return;
+
+    const entry = await loadAndNormalize(url);
+    return triggerBuffer(entry, { overlap, volumeScale });
+  };
+
+  // --- 3. Video Player Setup (With Matching RMS Audio Normalization) ---
+  const memePlayer = document.createElement('video');
+  memePlayer.style.display = "none";
+  memePlayer.controls = false;
+  memePlayer.style.zIndex = "2147483647";
+  memePlayer.style.position = 'fixed';
+  memePlayer.style.top = '0';
+  memePlayer.style.left = '0';
+  memePlayer.style.width = '100vw';
+  memePlayer.style.height = '100vh';
+  memePlayer.style.objectFit = 'fill';
+  memePlayer.style.pointerEvents = 'none';
+
+  const thisGuyStinks = "https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/360p-watermark.mp4";
+  const stopTheCap = "https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/vlipsy-cut-the-cap-OlvKttjx.mp4";
+  const newsReportFatherLaughs = "https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/Father%20try's%20not%20to%20laugh%20during%20serious%20moment,%20but%20failed.mp4";
+
+  [thisGuyStinks, stopTheCap, newsReportFatherLaughs].forEach(url => {
+    loadAndNormalize(url).catch(() => {});
+  });
+
+  window.playVideo = async function(event, videoSrc, player = memePlayer) {
+    if (event) blockEvents(event);
+    const isClone = Boolean(event && event.shiftKey);
+    const activePlayer = isClone ? player.cloneNode(true) : player;
+
+    if (isClone) videos.push(activePlayer);
+
+    activePlayer.muted = true;
+    document.body.appendChild(activePlayer);
+
+    let syncedAudioSource = null;
+
+    const cleanupVideo = () => {
+      if (syncedAudioSource) {
+        try { syncedAudioSource.stop(); } catch {}
+        syncedAudioSource = null;
+      }
+      activePlayer.style.display = "none";
+      activePlayer.remove();
+    };
+
+    activePlayer.onended = cleanupVideo;
+    activePlayer.onpause = () => {
+      if (syncedAudioSource) {
+        try { syncedAudioSource.stop(); } catch {}
+        syncedAudioSource = null;
+      }
+    };
+
+    if (activePlayer.src !== videoSrc) activePlayer.src = videoSrc;
+    activePlayer.style.display = "";
+    activePlayer.currentTime = 0;
+
+    try {
+      const entry = await loadAndNormalize(videoSrc);
+      await activePlayer.play();
+      syncedAudioSource = triggerBuffer(entry, { overlap: isClone, volumeScale: 1.0 });
+    } catch {
+      activePlayer.muted = false;
+      activePlayer.play().catch(e => console.warn('Video playback requires prior user interaction:', e));
+    }
+  };
+
+  // --- 4. Background Overlay & Meme Array ---
+  function enableBackgroundOverlay() {
+    document.querySelectorAll(".bg-image").forEach(oldImg => oldImg.remove());
+
+    const style = document.createElement("style");
+    style.id = "bgImg";
+    style.textContent = `
+      .bg-image-overlay {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 2147483647;
+      }
+    `;
+    document.head.appendChild(style);
+
+    const img = document.createElement("img");
+    img.id = "bg-overlay-img";
+    img.className = "bg-image-overlay";
+    const srcs = [
+      "https://media.tenor.com/H9lW6EsIj9oAAAAM/stars.gif",
+      "https://media1.tenor.com/m/-pPezftYe2MAAAAd/cinnabon-cinnamon-roll.gif",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYLRHSHI_3WslVsTDkOhsux7Wne4daPCu5hU8185W_T0AVss7O1TMd_OLf:https://upload.wikimedia.org/wikipedia/commons/2/21/Solid_black.svg%3Futm_source%3Dsimple.wikipedia.org%26utm_campaign%3Dindex%26utm_content%3Doriginal&s",
+      "https://media1.tenor.com/m/W_mXv1jxr8oAAAAd/the-show-down-alan-becker.gif",
+      "https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExamlnZGU5ZGNlZHQxMnV0MnRvcWdxamhhamVoZGg2aHMwN3BiZ2Y1ZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/V4NSR1NG2p0KeJJyr5/giphy.gif",
+      "https://cdn.shopify.com/s/files/1/0925/7290/files/2Ho3c.gif?4157969559071305091",
+      "https://media.tenor.com/5L8h9023VmIAAAAi/cat-funny.gif",
+      "https://cdn.wallpapersafari.com/74/68/p7KUrs.gif",
+      "https://media.tenor.com/o-FWAwP4GkMAAAAM/cores-colorful.gif",
+      "https://media.tenor.com/K_2KCrzfErcAAAAM/pattern-moving.gif",
+      "https://wallpaperaccess.com/full/9205550.gif",
+      "https://media.tenor.com/C3CpYM0s1QwAAAAM/moving-formation.gif",
+      "https://cdn.wallpapersafari.com/17/25/qaTey4.gif"
+    ];
+
+    if (bgImgSrcIter < 0 || bgImgSrcIter >= srcs.length) {
+      img.style.display = "none";
+    } else {
+      img.src = srcs[bgImgSrcIter];
+    }
+    img.alt = "Background Overlay";
+    img.style.opacity = 0.15;
+    img.style.pointerEvents = "none";
+    document.body.appendChild(img);
+    return { img, srcs };
+  }
+
+  const { img: bgImg } = enableBackgroundOverlay();
+
+  const memeSrcs = [
+    // Oedipus Meme Project
+    "https://github.com/justinc1539/My-Projects/blob/main/testImgs/oedipus-meme-presentation/episode%201.png?raw=true",
+    "https://github.com/justinc1539/My-Projects/blob/main/testImgs/oedipus-meme-presentation/episode%202.png?raw=true",
+    "https://github.com/justinc1539/My-Projects/blob/main/testImgs/oedipus-meme-presentation/episode%203.png?raw=true",
+    "https://github.com/justinc1539/My-Projects/blob/main/testImgs/pov%20i%20am%20chosen%20to%20present.png?raw=true",
+
+    // Online
+    [[
+      "https://media.tenor.com/DFdOu0grKoIAAAAM/shocked-dog-huh.gif",
+      "https://i.imgflip.com/4sbwca.jpg",
+      "https://i.imgflip.com/1476d.jpg",
+      "https://imgflip.com/s/meme/Unsettled-Tom.jpg",
+      "https://i.imgflip.com/6g0scf.jpg",
+      "https://i.imgflip.com/9gsy48.jpg",
+      "https://i.kym-cdn.com/entries/icons/original/000/041/895/AALIYAH_WROTE_JAY_AN_APOLOGY_LETTER%F0%9F%93%83__MARK_WANT_DESIREE_AND_HANNAH!%F0%9F%98%B1_4-32_screenshot_(1).jpg"
+    ]],
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTL9iW7HOvUEtnZK1_qMCs_1DLQMPV_2P2SobqidTnba0DPz-Dkgd0GRae1:https://ih1.redbubble.net/image.6158207806.4560/bg,f8f8f8-flat,750x,075,f-pad,750x1000,f8f8f8.webp&s=10",
+    "https://media.tenor.com/nW6YblNGXocAAAAe/an-iq-too-low.png",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRH-M4gNMdonPBuCaQMIVW-wrmej88ReXrOixswJ_0_8EFzya8KvkyrA_xO:https://mediaproxy.tvtropes.org/width/1200/https://static.tvtropes.org/pmwiki/pub/images/img_1276_0.png&s=10",
+    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSV1ewI-SiTmYlFNuheoVAgB6C94ub2zEAbNmAYMOOGBpCvOjgZZOUrXIU:https://mediaproxy.tvtropes.org/width/1200/https://static.tvtropes.org/pmwiki/pub/images/1000012853.png&s=10",
+    ["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkXEEKvdNUKHs7yD1UZKwNRvzcnD6NPWbeonkCgyPMFA&s", "laughingCat"],
+    ["https://i.makeagif.com/media/9-10-2025/Amta8Q.gif", "sixSeven"],
+    ["https://media.tenor.com/bkl4kbX9g8EAAAAM/speedddd.gif", "plsSpeed"],
+    ["https://preview.redd.it/why-is-she-doing-the-speed-face-v0-86rtkepnukuf1.jpg?width=577&format=pjpg&auto=webp&s=e544d633b907bdcf66c2e663beaf0848c81baf21", "plsSpeed"],
+    "https://cdn-v2.meme.com/memes/son-f09f98adf09f98adf09f98adf09f98adf09f98ad-son-meme/son-f09f98adf09f98adf09f98adf09f98adf09f98ad-son-meme-son-invincible-cartoon-remix.webp",
+    ["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBSWYR-VQcx1KhAoOh4T5U74hmNauGSVgmmgBnHeECk7U3Z3NbRRrnmBoP:https://i.scdn.co/image/ab67616d00001e02eaf1fcbc9f49682325efe9db&s=10", "tungTungSahur"],
+    ["https://media.tenor.com/9IgA6IjB46YAAAAj/yippee.gif", "yippie"],
+    ["https://us-tuna-sounds-images.voicemod.net/1bca7cd6-638f-465f-8c55-2afba0693e6c-1762215505474.png", "lieDetector"],
+    ["https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExM29wZzFweXc1czBleHR2a2Nsbmg0a2x1dDNlcjljcDdxM2QxdzR4NSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/8OYnFrez06yQt9zJFW/giphy.gif", "myCalculations"],
+    ["https://media.tenor.com/N8mABRAlDpsAAAAe/get-out-sign-the-doors-right-there-pal.png", "getOut"],
+    ["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTg12stH_jV6JrXDiJfErZaAyeDT5_UmPqt9cf5YWn3zhYyWOv8sptJjj6p:https://static01.nyt.com/images/2016/08/05/us/05onfire1_xp/05onfire1_xp-articleLarge-v2.jpg%3Fquality%3D75%26auto%3Davif%26disable%3Dupscale&s=10", "thisIsFine"],
+
+    // Personal
+    ["https://raw.githubusercontent.com/justinc1539/My-Projects/a370f62da3a0749703db518aa0d72f12ff619f06/salih%20slimed.PNG", "ohMy"],
+    ["https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/gothamchess.png", "fah"],
+    ["https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/ham%20(TKAM).png", "yayChildren"],
+    ["https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/jaineil%20is%20tung%20tung%20sahir%20(ded%20meme).png", "tungTungSahur"],
+    ["https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/yaseen%20ayo%20what.png", "ohHellNo"],
+    ["https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/yaseen%20please.png", "ohHellNo"],
+    ["https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/alexander%20studying%20ground%20rules.png", "wTH"],
+    ["https://github.com/justinc1539/My-Projects/blob/main/testImgs/alex%20WHAT.png?raw=true", "wTH"],
+    ["https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/he%20def%20cares.gif", "ohHellNo"]
+  ];
+
+  // --- 5. Full Cleanup Helper (Alt + 0 and Soundboard OFF) ---
+  function clearEverything() {
+    window.stopAllAudio();
+
+    videos.forEach(videoObject => {
+      videoObject.pause();
+      videoObject.src = "";
+      videoObject.load();
+      videoObject.remove();
+    });
+    videos.length = 0;
+
+    memePlayer.pause();
+    memePlayer.style.display = "none";
+    memePlayer.remove();
+
+    memes.forEach(meme => meme.remove());
+    memes.length = 0;
+
+    memesQue.forEach(memeTimeout => clearTimeout(memeTimeout));
+    memesQue.length = 0;
+
+    if (permaMemeTimeout) {
+      clearTimeout(permaMemeTimeout);
+      permaMemeTimeout = null;
+    }
+
+    currentMeme[0] = null;
+    currentMeme[1] = null;
+  }
+
+  // --- 6. Draggable & Scrollable Mini Popup ---
   const style = document.createElement("style");
+  style.id = "sfx-board-style";
   style.textContent = `
     #sfx-mini-popup {
       position: fixed;
       top: 20px;
       right: 20px;
-      width: 240px;
+      width: 315px;
       background: #18181b;
       color: #f4f4f5;
       border: 1px solid #3f3f46;
       border-radius: 10px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
       font-family: system-ui, -apple-system, sans-serif;
       font-size: 13px;
       z-index: 2147483647;
@@ -144,12 +402,29 @@
       border-bottom: 1px solid #3f3f46;
       cursor: grab;
       font-weight: 700;
+      gap: 6px;
     }
     #sfx-popup-header:active {
       cursor: grabbing;
     }
+    #sfx-header-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    #sfx-bank-badge {
+      font-size: 10px;
+      background: #3f3f46;
+      color: #e4e4e7;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
     #sfx-popup-controls {
       display: flex;
+      align-items: center;
       gap: 4px;
     }
     #sfx-popup-controls button {
@@ -157,12 +432,23 @@
       color: #fff;
       border: none;
       border-radius: 4px;
-      padding: 2px 7px;
+      padding: 2px 6px;
       font-size: 11px;
+      font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
     }
     #sfx-popup-controls button:hover {
       background: #52525b;
+    }
+    #sfx-popup-controls button#sfx-power-btn.active {
+      background: #16a34a;
+      color: #ffffff;
+    }
+    #sfx-popup-controls button#sfx-chaos-btn.active {
+      background: #d97706;
+      color: #ffffff;
+      box-shadow: 0 0 8px rgba(217, 119, 6, 0.7);
     }
     #sfx-popup-controls button.sfx-stop-btn {
       background: #dc2626;
@@ -184,7 +470,7 @@
       cursor: pointer;
     }
     #sfx-list-container {
-      max-height: 240px;
+      max-height: 250px;
       overflow-y: auto;
       padding: 6px;
       display: flex;
@@ -224,6 +510,20 @@
       opacity: 0.45;
       cursor: wait;
     }
+    .sfx-meta-tags {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .sfx-key-tag {
+      font-size: 10px;
+      background: #18181b;
+      border: 1px solid #52525b;
+      color: #d4d4d8;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
     .sfx-gain-tag {
       font-size: 10px;
       color: #a1a1aa;
@@ -235,11 +535,16 @@
   popup.id = "sfx-mini-popup";
   popup.innerHTML = `
     <div id="sfx-popup-header">
-      <span>SFX Board</span>
+      <div id="sfx-header-left">
+        <span>SFX</span>
+        <span id="sfx-bank-badge">Imgs 1-9</span>
+      </div>
       <div id="sfx-popup-controls">
-        <button type="button" class="sfx-stop-btn" id="sfx-stop-all" title="Stop all audio">Stop</button>
+        <button type="button" id="sfx-power-btn" title="Toggle Soundboard Keybinds (Ctrl + Shift + S)">SFX: OFF</button>
+        <button type="button" id="sfx-chaos-btn" title="Bypass limiter for raw earrape stacking on Shift overlap">Chaos</button>
+        <button type="button" class="sfx-stop-btn" id="sfx-stop-all" title="Clear All (Alt + 0)">Clear</button>
         <button type="button" id="sfx-minimize" title="Minimize/Expand">_</button>
-        <button type="button" id="sfx-close" title="Close">×</button>
+        <button type="button" id="sfx-close" title="Toggle Window (Ctrl + Alt + S)">×</button>
       </div>
     </div>
     <div id="sfx-popup-body">
@@ -255,29 +560,78 @@
 
   const listContainer = popup.querySelector("#sfx-list-container");
   const popupBody = popup.querySelector("#sfx-popup-body");
+  const bankBadge = popup.querySelector("#sfx-bank-badge");
+  const powerBtn = popup.querySelector("#sfx-power-btn");
+  const chaosBtn = popup.querySelector("#sfx-chaos-btn");
   const buttonsByName = {};
 
-  // Create buttons immediately (disabled until each sound finishes RMS normalization)
+  function updateBankBadge() {
+    const start = memeIterMod + 1;
+    const end = Math.min(memeIterMod + BANK_SIZE, memeSrcs.length);
+    bankBadge.textContent = `Imgs ${start}-${end}`;
+  }
+  updateBankBadge();
+
+  function isPopupVisible() {
+    return document.body.contains(popup) && popup.style.display !== "none";
+  }
+
+  function togglePopupDisplay() {
+    if (isPopupVisible()) {
+      popup.style.display = "none";
+    } else {
+      if (!document.body.contains(popup)) document.body.appendChild(popup);
+      popup.style.display = "block";
+    }
+  }
+
+  function setSoundboardState(nextState) {
+    soundboardActive = nextState;
+    if (soundboardActive) {
+      powerBtn.classList.add("active");
+      powerBtn.textContent = "SFX: ON";
+    } else {
+      clearEverything();
+      powerBtn.classList.remove("active");
+      powerBtn.textContent = "SFX: OFF";
+    }
+  }
+
+  // Inside-popup SFX ON/OFF button
+  powerBtn.addEventListener("click", () => {
+    setSoundboardState(!soundboardActive);
+  });
+
+  // Chaos button: toggles limiter bypass for raw overlapping audio stacking
+  chaosBtn.addEventListener("click", () => {
+    chaosMode = !chaosMode;
+    chaosBtn.classList.toggle("active", chaosMode);
+  });
+
+  // Populate Soundboard Buttons (passes MouseEvent so Shift + Click overlaps!)
+  window.sfx = {};
   Object.keys(SFX_URLS).forEach((name) => {
     const label = name.replace(/([A-Z])/g, " $1").replace(/^./, s => s.toUpperCase());
+    const keyHint = SFX_KEY_HINTS[name] ? `<span class="sfx-key-tag">${SFX_KEY_HINTS[name]}</span>` : "";
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "sfx-item-btn";
     btn.disabled = true;
-    btn.innerHTML = `<span>${label}</span><span class="sfx-gain-tag">loading...</span>`;
-    btn.addEventListener("click", () => window.playAudio(name));
+    btn.title = "Click to play | Shift+Click to overlap";
+    btn.innerHTML = `<span>${label}</span><span class="sfx-meta-tags">${keyHint}<span class="sfx-gain-tag">...</span></span>`;
+    btn.addEventListener("click", (e) => window.playAudio(e, name));
     listContainer.appendChild(btn);
     buttonsByName[name] = btn;
   });
 
-  // Preload & normalize all sounds, enabling each button as soon as it's ready
+  // Preload & Normalize All Audio Buffers
   Object.entries(SFX_URLS).forEach(async ([name, url]) => {
     try {
       const entry = await loadAndNormalize(url);
       const player = {
         url,
         gain: entry.gain,
-        play: (volumeScale = 1.0) => triggerBuffer(entry, volumeScale)
+        play: (volumeScale = 1.0, overlap = false) => triggerBuffer(entry, { overlap, volumeScale })
       };
       window.sfx[name] = player;
       window[name] = player;
@@ -286,15 +640,16 @@
       btn.disabled = false;
       btn.querySelector(".sfx-gain-tag").textContent = `${entry.gain.toFixed(1)}x`;
     } catch {
-      buttonsByName[name].querySelector(".sfx-gain-tag").textContent = "error";
+      buttonsByName[name].querySelector(".sfx-gain-tag").textContent = "err";
     }
   });
 
-  // Controls: Stop, Minimize, Close, and Master Volume
-  popup.querySelector("#sfx-stop-all").addEventListener("click", () => window.stopAllAudio());
+  // Popup Header Controls
+  popup.querySelector("#sfx-stop-all").addEventListener("click", () => clearEverything());
+
+  // Clicking "X" hides ONLY the popup without touching SFX state
   popup.querySelector("#sfx-close").addEventListener("click", () => {
-    window.stopAllAudio();
-    popup.remove();
+    popup.style.display = "none";
   });
 
   let minimized = false;
@@ -310,7 +665,7 @@
     volLabel.textContent = `${Math.round(masterVolume * 100)}%`;
   });
 
-  // --- Dragging Logic ---
+  // Dragging Logic
   const header = popup.querySelector("#sfx-popup-header");
   let isDragging = false;
   let offsetX = 0;
@@ -322,7 +677,6 @@
     const rect = popup.getBoundingClientRect();
     offsetX = e.clientX - rect.left;
     offsetY = e.clientY - rect.top;
-    // Switch from right-anchored to left-anchored coordinates when dragged
     popup.style.left = rect.left + "px";
     popup.style.top = rect.top + "px";
     popup.style.right = "auto";
@@ -332,13 +686,221 @@
     if (!isDragging) return;
     const maxX = window.innerWidth - popup.offsetWidth;
     const maxY = window.innerHeight - header.offsetHeight;
-    const nextX = Math.max(0, Math.min(e.clientX - offsetX, maxX));
-    const nextY = Math.max(0, Math.min(e.clientY - offsetY, maxY));
-    popup.style.left = nextX + "px";
-    popup.style.top = nextY + "px";
+    popup.style.left = Math.max(0, Math.min(e.clientX - offsetX, maxX)) + "px";
+    popup.style.top = Math.max(0, Math.min(e.clientY - offsetY, maxY)) + "px";
   });
 
   document.addEventListener("mouseup", () => {
     isDragging = false;
   });
+
+  // --- 7. Keyboard Shortcuts ---
+  const maxBankMod = Math.floor((memeSrcs.length - 1) / BANK_SIZE) * BANK_SIZE;
+
+  document.addEventListener('keydown', (event) => {
+    // Ctrl + Alt + S: Strictly toggles popup display (independent of SFX state)
+    if (event.ctrlKey && event.altKey && !event.shiftKey && event.key.toLowerCase() === "s") {
+      blockEvents(event);
+      togglePopupDisplay();
+      return;
+    }
+
+    // Ctrl + Shift + S: Strictly toggles SFX ON/OFF (independent of popup display)
+    if (event.ctrlKey && event.shiftKey && !event.altKey && event.key.toLowerCase() === "s") {
+      blockEvents(event);
+      setSoundboardState(!soundboardActive);
+      return;
+    }
+
+    if (!soundboardActive) return;
+
+    // Cycle 9-image banks with Alt (+9, clamped) and Ctrl (-9, clamped)
+    if (!event.repeat && (event.key === "Alt" || event.key === "Control")) {
+      if (event.key === "Alt") {
+        memeIterMod = Math.min(memeIterMod + BANK_SIZE, maxBankMod);
+      } else if (event.key === "Control") {
+        memeIterMod = Math.max(memeIterMod - BANK_SIZE, 0);
+      }
+      updateBankBadge();
+      return;
+    }
+
+    // Alt + 0: Clear everything
+    if (event.altKey && (event.key === "0" || event.code === "Digit0")) {
+      blockEvents(event);
+      clearEverything();
+      return;
+    }
+
+    if (event.ctrlKey || event.altKey) return;
+
+    // Prevent key-repeat machine-gunning unless Shift is held for overlap stacking
+    if (event.repeat && !event.shiftKey) return;
+
+    const key = event.key.toLowerCase();
+
+    // Sound Effects & Videos
+    if (key === "v") {
+      playAudio(event, "vineBoom");
+    } else if (key === "a") {
+      playAudio(event, "airHorn");
+    } else if (key === "b") {
+      playAudio(event, "bruh");
+    } else if (key === "c") {
+      playAudio(event, "clapping");
+    } else if (key === "d") {
+      playAudio(event, "lieDetector");
+    } else if (key === "e") {
+      // playAudio(event, "ermActually");
+      return;
+    } else if (key === "f") {
+      playAudio(event, "fah");
+    } else if (key === "g") {
+      playAudio(event, "getOut");
+    } else if (key === "h") {
+      playAudio(event, "ohHellNo");
+    } else if (key === "i") {
+      playAudio(event, "thisIsFine");
+    } else if (key === "l") {
+      playAudio(event, "laughingCat");
+    } else if (key === "m") {
+      playAudio(event, "myCalculations");
+    } else if (key === "n") {
+      playVideo(event, newsReportFatherLaughs, memePlayer);
+    } else if (key === "o") {
+      playAudio(event, "ohMy");
+    } else if (key === "p") {
+      playAudio(event, "plsSpeed");
+    } else if (key === "s") {
+      playVideo(event, stopTheCap, memePlayer);
+    } else if (key === "t") {
+      playAudio(event, "tungTungSahur");
+    } else if (key === "w") {
+      playAudio(event, "wTH");
+    } else if (key === "x") {
+      playAudio(event, "sixSeven");
+    } else if (key === "y") {
+      playAudio(event, "yippie");
+    } else if (/^Digit[0-9]$/.test(event.code)) {
+      blockEvents(event);
+      const digit = Number(event.code.replace("Digit", ""));
+
+      if (digit === 0) {
+        // Random meme from ALL images at once
+        memeIter = Math.floor(Math.random() * memeSrcs.length);
+      } else {
+        memeIter = (digit - 1) + memeIterMod;
+      }
+
+      if (memeIter >= 0 && memeIter < memeSrcs.length) {
+        const entry = memeSrcs[memeIter];
+        const sfxKey = Array.isArray(entry) && entry[1] ? entry[1] : "vineBoom";
+
+        if (event.shiftKey) {
+          // Permanent Image Toggle
+          try {
+            if (currentMeme[0]) {
+              const imgToRemove = currentMeme[0];
+              imgToRemove.style.opacity = 0;
+              imgToRemove.style.pointerEvents = 'none';
+              if (currentMeme[1] === memeIter) {
+                permaMemeTimeout = setTimeout(() => {
+                  imgToRemove.remove();
+                }, 1000 * memePopupTime);
+              } else {
+                imgToRemove.remove();
+              }
+              currentMeme[0] = null;
+            }
+
+            if (currentMeme[1] !== memeIter) {
+              playAudio(event, sfxKey);
+
+              const clonedImg = bgImg.cloneNode(false);
+              memes.push(clonedImg);
+              clonedImg.id = 'tempImageClone';
+              clonedImg.src = Array.isArray(entry) ? entry[0] : entry;
+              clonedImg.style.display = "";
+              clonedImg.style.position = 'fixed';
+              clonedImg.style.top = '0';
+              clonedImg.style.left = '0';
+              clonedImg.style.width = '100vw';
+              clonedImg.style.height = '100vh';
+              clonedImg.style.objectFit = 'fill';
+              clonedImg.style.pointerEvents = '';
+              clonedImg.style.opacity = 1;
+              clonedImg.style.transition = `opacity ${memePopupTime}s ease-in-out`;
+
+              document.body.appendChild(clonedImg);
+              currentMeme[0] = clonedImg;
+              currentMeme[1] = memeIter;
+            } else {
+              currentMeme[1] = null;
+            }
+          } catch (error) {
+            console.error(error);
+          }
+        } else {
+          // Temporary Image or Compilation
+          if (Array.isArray(entry) && Array.isArray(entry[0])) {
+            entry[0].forEach((memeSrc, iter) => {
+              memesQue.push(setTimeout(() => {
+                playAudio(event, sfxKey);
+
+                const clonedImg = bgImg.cloneNode(false);
+                memes.push(clonedImg);
+                clonedImg.id = 'tempImageClone';
+                clonedImg.src = memeSrc;
+                clonedImg.style.display = "";
+                clonedImg.style.position = 'fixed';
+                clonedImg.style.top = '0';
+                clonedImg.style.left = '0';
+                clonedImg.style.width = '100vw';
+                clonedImg.style.height = '100vh';
+                clonedImg.style.objectFit = 'fill';
+                clonedImg.style.pointerEvents = 'none';
+                clonedImg.style.opacity = 1;
+                clonedImg.style.transition = `opacity ${memePopupTime}s ease-in-out`;
+
+                document.body.appendChild(clonedImg);
+
+                setTimeout(() => {
+                  clonedImg.style.opacity = 0;
+                  setTimeout(() => {
+                    clonedImg.remove();
+                  }, 1000 * memePopupTime);
+                }, 500);
+              }, 250 * iter));
+            });
+          } else {
+            playAudio(event, sfxKey);
+
+            const clonedImg = bgImg.cloneNode(false);
+            memes.push(clonedImg);
+            clonedImg.id = 'tempImageClone';
+            clonedImg.src = Array.isArray(entry) ? entry[0] : entry;
+            clonedImg.style.display = "";
+            clonedImg.style.position = 'fixed';
+            clonedImg.style.top = '0';
+            clonedImg.style.left = '0';
+            clonedImg.style.width = '100vw';
+            clonedImg.style.height = '100vh';
+            clonedImg.style.objectFit = 'fill';
+            clonedImg.style.pointerEvents = 'none';
+            clonedImg.style.opacity = 1;
+            clonedImg.style.transition = `opacity ${memePopupTime}s ease-in-out`;
+
+            document.body.appendChild(clonedImg);
+
+            setTimeout(() => {
+              clonedImg.style.opacity = 0;
+              setTimeout(() => {
+                clonedImg.remove();
+              }, 1000 * memePopupTime);
+            }, 500);
+          }
+        }
+      }
+    }
+  }, { capture: true, passive: false });
 })();
