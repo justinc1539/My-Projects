@@ -1,4 +1,4 @@
-// V12.15.2026
+// V12.16.2026
 // Active Websites: All
 
 function clearCorrectFunc(x) {
@@ -238,17 +238,20 @@ if (location.href.includes("collegeboard.org")) {
                     }
                 }
             } else {
-                document.querySelectorAll(".RI_header__button")[1].click();
+                const nextBtn = document.querySelectorAll(".RI_header__button")[1];
+                if (nextBtn) nextBtn.click();
             }
         } if (event.key === "b") {
-            document.querySelectorAll(".RI_header__button")[0].click();
+            const prevBtn = document.querySelectorAll(".RI_header__button")[0];
+            if (prevBtn) prevBtn.click();
         }
         
-        if (["ArrowLeft", "ArrowRight"].includes(event.key) && !(event.ctrlKey || event.shiftKey || event.altKey)) {
+        // During Quiz taking
+        if (["ArrowLeft", "ArrowRight", "b", "x", ",", "."].includes(event.key) && !(event.ctrlKey || event.shiftKey || event.altKey)) {
             const gradedBackAndNext = document.querySelectorAll(".RI_header__button");
             if (gradedBackAndNext.length > 0) gradedBackAndNext[event.key === "ArrowLeft" ? 0 : 1].click();
             document.querySelectorAll("*").forEach(ele => {
-                if (ele.textContent === (event.key === "ArrowLeft" ? "Back" : "Next")) ele.click();
+                if (ele.textContent === (["ArrowLeft", "b", ","].includes(event.key) ? "Back" : "Next")) ele.click();
             })
         }
     
