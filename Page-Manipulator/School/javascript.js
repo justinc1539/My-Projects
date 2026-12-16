@@ -522,6 +522,7 @@ box.dispatchEvent(new Event("input", { bubbles: true }));
 } else if (fakeGrades && url.match(/^https:\/\/pcti\.instructure\.com\/?(?:\?.*)?$/) || url.match(/^https:\/\/pcti\.instructure\.com\/courses\/\d+(?:\?.*)?$/)) {
   document.querySelectorAll('div.event-details p').forEach(p => {
     const html = p.innerHTML.trim();
+    const text = p.textContent.trim();
 
     // Case 1: Match "<strong>[earned] out of [possible]</strong>"
     const scoreMatch = html.match(
@@ -541,6 +542,12 @@ box.dispatchEvent(new Event("input", { bubbles: true }));
       const praiseOptions = ["Great job", "Outstanding", "Amazing", "Incredible work"];
       const randomPraise = praiseOptions[Math.floor(Math.random() * praiseOptions.length)];
       p.textContent = `"${randomPraise}, Justin!"`;
+    }
+
+    // Case 3: Match "[Number]%" (e.g., "95%" or "50%")
+    const percentMatch = text.match(/^(\d+(?:\.\d+)?)%$/);
+    if (percentMatch) {
+      p.innerHTML = "<strong>200%<strong>";
     }
   });
 
