@@ -62,6 +62,7 @@ if (url.includes("pcti.instructure.com")) {
       const PERCENT_REGEX = /-?\d+(?:\.\d+)?%/g;
     
       function replaceAllPercents(root) {
+          return; // LITERALLY RUINED MY AP STATS HW AAAAAAAAAAAAAAAA
         if (!root) return;
         const walker = document.createTreeWalker(
           root,
