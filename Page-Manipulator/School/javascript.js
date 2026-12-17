@@ -1301,7 +1301,7 @@ document.querySelectorAll('span.tooltip').forEach(tooltip => {
     if (span.className == "grade") {
       spanToChange = span
     } else if (!span.className) {
-      spanToChange.textContent = 2 * span.textContent.slice(2, span.textContent.length + 1)
+      spanToChange.textContent = fakeGradeNum / 100 * span.textContent.slice(2, span.textContent.length + 1)
     }
   })
 });
