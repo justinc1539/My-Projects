@@ -45,6 +45,19 @@ const fakeGradeLetter = "A+";
 
 // Double Canvas grades
 if (url.includes("pcti.instructure.com")) {
+    if ("Also change the circle in quizzes") {
+        const observer = new MutationObserver(() => { // TODO: Add MutationObserver to like all setInterval
+            document.querySelectorAll("circle").forEach(circle => {
+                circle.style.setProperty('stroke-dashoffset', `${44 * (fakeGradeNum/100 - 1)}em`, 'important');
+            });
+        });
+        observer.observe(document.body, {
+        childList: true,
+        subtree: true,
+        characterData: true
+        });
+    }
+    
     (function() {
       const PERCENT_REGEX = /-?\d+(?:\.\d+)?%/g;
     
