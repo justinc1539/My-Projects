@@ -1,4 +1,4 @@
-// V12.16.2026
+// V12.18.2026
 if (document.querySelector("span.menu-item__badge span")) alert("You have a Canvas Notification!")
 // Active Websites: All
 
@@ -18,6 +18,122 @@ function replaceTextSafely(searchText, replacementText) {
       node.nodeValue = node.nodeValue.replaceAll(searchText, replacementText);
     }
   }
+}
+
+function openDictionaryPopup(word, dictHist) {
+  if (!word || !word.trim() || dictHist[1] === word) {
+      dictHist[0].remove();
+      dictHist[1] = "";
+      return;
+  }
+  const cleanWord = word.trim();
+  const encoded = encodeURIComponent(cleanWord.toLowerCase());
+
+  // Remove any existing popup first
+  const existing = document.getElementById("dict-mini-popup");
+  if (existing) existing.remove();
+
+  // Create popup container
+  const popup = document.createElement("div");
+  popup.id = "dict-mini-popup";
+  Object.assign(popup.style, {
+    position: "fixed",
+    top: "24px",
+    right: "24px",
+    width: "380px",
+    height: "460px",
+    background: "#18181b",
+    color: "#f4f4f5",
+    border: "1px solid #3f3f46",
+    borderRadius: "10px",
+    boxShadow: "0 12px 30px rgba(0, 0, 0, 0.55)",
+    zIndex: "2147483647",
+    display: "flex",
+    flexDirection: "column",
+    overflow: "hidden",
+    fontFamily: "system-ui, -apple-system, sans-serif",
+    resize: "both"
+  });
+
+  // Header (draggable)
+  const header = document.createElement("div");
+  Object.assign(header.style, {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    padding: "8px 12px",
+    background: "#27272a",
+    borderBottom: "1px solid #3f3f46",
+    cursor: "grab",
+    userSelect: "none",
+    fontSize: "13px",
+    fontWeight: "600"
+  });
+  header.innerHTML = `
+    <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Definition: ${cleanWord}</span>
+    <div style="display:flex;gap:6px;align-items:center;">
+      <a href="https://www.google.com/search?q=define+${encoded}" target="_blank" rel="noopener noreferrer"
+         style="color:#60a5fa;text-decoration:none;font-size:11px;font-weight:500;">Google ↗</a>
+      <button type="button" id="dict-popup-close"
+              style="background:#3f3f46;color:#fff;border:none;border-radius:4px;padding:2px 7px;cursor:pointer;font-size:12px;">×</button>
+    </div>
+  `;
+
+  // Iframe (Wiktionary mobile view is clean and allows iframe embedding)
+  const iframe = document.createElement("iframe");
+  iframe.src = `https://en.m.wiktionary.org/wiki/${encoded}`;
+  Object.assign(iframe.style, {
+    width: "100%",
+    height: "100%",
+    border: "none",
+    background: "#ffffff",
+    flex: "1"
+  });
+
+  popup.appendChild(header);
+  popup.appendChild(iframe);
+  document.body.appendChild(popup);
+
+  // Close button
+  header.querySelector("#dict-popup-close").addEventListener("click", () => {
+    popup.remove();
+  });
+
+  // Dragging logic
+  let isDragging = false;
+  let offsetX = 0;
+  let offsetY = 0;
+
+  header.addEventListener("mousedown", (e) => {
+    if (e.target.tagName === "BUTTON" || e.target.tagName === "A") return;
+    isDragging = true;
+    header.style.cursor = "grabbing";
+    const rect = popup.getBoundingClientRect();
+    offsetX = e.clientX - rect.left;
+    offsetY = e.clientY - rect.top;
+    popup.style.left = rect.left + "px";
+    popup.style.top = rect.top + "px";
+    popup.style.right = "auto";
+    iframe.style.pointerEvents = "none"; // Prevents iframe from stealing mouse events while dragging
+  });
+
+  window.addEventListener("mousemove", (e) => {
+    if (!isDragging) return;
+    const maxX = window.innerWidth - popup.offsetWidth;
+    const maxY = window.innerHeight - header.offsetHeight;
+    popup.style.left = Math.max(0, Math.min(e.clientX - offsetX, maxX)) + "px";
+    popup.style.top = Math.max(0, Math.min(e.clientY - offsetY, maxY)) + "px";
+  });
+
+  window.addEventListener("mouseup", () => {
+    if (!isDragging) return;
+    isDragging = false;
+    header.style.cursor = "grab";
+    iframe.style.pointerEvents = "";
+  });
+
+  dictHist[0] = popup;
+  dictHist[1] = word;
 }
 
 [
@@ -2133,6 +2249,7 @@ const memeSrcs = [
 ];
 let command = ""
 let bgImgSrcIter = 1;
+const dictionaryHistory = [null, ""];
 // bgImgSrcIter = 1+4; // <-- set Starting image here (e.g. hypnotize)
 
 // Listen for tab switching
@@ -2152,6 +2269,16 @@ function blockEvents(e) {
 }
 
 document.addEventListener('keydown', (event) => {
+    if (event.key === 'q' && ctrlHeld) {
+        const selectedText = window.getSelection().toString().trim();
+        if (selectedText) {
+            event.preventDefault();
+            openDictionaryPopup(selectedText, dictionaryHistory);
+        } else {
+          dictionaryHistory[0].remove();
+          dictionaryHistory[1] = "";
+        }
+    }
     // Check if the pressed key is 'p' (case-sensitive by default)
     if (event.key === '\\' && ctrlHeld && altHeld) {
         blockEvents(event);
