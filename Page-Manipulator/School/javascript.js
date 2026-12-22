@@ -1,4 +1,4 @@
-// V12.18.2026
+// V12.22.2026
 if (document.querySelector("span.menu-item__badge span")) alert("You have a Canvas Notification!")
 // Active Websites: All
 
@@ -1642,7 +1642,8 @@ setInterval(() => {
       startBtn.style.backgroundColor = "#c0392b";
     }
   });
-} else if (/^https:\/\/quizlet\.com\/\d+\/match\/?(?:\?.*)?$/.test(url)) {
+} else if (true || /^https:\/\/quizlet\.com\/\d+\/match\/?(?:\?.*)?$/.test(url)) {
+    alert(2)
     // TODO: Find JavaScript that handles stopwatch
     // https://copilot.microsoft.com/chats/WtPeNsm5rvHac4qFa4hKX
     setInterval(() => {
@@ -2064,9 +2065,14 @@ document.addEventListener("mousemove", e => {
   phrase_iter = phrase_iter === trailPhrase.length - 1 ? 0 : phrase_iter + 1;
   bit.className = "floating-bit";
   const values = window.getComputedStyle(document.body).transform.match(/matrix\(([^)]+)\)/);
-  const parts = values[1].split(',').map(v => parseFloat(v.trim()));
-  bit.style.left = `${window.scrollX-parts[4]+clientX-5}px`;
-  bit.style.top =  `${window.scrollY-parts[5]+clientY-10}px`;
+  if (values) {
+      const parts = values[1].split(',').map(v => parseFloat(v.trim()));
+      bit.style.left = `${window.scrollX-parts[4]+clientX-5}px`;
+      bit.style.top =  `${window.scrollY-parts[5]+clientY-10}px`;
+  } else {
+      bit.style.left = `${window.scrollX+clientX-5}px`;
+      bit.style.top =  `${window.scrollY+clientY-10}px`;
+  }
   trailContainer.appendChild(bit);
 
 //   // Force layout so the browser registers the initial state
@@ -2505,7 +2511,7 @@ Y - Yay/Yippie`);
             // Load Meme
             if (memeIter < memeSrcs.length) {
                 if (event.shiftKey) { // Permanent Image
-                    try{
+                    try{ // TODO: REMOVE TRY-CATCH
                     if (currentMeme[0]) { // Remove same image
                         // 4. Remove the clone temporarily after a set time (e.g., 3 seconds)
                         const imgToRemove = currentMeme[0];
