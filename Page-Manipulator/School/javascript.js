@@ -3066,8 +3066,7 @@ async function getLatestDayType(topic = SCHEDULE_ROOM_TOPIC) {
     document.getElementById("timeBoxWrapper")?.remove();
 
     // 4. Check room topic's latest message on startup, otherwise default to "normal"
-    // TIME TODO/TTTODO: Fix getLatestDayType()
-    let dayType = "half"; // (await getLatestDayType()) || "normal";
+    let dayType = (await getLatestDayType()) || "normal";
 
     // Create wrapper so the 3 buttons stay directly underneath the timeBox even when dragged
     const wrapper = document.createElement("div");
@@ -3147,10 +3146,11 @@ async function getLatestDayType(topic = SCHEDULE_ROOM_TOPIC) {
             try{
             await fetch(`https://ntfy.sh/${SCHEDULE_ROOM_TOPIC}`, {
                 method: "POST",
+                mode: "no-cors",
                 body: label // Sends exact string: "Normal", "Half", or "Delayed"
             });
             } catch(e) {
-                // TIME TODO/TTTODO/SCHEDULE TODO: MAKE IT WORK!!!!!!!!!
+                // TIME TODO/TTTODO/SCHEDULE TODO: FIX POST!!!!!!!!!
                 alert(e.stack)
             }
         });
