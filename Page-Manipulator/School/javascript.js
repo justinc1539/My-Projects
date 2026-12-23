@@ -1,4 +1,4 @@
-// V12.22.2026
+// V12.23.2026
 if (document.querySelector("span.menu-item__badge span")) alert("You have a Canvas Notification!")
 // Active Websites: All
 
@@ -18,7 +18,7 @@ function replaceTextSafely(searchText, replacementText) {
       node.nodeValue = node.nodeValue.replaceAll(searchText, replacementText);
     }
   }
-}
+}``
 
 function openDictionaryPopup(word, dictHist) {
   if (!word || !word.trim() || dictHist[1] === word) {
@@ -2070,8 +2070,8 @@ document.addEventListener("mousemove", e => {
       bit.style.left = `${window.scrollX-parts[4]+clientX-5}px`;
       bit.style.top =  `${window.scrollY-parts[5]+clientY-10}px`;
   } else {
-      bit.style.left = `${window.scrollX+clientX-5}px`;
-      bit.style.top =  `${window.scrollY+clientY-10}px`;
+      bit.style.left = `${clientX-5}px`;
+      bit.style.top =  `${clientY-10}px`;
   }
   trailContainer.appendChild(bit);
 
@@ -3066,7 +3066,8 @@ async function getLatestDayType(topic = SCHEDULE_ROOM_TOPIC) {
     document.getElementById("timeBoxWrapper")?.remove();
 
     // 4. Check room topic's latest message on startup, otherwise default to "normal"
-    let dayType = (await getLatestDayType()) || "normal";
+    // TIME TODO/TTTODO: Fix getLatestDayType()
+    let dayType = "half"; // (await getLatestDayType()) || "normal";
 
     // Create wrapper so the 3 buttons stay directly underneath the timeBox even when dragged
     const wrapper = document.createElement("div");
@@ -3142,11 +3143,16 @@ async function getLatestDayType(topic = SCHEDULE_ROOM_TOPIC) {
         btn.addEventListener("click", async () => {
             dayType = label.toLowerCase();
             updateActiveButtonStyles();
-
+            
+            try{
             await fetch(`https://ntfy.sh/${SCHEDULE_ROOM_TOPIC}`, {
                 method: "POST",
                 body: label // Sends exact string: "Normal", "Half", or "Delayed"
             });
+            } catch(e) {
+                // TIME TODO/TTTODO/SCHEDULE TODO: MAKE IT WORK!!!!!!!!!
+                alert(e.stack)
+            }
         });
 
         modeButtons[label] = btn;
