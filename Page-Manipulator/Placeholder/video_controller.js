@@ -60,6 +60,9 @@ async function trimVideoFromElement(videoElement, startTime, duration) {
 }
 DOWNLOAD VID ^^^ */
 
+// TODO: add section where an area goes faster (so like cuts and replay but it's for speed)
+// TODO: only have video loop back IF loop is enabled
+
 // Variables
 const navModifiers = [0.05, 0.25, 1, 5, 30];
 const speedModifiers = [0.0001, 0.001, 0.01, 0.1, 0.25, 0.5, 1, 5, 10];
