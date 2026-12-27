@@ -62,6 +62,7 @@ DOWNLOAD VID ^^^ */
 
 // TODO: add section where an area goes faster (so like cuts and replay but it's for speed)
 // TODO: only have video loop back IF loop is enabled
+// TODO: make visual indicator of all modifications
 
 // Variables
 const navModifiers = [0.05, 0.25, 1, 5, 30];
