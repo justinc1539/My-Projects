@@ -1,4 +1,4 @@
-// V12.23.2026
+// V12.28.2026
 if (document.querySelector("span.menu-item__badge span")) alert("You have a Canvas Notification!")
 // Active Websites: All
 
@@ -2998,6 +2998,9 @@ function formatTime(minutes, includeEnd = 0) {
 }
 
 function getCurrentPeriodStr(dayType, mins, times, periodLength, firstPeriodExtra, breakTime) {
+    // Period 1 Extra: {normal: +6; delayed: +12; half: +4}
+    // Break: {normal: +5; delayed: +4; half: +5}
+    // Tell me why Delayed Opening gives 1st period a whole 12 EXTRA MINUTES and only gives us 4 minutes of break instead of 5
     for (let i = 0; i < times.length; i++) {
         if (mins < times[i]) {
             if (i === 0) return `Before School (<${formatTime(times[0])})`;
@@ -3013,6 +3016,7 @@ function getCurrentPeriod(dayType) {
 
     function getMinutes() {
         const now = new Date();
+        // return now.getHours() * 60 + now.getMinutes();
         const njHour = parseInt(now.toLocaleString("en-US", { timeZone: "America/New_York", hour: "2-digit", hour12: false }), 10);
         const njMinute = parseInt(now.toLocaleString("en-US", { timeZone: "America/New_York", minute: "2-digit" }), 10);
         return njHour * 60 + njMinute;
@@ -3066,7 +3070,7 @@ async function getLatestDayType(topic = SCHEDULE_ROOM_TOPIC) {
     document.getElementById("timeBoxWrapper")?.remove();
 
     // 4. Check room topic's latest message on startup, otherwise default to "normal"
-    let dayType = (await getLatestDayType()) || "normal";
+    let dayType = (await getLatestDayType()) || "normal"; // Time Tracker: Not a Normal School Day? Not a Full Day? Change This!
 
     // Create wrapper so the 3 buttons stay directly underneath the timeBox even when dragged
     const wrapper = document.createElement("div");
@@ -3186,6 +3190,7 @@ async function getLatestDayType(topic = SCHEDULE_ROOM_TOPIC) {
 
     // Update time every 100ms
     setInterval(() => {
+        // timeBox.textContent = new Date().toLocaleTimeString();
         const currentTime = new Date().toLocaleTimeString("en-US", { timeZone: "America/New_York" });
         timeBox.textContent = `${currentTime} ${getCurrentPeriod(dayType)}`;
 
@@ -3195,6 +3200,7 @@ async function getLatestDayType(topic = SCHEDULE_ROOM_TOPIC) {
             }
         };
 
+        // Optional TTTODO: Make function with array courses, arrray times (either values or a list including value and value to subtract from first value)
         if (dayType === "normal") {
             if (currentTime === "8:55:20 AM") displayPeriodEnd("AP Physics C: Mechanics");
             else if (currentTime === "9:40:20 AM") displayPeriodEnd("AP Calculus B/C");
@@ -3241,6 +3247,7 @@ async function getLatestDayType(topic = SCHEDULE_ROOM_TOPIC) {
         e.preventDefault();
         isDragging = true;
 
+        // Remove centering transform once dragging starts
         wrapper.style.transform = "";
         offsetX = e.clientX - wrapper.getBoundingClientRect().left;
         offsetY = e.clientY - wrapper.getBoundingClientRect().top;
@@ -3255,6 +3262,16 @@ async function getLatestDayType(topic = SCHEDULE_ROOM_TOPIC) {
     window.addEventListener("mouseup", () => {
         isDragging = false;
     });
+
+/*
+// Canvas sometimes re-renders the page.
+// This keeps your box visible even if Canvas tries to remove it.
+setInterval(() => {
+    if (!document.getElementById("timeBox")) {
+        document.body.appendChild(box);
+    }
+}, 500);
+*/
 })();
 // Determine Current Period ^^^^^
 document.addEventListener('keyup', (event) => {
