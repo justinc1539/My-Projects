@@ -42,35 +42,18 @@ function getCurrentPeriod(dayType) {
     return period;
 }
 
-// 1. Unique Secret Room Topic for Schedule Syncing
-const SCHEDULE_ROOM_TOPIC = "pcti-bell-schedule-sync-94821";
+const SCHEDULE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzsnbtYQ0ZNl4dkOhHjVB4wNRrQS1vwNI44vs9oVnVKGzD_A5aIMUGtuymFXVoDC6Dw/exec";
 
-// Helper to fetch the latest schedule message from the room
-async function getLatestDayType(topic = SCHEDULE_ROOM_TOPIC) {
+// Helper to fetch the latest schedule mode from Google Apps Script
+async function getLatestDayType() {
     try {
-        // Check recent cached messages (since=24h) so it still catches today's setting even if sent earlier
-        const response = await fetch(`https://ntfy.sh/${topic}/json?poll=1&since=24h`);
-        const rawText = await response.text();
-        if (!rawText.trim()) return null;
-
-        const lines = rawText.trim().split("\n");
-        for (let i = lines.length - 1; i >= 0; i--) {
-            const packet = JSON.parse(lines[i]);
-            if (packet.event !== "message") continue;
-
-            let msgText = packet.message;
-            try {
-                const parsed = JSON.parse(packet.message);
-                msgText = parsed.text ?? packet.message;
-            } catch {}
-
-            const normalized = String(msgText).trim().toLowerCase();
-            if (["normal", "half", "delayed"].includes(normalized)) {
-                return normalized;
-            }
+        const response = await fetch(`${SCHEDULE_SCRIPT_URL}?key=DAY_TYPE&_t=${Date.now()}`);
+        const text = (await response.text()).trim().toLowerCase();
+        if (["normal", "half", "delayed"].includes(text)) {
+            return text;
         }
     } catch (err) {
-        console.error("Failed to fetch dayType from ntfy:", err);
+        console.error("Failed to fetch dayType from Google Apps Script:", err);
     }
     return null;
 }
@@ -158,15 +141,13 @@ async function getLatestDayType(topic = SCHEDULE_ROOM_TOPIC) {
             dayType = label.toLowerCase();
             updateActiveButtonStyles();
             
-            try{
-            await fetch(`https://ntfy.sh/${SCHEDULE_ROOM_TOPIC}`, {
-                method: "POST",
-                mode: "no-cors",
-                body: label // Sends exact string: "Normal", "Half", or "Delayed"
-            });
-            } catch(e) {
-                // TIME TODO/TTTODO/SCHEDULE TODO: FIX POST!!!!!!!!!
-                alert(e.stack)
+            try {
+                await fetch(`${SCHEDULE_SCRIPT_URL}?key=DAY_TYPE&text=${encodeURIComponent(label)}`, {
+                    method: "GET",
+                    mode: "no-cors"
+                });
+            } catch (e) {
+                alert(e.stack);
             }
         });
 
@@ -180,24 +161,14 @@ async function getLatestDayType(topic = SCHEDULE_ROOM_TOPIC) {
     wrapper.appendChild(btnRow);
     document.body.appendChild(wrapper);
 
-    // Optional: Live-sync across open tabs via SSE if you click a button in another tab
-    const eventSource = new EventSource(`https://ntfy.sh/${SCHEDULE_ROOM_TOPIC}/sse`);
-    eventSource.onmessage = event => {
-        const packet = JSON.parse(event.data);
-        if (packet.event !== "message") return;
-
-        let msgText = packet.message;
-        try {
-            const parsed = JSON.parse(packet.message);
-            msgText = parsed.text ?? packet.message;
-        } catch {}
-
-        const normalized = String(msgText).trim().toLowerCase();
-        if (["normal", "half", "delayed"].includes(normalized)) {
-            dayType = normalized;
+    // Live-sync across open tabs by checking every 15 seconds
+    setInterval(async () => {
+        const latest = await getLatestDayType();
+        if (latest && latest !== dayType) {
+            dayType = latest;
             updateActiveButtonStyles();
         }
-    };
+    }, 15000);
 
     // Update time every 100ms
     setInterval(() => {
