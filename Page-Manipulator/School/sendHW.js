@@ -77,49 +77,7 @@ if (mode === "Send" || (mode === "Auto" && inCanvas)) {
             // todoBox.textContent = new Date().toLocaleTimeString();
             document.body.appendChild(todoBox);
        
-            // Update time every second
-            setInterval(() => {
-                const dayType = "normal"; // Time Tracker: Not a Normal School Day? Not a Full Day? Change This!
-                // todoBox.textContent = new Date().toLocaleTimeString();
-                currentTime = new Date().toLocaleTimeString("en-US", { timeZone: "America/New_York" });
-                todoBox.textContent = message;
-               
-                const displayPeriodEnd = className => {
-                    for (let i = 0; i < 10; i++) {
-                        alert(`${className} is ending!`);
-                    }
-                }
-       
-                // Optional TTTODO: Make function with array courses, arrray times (either values or a list including value and value to subtract from first value)
-                if (dayType === "normal") {
-                    if (currentTime === "8:55:20 AM") displayPeriodEnd("AP Physics C: Mechanics");
-                    else if (currentTime === "9:40:20 AM") displayPeriodEnd("AP Calculus B/C");
-                    else if (currentTime === "10:25:20 AM") displayPeriodEnd("Health");
-                    else if (currentTime === "11:09:20 AM") displayPeriodEnd("APUSH");
-                    else if (currentTime === "11:55:20 AM") displayPeriodEnd("English 4 (H)");
-                    else if (currentTime === "12:38:20 PM") displayPeriodEnd("AP Statistics");
-                    else if (currentTime === "1:02:20 PM") displayPeriodEnd("Lunch");
-                    else if (currentTime === "2:55:20 PM") displayPeriodEnd("AP Computer Science A");
-                } else if (dayType === "half") {
-                    if (currentTime === "8:41:20 AM") displayPeriodEnd("AP Physics C: Mechanics");
-                    else if (currentTime === "9:14:20 AM") displayPeriodEnd("AP Calculus B/C");
-                    else if (currentTime === "9:47:20 AM") displayPeriodEnd("Health");
-                    else if (currentTime === "10:19:20 AM") displayPeriodEnd("APUSH");
-                    else if (currentTime === "10:53:20 AM") displayPeriodEnd("English 4 (H)");
-                    else if (currentTime === "11:24:20 AM") displayPeriodEnd("AP Statistics");
-                    else if (currentTime === "11:42:20 PM") displayPeriodEnd("Lunch");
-                    else if (currentTime === "1:05:20 PM") displayPeriodEnd("AP Computer Science A");
-                } else if (dayType === "delayed") {
-                    if (currentTime === "10:39:20 AM") displayPeriodEnd("AP Physics C: Mechanics");
-                    else if (currentTime === "11:11:20 AM") displayPeriodEnd("AP Calculus B/C");
-                    else if (currentTime === "11:43:20 AM") displayPeriodEnd("Health");
-                    else if (currentTime === "12:14:20 PM") displayPeriodEnd("APUSH");
-                    else if (currentTime === "12:47:20 PM") displayPeriodEnd("English 4 (H)");
-                    else if (currentTime === "1:18:20 PM") displayPeriodEnd("AP Statistics");
-                    else if (currentTime === "1:34:20 PM") displayPeriodEnd("Lunch");
-                    else if (currentTime === "2:55:20 PM") displayPeriodEnd("AP Computer Science A");
-                }
-            }, 100);
+            todoBox.textContent = message;
        
             // Dragging logic
             let isDragging = false;
