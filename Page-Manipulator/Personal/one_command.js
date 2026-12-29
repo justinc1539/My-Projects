@@ -1,4 +1,4 @@
-// V11.8.2026
+// V12.29.2026
 if (window.location.href.includes("far.ddns.me/cba")) {
     const excludeChar = "#"; // <-- CHANGE EXCLUSION CHARACTER HERE
     let blockX = 1;
@@ -12,7 +12,7 @@ if (window.location.href.includes("far.ddns.me/cba")) {
         newStackBtn.style.padding = "10px 15px";
         newStackBtn.style.fontSize = "16px";
         newStackBtn.textContent = "New Command Stack";
-        document.body.appendChild(newStackBtn);
+        // document.body.appendChild(newStackBtn);
         newStackBtn.addEventListener("click", () => {
             // Confirm Command
             const commandList = prompt(`Enter command list here (seperate with new line and use "${excludeChar}" before a line to exclude it):`)
@@ -39,6 +39,7 @@ if (window.location.href.includes("far.ddns.me/cba")) {
         endBtn.style.padding = "10px 15px";
         endBtn.style.fontSize = "16px";
         endBtn.textContent = "Hide All Buttons";
+        endBtn.textContent = "Don't forget to add \"#Command blocks\" at the first line!";
         document.body.appendChild(endBtn);
         endBtn.addEventListener("click", () => {
             newStackBtn.remove();
@@ -53,7 +54,7 @@ if (window.location.href.includes("far.ddns.me/cba")) {
         outputBtn.style.padding = "10px 15px";
         outputBtn.style.fontSize = "16px";
         outputBtn.style.whiteSpace = "pre-line";
-        document.body.appendChild(outputBtn);
+        // document.body.appendChild(outputBtn);
         outputBtn.addEventListener("click", () => {
             navigator.clipboard.writeText(outputBtn.textContent)
                 .then(() => {
