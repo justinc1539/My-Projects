@@ -1,102 +1,57 @@
-// V12.13.2026
+// V12.28.2026
 const mode = "Auto";
 const inCanvas = window.location.href.match(/^https:\/\/pcti\.instructure\.com\/?(?:\?.*)?$/);
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzDqR-FTtykTQ1hEylz8Onyma9xfHP33EcyAes_oQL3Z9v66EH8gIW-bVZaPqZ93sWirw/exec";
 if (mode === "Send" || (mode === "Auto" && inCanvas)) {
     try {
         (function() {
             if (!inCanvas) return;
             const seeMoreBtn = document.querySelector("#better-todo-see-more.canvasrefined-custom-btn");
             if (seeMoreBtn) seeMoreBtn.click();
-       
-            const dueDates = [];
-            document.querySelectorAll(".todo-group-list").forEach(aList => {
-                aList.querySelectorAll("div div div div").forEach(aDiv => {
-                    const spans = aDiv.querySelectorAll("span");
-                    if (spans.length > 0) {
-                        const dueDate = spans[1].textContent;
-                        dueDates.push(dueDate.split(" at")[0].split("due ")[1]);
-                    }
-                });
-            });
-            // Assuming `dueDates` is your array of date strings (e.g., ["Sep 24", "Nov 15", ...])
-            function getRelativeDateStr(daysOffset) {
-              const date = new Date();
-              date.setDate(date.getDate() + daysOffset);
-              const month = date.toLocaleString("en-US", { month: "short" });
-              const day = date.getDate();
-              return `${month} ${day}`;
-            }
-           
-            const assignmentCounts = [
-                [(d => d.trim() < getRelativeDateStr(-2)), "overdue"],
-                [(d => d.trim() === getRelativeDateStr(-2)), "due two days ago"],
-                [(d => d.trim() === getRelativeDateStr(-1)), "due yesterday"],
-                [(d => d.trim() === getRelativeDateStr(0)), "due today"],
-                [(d => d.trim() === getRelativeDateStr(1)), "due tomorrow"],
-                [(d => d.trim() === getRelativeDateStr(2)), "due in two days"],
-                [(d => d.trim() === getRelativeDateStr(3)), "due in three days"],
-                [(d => d.trim() > getRelativeDateStr(3)), "upcoming"],
-            ].map(ele => {
-                return `You have ${dueDates.filter(ele[0]).length / 4} ${ele[1]}.`;
-            });
-
+            
             const now = new Date();
-            const datePart = now.toLocaleDateString('en-US', {
-              month: 'short',
-              day: 'numeric'
+            const datePart = now.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+            const timePart = now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", hour12: true });
+            
+            const lines = [`Last Check: ${datePart} at ${timePart}`];
+            
+            document.querySelectorAll(".better-todo-dueheader").forEach(header => {
+                const labelEl = header.querySelector(".better-todo-section-label");
+                const countEl = header.querySelector(".better-todo-section-count");
+                if (!labelEl || !countEl) return;
+            
+                const count = countEl.textContent.trim();
+                if (!count) return; // skip empty/hidden categories
+            
+                const label = labelEl.textContent.trim(); // e.g., "Overdue", "Due 4 days", "Due 1 weeks"
+            
+                if (label.toLowerCase() === "overdue") {
+                    lines.push(`You have ${count} overdue.`);
+                } else if (label.toLowerCase().startsWith("due ")) {
+                    const rest = label.slice(4).trim(); // e.g., "4 days", "1 weeks", "Today", "Tomorrow"
+                    const isWordDay = /^(today|tomorrow)$/i.test(rest);
+                    lines.push(`You have ${count} due ${isWordDay ? rest.toLowerCase() : `in ${rest}`}.`);
+                } else {
+                    lines.push(`You have ${count} ${label.toLowerCase()}.`);
+                }
             });
-            const timePart = now.toLocaleTimeString('en-US', {
-              hour: 'numeric',
-              minute: '2-digit',
-              hour12: true
-            });
-            const formatted = `${datePart} at ${timePart}`;
-            const datesMessage = `Last Check: ${formatted}\n${assignmentCounts.join("\n")}`;
+            
+            const datesMessage = lines.join("\n");
        
-          // Change this to a unique, secret room name so random people don't join
-          const ROOM_TOPIC = "so-i-stop-watching-youtube-432573654749862756";
-       
-          // 4. Send Message (POST)
+          // Send Message to Google Apps Script (GET avoids CORS preflight issues)
           (async () => {
-            const text = datesMessage;
-            if (!text) return;
-       
-            const payload = JSON.stringify({
-              sender: "School Account",
-              text: text
-            });
-       
-            await fetch(`https://ntfy.sh/${ROOM_TOPIC}`, {
-              method: "POST",
-              body: payload
+            if (!datesMessage) return;
+            await fetch(`${SCRIPT_URL}?text=${encodeURIComponent(datesMessage)}`, {
+              method: "GET",
+              mode: "no-cors"
             });
           })();
         })();
     } catch (e) {alert(e.stack)}
 } else if (mode === "Receive" || (mode === "Auto" && !inCanvas)) {
     (async () => {
-        const topic = "so-i-stop-watching-youtube-432573654749862756";
-      const response = await fetch(`https://ntfy.sh/${topic}/json?poll=1&since=latest`);
-      const rawText = await response.text();
-      let message;
-   
-      if (rawText.trim()) {
-        const lines = rawText.trim().split("\n");
-        const packet = JSON.parse(lines[lines.length - 1]);
-        
-        if (packet.event !== "message") {
-            return alert("Latest packet was not a message.");
-        }
-
-        try {
-            const parsed = JSON.parse(packet.message);
-            message = parsed.text ?? packet.message;
-        } catch {
-            message = packet.message;
-        }
-      } else {
-          message = "No text was found!";
-      }
+      const response = await fetch(SCRIPT_URL);
+      const message = (await response.text()) || "No text was found!";
      
         // Black Time Box Window
         (function() {
