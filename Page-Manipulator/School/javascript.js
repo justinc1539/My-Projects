@@ -1,4 +1,4 @@
-// V12.28.2026
+// V12.23.2026
 if (document.querySelector("span.menu-item__badge span")) alert("You have a Canvas Notification!")
 // Active Websites: All
 
@@ -235,13 +235,13 @@ if (url.includes("pcti.instructure.com")) {
     })();
 }
 
-/**/ // Canva Hide Present GUI VVVVV
+if ("Canva Hide Present GUI") {
 setInterval(() => {
     const canvaPresentationGUI = document.querySelector("._10frKg");
     if (canvaPresentationGUI) canvaPresentationGUI.remove();
 }, 1);
-/**/ // Canva Hide Present GUI ^^^^^
-// Canva Present Mode Shortcut/Canva Presenter View VVVVV
+}
+if ("Canva Present Mode Shortcut/Canva Presenter View") {
 (function() {
   if (!window.location.hostname.includes("canva.com")) return;
 
@@ -312,7 +312,7 @@ setInterval(() => {
     }
   }, true);
 })();
-// Canva Present Mode Shortcut/Canva Presenter View ^^^^^
+}
 
 // Opens Grades tab
 const gradesLink = document.querySelector('#grades-link.grades b.nav-badge');
@@ -412,7 +412,7 @@ setInterval(() => {
         ele.innerHTML = "<span style='color:black'>Custom Task</span>";
     });
 }, 1);
-// URL LOGIC VVV
+if ("URL LOGIC") {
 if (url.match(/^https:\/\/example\.com\/?(?:\?.*)?$/)) {
     document.documentElement.innerHTML = "";
 } else if (url.includes("knowt.com/study/flashcards/64c815cf-e945-4c2e-89a0-69c5347fcbc5/learn")) {
@@ -1733,7 +1733,7 @@ setInterval(() => {
     // setTimeout(() => location.reload(), 3000);
     })();
 }
-// URL LOGIC ^^^
+}
 } catch (error) {
     setTimeout(() => {
         main();
@@ -2185,7 +2185,7 @@ const memes = [];
 const memesQue = [];
 const displaySoundboard = false;
 
-// SOUND EFFECTS VVVVV
+if ("SOUND EFFECTS") {
 const vineBoom = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/vine-boom-hq-longer.mp3');
 const airHorn = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/single-air-horn.mp3');
 const bruh = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/bruh-sound-effect_WstdzdM.mp3');
@@ -2205,7 +2205,7 @@ const sixSeven = new Audio('https://raw.githubusercontent.com/justinc1539/My-Pro
 const yippie = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/yippie_2IJl9cR.mp3');
 const yayChildren = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/children-yaysound-effect.mp3');
 const lieDetector = new Audio('https://raw.githubusercontent.com/justinc1539/My-Projects/refs/heads/main/testImgs/lie-detector-meme-bassboosted.mp3');
-// SOUND EFFECTS ^^^^^
+}
 
 // To include an unblocked meme, upload to GitHub, and copy image address
 const memePopupTime = .5;
@@ -2646,7 +2646,7 @@ Y - Yay/Yippie`);
     if (false && event.altKey) memeIterMod = Math.min(memeIterMod + 10, Math.floor(memeSrcs.length/10)*10);
 }, { capture: true, passive: false });  // Run this listener during the capture phase instead of the default bubble phase.
 
-// SYMBOL PALETTE VVVVV
+if ("SYMBOL PALETTE") {
 let activeElement;
 
 async function simulateTyping(text, delay = 120) {
@@ -2977,7 +2977,7 @@ async function simulateTyping(text, delay = 120) {
   }, true); // Use capture phase to intercept before site listeners
 
 })();
-// SYMBOL PALETTE ^^^^^
+}
 
 // Inspired by the login_success=1 URL parameter every time I get auto-logged out and have to log back in
 if (window.location.href === "https://pcti.instructure.com/?login_success=0") {
@@ -2987,7 +2987,7 @@ if (window.location.href === "https://pcti.instructure.com/?login_success=0") {
     }
     document.body.textContent = "login failed fahhh";
 }
-// Determine Current Period VVVVV - Time Tracker program - (time-period-tracker.js)
+if ("Determine Current Period - Time Tracker program - (time-period-tracker.js)") {
 function formatTime(minutes, includeEnd = 0) {
     const hour = Math.floor(minutes / 60);
     const mins = minutes % 60;
@@ -3273,7 +3273,7 @@ setInterval(() => {
 }, 500);
 */
 })();
-// Determine Current Period ^^^^^
+}
 document.addEventListener('keyup', (event) => {
     if (event.key === "Control") {
         ctrlHeld = false;
@@ -3292,7 +3292,7 @@ if (cmdPopup) {
     showPopup("Press 'Ctrl+\\' to enter a command! -Justin")
 }
 
-// VVVVV FOR SOUNDBOARD
+if ("FOR SOUNDBOARD") {
 function playAudio(event, anAudio) {
     blockEvents(event);
     if (event.shiftKey) {
@@ -3350,7 +3350,7 @@ const stopTheCap = "https://github.com/justinc1539/My-Projects/raw/refs/heads/ma
 const newsReportFatherLaughs = "https://github.com/justinc1539/My-Projects/raw/refs/heads/main/testImgs/Father%20try's%20not%20to%20laugh%20during%20serious%20moment,%20but%20failed.mp4";
 const verity = ""; // MEME TODO: ADD VERITY VIDEO
 const youPlayedYourself = ""; // MEME TODO: ADD VERITY VIDEO
-// ^^^^^ FOR SOUNDBOARD
+}
 
 function enableBackgroundOverlay() {
     // Disable old img.html
