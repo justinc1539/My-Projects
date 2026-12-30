@@ -1,4 +1,4 @@
-// V10.28.2026
+// V12.30.2026
 if (window.location.href.includes("minecraftskins.com/skin-editor")) {
     const canvas = document.getElementById('model-render');
     
@@ -44,36 +44,20 @@ if (window.location.href.includes("minecraftskins.com/skin-editor")) {
     document.querySelector('#showObject').textContent = `[6] - ${document.querySelector('#showObject').textContent}`;
     document.querySelector('#showOverlay').textContent = `[8] - ${document.querySelector('#showOverlay').textContent}`;
 
-    const togglesHTML = `<div id="toggles">
-            <!-- <div class="controls">
-                <div title="hide/show skin body" class="underlay ed_gridbtn_body"><a id="showObject" class="btn btn-default">[6] - Body</a>
-                </div>
-                <div title="hide/show skin overlay" class="overlay ed_gridbtn_overlay"><a id="showOverlay" class="btn btn-default">[8] - Outer
-                        layer</a></div>
-            </div> -->
-
-            <div class="model-body">
-                <div data-parts="headOverlay,head" class="head ed_head"><a class=""><span style="display: block;">[7]</span>&nbsp;</a></div>
-                <div data-parts="armROverlay,armR" class="armR ed_leftarm"><span style="display: block;">[y]</span><a class="check_a">&nbsp;</a></div>
-                <div data-parts="bodyOverlay,body" class="body ed_body"><span style="display: block;">[j]</span><a class="">&nbsp;</a></div>
-                <div data-parts="armLOverlay,armL" class="armL ed_leftarm"><span style="display: block;">[i]</span><a class="">&nbsp;</a></div>
-                <div data-parts="legROverlay,legR" class="legL ed_leg_left"><span style="display: block;">[h]</span><a class="">&nbsp;</a></div>
-                <div data-parts="legLOverlay,legL" class="legR ed_leg_right"><span style="display: block;">[k]</span><a class="check_a">&nbsp;</a></div>
-            </div>
-
-        </div>`
-    document.querySelector('#toggles').insertAdjacentHTML('afterend', togglesHTML);
-    /*document.querySelector('div.head.ed_head a').insertAdjacentHTML('afterbegin', '<span style="display: block;">[7]</span>');
-    document.querySelector("div.armR.ed_leftarm").insertAdjacentHTML('afterbegin', '<span style="display: block;">[y]</span>');
-    document.querySelector("div.body.ed_body").insertAdjacentHTML('afterbegin', '<span style="display: block;">[j]</span>');
-    document.querySelector("div.armL.ed_leftarm").insertAdjacentHTML('afterbegin', '<span style="display: block;">[i]</span>');
-    document.querySelector("div.legL.ed_leg_left").insertAdjacentHTML('afterbegin', '<span style="display: block;">[h]</span>');
-    document.querySelector("div.legR.ed_leg_right").insertAdjacentHTML('afterbegin', '<span style="display: block;">[k]</span>');*/
+    /**/
+    document.querySelector('div.head.ed_head a').innerHTML = '[7]';
+    document.querySelector('div.armR.ed_leftarm a').innerHTML = '[y]';
+    document.querySelector('div.body.ed_body a').innerHTML = '[j]';
+    document.querySelector('div.armL.ed_leftarm a').innerHTML = '[i]';
+    document.querySelector('div.legL.ed_leg_left a').innerHTML = '[h]';
+    document.querySelector('div.legR.ed_leg_right a').innerHTML = '[k]';
+    /**/
     
     window.addEventListener("keydown", event => {
         if (event.key === "6") document.querySelector('#showObject').click()
         if (event.key === "8") document.querySelector('#showOverlay').click()
         
+        // TODO: make function to change innerHTMLs of body parts before clicking
         if (event.key === "7") document.querySelector("div.head.ed_head").click();
         if (event.key === "y") document.querySelector("div.armR.ed_leftarm").click();
         if (event.key === "j") document.querySelector("div.body.ed_body").click();
@@ -81,6 +65,7 @@ if (window.location.href.includes("minecraftskins.com/skin-editor")) {
         if (event.key === "h") document.querySelector("div.legL.ed_leg_left").click();
         if (event.key === "k") document.querySelector("div.legR.ed_leg_right").click();
         
+        // TODO: after using the above keys, have it click back to the original option
         if (["u", "r", "z", "x", "q", "w"].includes(event.key)) document.querySelectorAll(".active").forEach(ele => ele.classList.remove("active"));
         if (event.key === "u") document.querySelector('#undo').className += " active";
         if (event.key === "r") document.querySelector('#redo').className += " active";
