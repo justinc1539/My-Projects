@@ -1,4 +1,17 @@
 // V12.30.2026
+function switchBodyHTML() {
+    const bodyParts = [
+        ['head.ed_head', '7'],
+        ['armR.ed_leftarm', 'y'],
+        ['body.ed_body', 'j'],
+        ['armL.ed_leftarm', 'i'],
+        ['legL.ed_leg_left', 'h'],
+        ['legR.ed_leg_right', 'k'],
+    ];
+    const newBinds = document.querySelector('div.head.ed_head a').innerHTML === '&nbsp;';
+    for (let i = 0; i < bodyParts.length; i++) document.querySelector(`div.${bodyParts[i][0]} a`).innerHTML = newBinds ? `[${bodyParts[i][1]}]` : '&nbsp;';
+}
+
 if (window.location.href.includes("minecraftskins.com/skin-editor")) {
     const canvas = document.getElementById('model-render');
     
@@ -44,7 +57,7 @@ if (window.location.href.includes("minecraftskins.com/skin-editor")) {
     document.querySelector('#showObject').textContent = `[6] - ${document.querySelector('#showObject').textContent}`;
     document.querySelector('#showOverlay').textContent = `[8] - ${document.querySelector('#showOverlay').textContent}`;
 
-    /**/
+    /*
     document.querySelector('div.head.ed_head a').innerHTML = '[7]';
     document.querySelector('div.armR.ed_leftarm a').innerHTML = '[y]';
     document.querySelector('div.body.ed_body a').innerHTML = '[j]';
@@ -52,12 +65,22 @@ if (window.location.href.includes("minecraftskins.com/skin-editor")) {
     document.querySelector('div.legL.ed_leg_left a').innerHTML = '[h]';
     document.querySelector('div.legR.ed_leg_right a').innerHTML = '[k]';
     /**/
+    switchBodyHTML();
+    
+    window.addEventListener("click", event => {
+        console.log(1)
+        switchBodyHTML();
+    }, true);
+    
+    window.addEventListener("click", event => {
+        console.log(2)
+        switchBodyHTML();
+    });
     
     window.addEventListener("keydown", event => {
         if (event.key === "6") document.querySelector('#showObject').click()
         if (event.key === "8") document.querySelector('#showOverlay').click()
         
-        // TODO: make function to change innerHTMLs of body parts before clicking
         if (event.key === "7") document.querySelector("div.head.ed_head").click();
         if (event.key === "y") document.querySelector("div.armR.ed_leftarm").click();
         if (event.key === "j") document.querySelector("div.body.ed_body").click();
