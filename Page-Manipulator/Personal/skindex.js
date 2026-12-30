@@ -8,6 +8,7 @@ function switchBodyHTML() {
         ['legL.ed_leg_left', 'h'],
         ['legR.ed_leg_right', 'k'],
     ];
+    // Optional TODO: use forEach instead bro honestly
     const newBinds = document.querySelector('div.head.ed_head a').innerHTML === '&nbsp;';
     for (let i = 0; i < bodyParts.length; i++) document.querySelector(`div.${bodyParts[i][0]} a`).innerHTML = newBinds ? `[${bodyParts[i][1]}]` : '&nbsp;';
 }
@@ -57,14 +58,6 @@ if (window.location.href.includes("minecraftskins.com/skin-editor")) {
     document.querySelector('#showObject').textContent = `[6] - ${document.querySelector('#showObject').textContent}`;
     document.querySelector('#showOverlay').textContent = `[8] - ${document.querySelector('#showOverlay').textContent}`;
 
-    /*
-    document.querySelector('div.head.ed_head a').innerHTML = '[7]';
-    document.querySelector('div.armR.ed_leftarm a').innerHTML = '[y]';
-    document.querySelector('div.body.ed_body a').innerHTML = '[j]';
-    document.querySelector('div.armL.ed_leftarm a').innerHTML = '[i]';
-    document.querySelector('div.legL.ed_leg_left a').innerHTML = '[h]';
-    document.querySelector('div.legR.ed_leg_right a').innerHTML = '[k]';
-    /**/
     switchBodyHTML();
     
     window.addEventListener("click", event => {
@@ -88,8 +81,17 @@ if (window.location.href.includes("minecraftskins.com/skin-editor")) {
         if (event.key === "h") document.querySelector("div.legL.ed_leg_left").click();
         if (event.key === "k") document.querySelector("div.legR.ed_leg_right").click();
         
-        // TODO: after using the above keys, have it click back to the original option
-        if (["u", "r", "z", "x", "q", "w"].includes(event.key)) document.querySelectorAll(".active").forEach(ele => ele.classList.remove("active"));
+        // Highlight the last used option (why don't they highlight it tho???)
+        if (["u", "r", "z", "x", "q", "w"].includes(event.key)) {
+            [
+                "undo",
+                "redo",
+                "darker",
+                "lighter",
+                "zoom-in",
+                "zoom-out",
+            ].forEach(ele => document.querySelector(`#${ele}`).classList.remove("active"));
+        }
         if (event.key === "u") document.querySelector('#undo').className += " active";
         if (event.key === "r") document.querySelector('#redo').className += " active";
         if (event.key === "z") document.querySelector('#darker').className += " active";
