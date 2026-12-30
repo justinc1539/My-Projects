@@ -1,16 +1,14 @@
 // V12.30.2026
 function switchBodyHTML() {
-    const bodyParts = [
+    const newBinds = document.querySelector('div.head.ed_head a').innerHTML === '&nbsp;';
+    [
         ['head.ed_head', '7'],
         ['armR.ed_leftarm', 'y'],
         ['body.ed_body', 'j'],
         ['armL.ed_leftarm', 'i'],
         ['legL.ed_leg_left', 'h'],
         ['legR.ed_leg_right', 'k'],
-    ];
-    // Optional TODO: use forEach instead bro honestly
-    const newBinds = document.querySelector('div.head.ed_head a').innerHTML === '&nbsp;';
-    for (let i = 0; i < bodyParts.length; i++) document.querySelector(`div.${bodyParts[i][0]} a`).innerHTML = newBinds ? `[${bodyParts[i][1]}]` : '&nbsp;';
+    ].forEach(bodyPart => document.querySelector(`div.${bodyPart[0]} a`).innerHTML = newBinds ? `[${bodyPart[1]}]` : '&nbsp;');
 }
 
 if (window.location.href.includes("minecraftskins.com/skin-editor")) {
